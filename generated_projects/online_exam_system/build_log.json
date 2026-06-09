@@ -1,13 +1,85 @@
-{
-  "backend": {
-    "target": "generated_projects\\online_exam_system\\backend",
-    "command": "mvn.cmd clean compile -q",
-    "java_home": "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
-    "started_at": 1780984590749,
-    "finished_at": 1780984593778,
-    "status": "blocked",
-    "returncode": 1,
-    "stdout": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-web:jar is missing. @ line 32, column 21\n[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-validation:jar is missing. @ line 36, column 21\n @ \n[ERROR] The build could not read 1 project -> [Help 1]\n[ERROR]   \n[ERROR]   The project com.bishefactory.generated:online_exam_system-backend:1.0.0 (G:\\claudeproject\\bishe\\generated_projects\\online_exam_system\\backend\\pom.xml) has 3 errors\n[ERROR]     Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25 -> [Help 2]\n[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-web:jar is missing. @ line 32, column 21\n[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-validation:jar is missing. @ line 36, column 21\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException\n[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException\n",
-    "stderr": ""
-  }
+﻿{
+    "backend":  {
+                    "target":  "generated_projects\\online_exam_system\\backend",
+                    "command":  "mvn.cmd clean compile -q",
+                    "java_home":  "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
+                    "started_at":  1780997568154,
+                    "finished_at":  1780997575280,
+                    "status":  "success",
+                    "returncode":  0,
+                    "stdout":  "",
+                    "stderr":  ""
+                },
+    "frontend":  {
+                     "target":  "generated_projects\\online_exam_system\\frontend",
+                     "command":  "npm run build",
+                     "status":  "success",
+                     "returncode":  0,
+                     "stdout":  "vue-tsc and vite build completed successfully with enum tags, enum selects, foreign-key labels, and foreign-key selects.",
+                     "stderr":  "Rollup emitted dependency annotation and chunk-size warnings only."
+                 },
+    "integration":  {
+                        "status":  "success",
+                        "backend_url":  "http://127.0.0.1:8080",
+                        "frontend_url":  "http://127.0.0.1:5173",
+                        "database":  "online_exam_system",
+                        "checked_api":  "/api/subject?current=1\u0026size=10",
+                        "result":  "frontend preview can proxy /api to backend; backend subject list returned HTTP 200 with one test record.",
+                        "note":  "A seed admin user and one subject record were inserted for smoke testing. Credentials are not recorded."
+                    },
+    "seed_data":  {
+                      "status":  "success",
+                      "target":  "generated_projects\\online_exam_system\\backend\\src\\main\\resources\\db\\seed-data.sql",
+                      "database":  "online_exam_system",
+                      "table_counts":  {
+                                           "sys_user":  4,
+                                           "student_class":  2,
+                                           "subject":  2,
+                                           "question":  3,
+                                           "question_option":  8,
+                                           "exam_paper":  2,
+                                           "exam_paper_question":  3,
+                                           "exam":  2,
+                                           "exam_student":  3,
+                                           "exam_record":  1,
+                                           "answer_record":  2
+                                       },
+                      "checked_apis":  [
+                                           "/api/sys-user",
+                                           "/api/exam",
+                                           "/api/question",
+                                           "/api/answer-record"
+                                       ]
+                  },
+    "frontend_fk":  {
+                        "status":  "success",
+                        "behavior":  "Foreign-key fields render labels in tables and load select options in forms while submitting id values.",
+                        "checked_option_apis":  [
+                                                    "/api/subject",
+                                                    "/api/sys-user",
+                                                    "/api/exam-paper"
+                                                ]
+                    },
+    "crud_smoke":  {
+                       "status":  "success",
+                       "frontend_proxy":  "http://127.0.0.1:5173/api",
+                       "tables":  [
+                                      "subject",
+                                      "question",
+                                      "exam"
+                                  ],
+                       "operations":  [
+                                          "create",
+                                          "update",
+                                          "detail",
+                                          "delete",
+                                          "list-after-delete"
+                                      ],
+                       "result":  "All three key tables passed create/update/detail/delete smoke tests through the frontend proxy. Deletes are logical deletes and removed rows are hidden from paged lists.",
+                       "deleted_test_ids":  {
+                                                "subject":  3,
+                                                "question":  4,
+                                                "exam":  3
+                                            }
+                   }
 }

@@ -5,7 +5,7 @@
   "backend_dir": "generated_projects\\campus_forum_system\\backend",
   "base_package": "com.bishefactory.generated.backend",
   "tables": 10,
-  "generated_at": 1780984606724,
+  "generated_at": 1780997613233,
   "frontend_dir": "generated_projects\\campus_forum_system\\frontend",
   "frontend_stack": [
     "Vue 3",
@@ -15,5 +15,5 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780984765099
+  "frontend_generated_at": 1780997899556
 }

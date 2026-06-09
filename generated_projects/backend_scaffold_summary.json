@@ -1,119 +1,119 @@
 {
-  "generated_at": 1780984612926,
+  "generated_at": 1780997631968,
   "total": 10,
-  "success": 0,
+  "success": 10,
   "failed": 0,
-  "blocked": 10,
+  "blocked": 0,
   "results": [
     {
       "topic": "基于Vue3和Spring Boot的二手书交易系统",
       "system_name": "基于Vue3和Spring Boot的二手书交易系统",
       "slug": "used_book_trade_system",
       "tables": 11,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984580406,
-      "finished_at": 1780984582908
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997530204,
+      "finished_at": 1780997551741
     },
     {
       "topic": "基于Vue3和Spring Boot的医院预约挂号系统",
       "system_name": "基于Vue3和Spring Boot的医院预约挂号系统",
       "slug": "hospital_appointment_system",
       "tables": 11,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984582910,
-      "finished_at": 1780984586630
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997551743,
+      "finished_at": 1780997559323
     },
     {
       "topic": "基于Vue3和Spring Boot的图书借阅管理系统",
       "system_name": "基于Vue3和Spring Boot的图书借阅管理系统",
       "slug": "library_borrow_system",
       "tables": 11,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984586633,
-      "finished_at": 1780984590633
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997559326,
+      "finished_at": 1780997568040
     },
     {
       "topic": "基于Vue3和Spring Boot的在线考试系统",
       "system_name": "基于Vue3和Spring Boot的在线考试系统",
       "slug": "online_exam_system",
       "tables": 11,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984590636,
-      "finished_at": 1780984593778
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997568043,
+      "finished_at": 1780997575280
     },
     {
       "topic": "基于Vue3和Spring Boot的外卖点餐系统",
       "system_name": "基于Vue3和Spring Boot的外卖点餐系统",
       "slug": "takeout_order_system",
       "tables": 11,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984593780,
-      "finished_at": 1780984596828
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997575283,
+      "finished_at": 1780997584118
     },
     {
       "topic": "基于Vue3和Spring Boot的学生成绩管理系统",
       "system_name": "基于Vue3和Spring Boot的学生成绩管理系统",
       "slug": "student_score_system",
       "tables": 10,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984596830,
-      "finished_at": 1780984599922
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997584121,
+      "finished_at": 1780997590978
     },
     {
       "topic": "基于Vue3和Spring Boot的宿舍管理系统",
       "system_name": "基于Vue3和Spring Boot的宿舍管理系统",
       "slug": "dormitory_management_system",
       "tables": 12,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984599924,
-      "finished_at": 1780984603373
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997590980,
+      "finished_at": 1780997602432
     },
     {
       "topic": "基于Vue3和Spring Boot的校园招聘管理系统",
       "system_name": "基于Vue3和Spring Boot的校园招聘管理系统",
       "slug": "campus_recruitment_system",
       "tables": 13,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984603375,
-      "finished_at": 1780984606633
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997602436,
+      "finished_at": 1780997613116
     },
     {
       "topic": "基于Vue3和Spring Boot的校园论坛系统",
       "system_name": "基于Vue3和Spring Boot的校园论坛系统",
       "slug": "campus_forum_system",
       "tables": 10,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984606634,
-      "finished_at": 1780984609804
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997613118,
+      "finished_at": 1780997621692
     },
     {
       "topic": "基于Vue3和Spring Boot的高校失物招领平台",
       "system_name": "基于Vue3和Spring Boot的高校失物招领平台",
       "slug": "lost_found_platform",
       "tables": 11,
-      "status": "blocked",
-      "returncode": 1,
-      "error": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.b",
-      "started_at": 1780984609807,
-      "finished_at": 1780984612924
+      "status": "success",
+      "returncode": 0,
+      "error": "",
+      "started_at": 1780997621694,
+      "finished_at": 1780997631965
     }
   ]
 }

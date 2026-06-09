@@ -562,16 +562,22 @@ def write_backend_project(topic: str) -> dict[str, Any]:
         write_text(java_root / "controller" / f"{class_name}Controller.java", render_controller(table))
         write_text(resources_root / "mapper" / f"{class_name}Mapper.xml", render_mapper_xml(table))
 
-    manifest = {
-        "topic": topic,
-        "system_name": schema["system_name"],
-        "slug": slug,
-        "backend_dir": str(backend_dir.relative_to(ROOT_DIR)),
-        "base_package": BACKEND_PACKAGE,
-        "tables": len(schema["tables"]),
-        "generated_at": int(time.time() * 1000),
-    }
-    write_text(project_dir / "manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
+    manifest_path = project_dir / "manifest.json"
+    manifest: dict[str, Any] = {}
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    manifest.update(
+        {
+            "topic": topic,
+            "system_name": schema["system_name"],
+            "slug": slug,
+            "backend_dir": str(backend_dir.relative_to(ROOT_DIR)),
+            "base_package": BACKEND_PACKAGE,
+            "tables": len(schema["tables"]),
+            "generated_at": int(time.time() * 1000),
+        }
+    )
+    write_text(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=2))
     return manifest
 
 

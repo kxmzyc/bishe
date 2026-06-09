@@ -38,16 +38,28 @@
 [OK] 基于Vue3和Spring Boot的医院预约挂号系统: tables=11, schema_tables=11, fields=158, services=2
 
 ## Generated Backend Scaffolds
-[WARN] 基于Vue3和Spring Boot的校园论坛系统: entities=10, mappers=10, controllers=10, build=blocked
-[WARN] 基于Vue3和Spring Boot的校园招聘管理系统: entities=13, mappers=13, controllers=13, build=blocked
-[WARN] 基于Vue3和Spring Boot的宿舍管理系统: entities=12, mappers=12, controllers=12, build=blocked
-[WARN] 基于Vue3和Spring Boot的医院预约挂号系统: entities=11, mappers=11, controllers=11, build=blocked
-[WARN] 基于Vue3和Spring Boot的图书借阅管理系统: entities=11, mappers=11, controllers=11, build=blocked
-[WARN] 基于Vue3和Spring Boot的高校失物招领平台: entities=11, mappers=11, controllers=11, build=blocked
-[WARN] 基于Vue3和Spring Boot的在线考试系统: entities=11, mappers=11, controllers=11, build=blocked
-[WARN] 基于Vue3和Spring Boot的学生成绩管理系统: entities=10, mappers=10, controllers=10, build=blocked
-[WARN] 基于Vue3和Spring Boot的外卖点餐系统: entities=11, mappers=11, controllers=11, build=blocked
-[WARN] 基于Vue3和Spring Boot的二手书交易系统: entities=11, mappers=11, controllers=11, build=blocked
+[OK] 基于Vue3和Spring Boot的校园论坛系统: entities=10, mappers=10, controllers=10, build=success
+[OK] 基于Vue3和Spring Boot的校园招聘管理系统: entities=13, mappers=13, controllers=13, build=success
+[OK] 基于Vue3和Spring Boot的宿舍管理系统: entities=12, mappers=12, controllers=12, build=success
+[OK] 基于Vue3和Spring Boot的医院预约挂号系统: entities=11, mappers=11, controllers=11, build=success
+[OK] 基于Vue3和Spring Boot的图书借阅管理系统: entities=11, mappers=11, controllers=11, build=success
+[OK] 基于Vue3和Spring Boot的高校失物招领平台: entities=11, mappers=11, controllers=11, build=success
+[OK] 基于Vue3和Spring Boot的在线考试系统: entities=11, mappers=11, controllers=11, build=success
+[OK] 基于Vue3和Spring Boot的学生成绩管理系统: entities=10, mappers=10, controllers=10, build=success
+[OK] 基于Vue3和Spring Boot的外卖点餐系统: entities=11, mappers=11, controllers=11, build=success
+[OK] 基于Vue3和Spring Boot的二手书交易系统: entities=11, mappers=11, controllers=11, build=success
+
+## Generated Frontend Scaffolds
+[WARN] 基于Vue3和Spring Boot的校园论坛系统: api_modules=10, views=1, tables=10, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的校园招聘管理系统: api_modules=13, views=1, tables=13, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的宿舍管理系统: api_modules=12, views=1, tables=12, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的医院预约挂号系统: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的图书借阅管理系统: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的高校失物招领平台: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
+[OK] 基于Vue3和Spring Boot的在线考试系统: api_modules=11, views=12, tables=11, stage=crud, build=success, missing=none
+[WARN] 基于Vue3和Spring Boot的学生成绩管理系统: api_modules=10, views=1, tables=10, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的外卖点餐系统: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
+[WARN] 基于Vue3和Spring Boot的二手书交易系统: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
 
 ## Component Library
 [OK] S3/R2 通用文件上传组件: size=33080, classes=15, xmls=1, yamls=2, snippets=5

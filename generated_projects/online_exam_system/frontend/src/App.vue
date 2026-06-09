@@ -3,31 +3,68 @@
     <aside class="sidebar">
       <div class="brand">
         <strong>基于Vue3和Spring Boot的在线考试系统</strong>
-        <span>Bishe Factory</span>
+        <span>Vue3 Admin Scaffold</span>
       </div>
       <nav>
-        <RouterLink to="/">工作台</RouterLink>
+        <RouterLink to="/">
+          <span>工作台</span>
+          <small>dashboard</small>
+        </RouterLink>
+        <RouterLink to="/sys-user">
+          <span>系统用户</span>
+          <small>sys_user</small>
+        </RouterLink>
+        <RouterLink to="/student-class">
+          <span>学生班级</span>
+          <small>student_class</small>
+        </RouterLink>
+        <RouterLink to="/subject">
+          <span>考试科目</span>
+          <small>subject</small>
+        </RouterLink>
+        <RouterLink to="/question">
+          <span>题库题目</span>
+          <small>question</small>
+        </RouterLink>
+        <RouterLink to="/question-option">
+          <span>题目选项</span>
+          <small>question_option</small>
+        </RouterLink>
+        <RouterLink to="/exam-paper">
+          <span>考试试卷</span>
+          <small>exam_paper</small>
+        </RouterLink>
+        <RouterLink to="/exam-paper-question">
+          <span>试卷题目关联</span>
+          <small>exam_paper_question</small>
+        </RouterLink>
+        <RouterLink to="/exam">
+          <span>考试发布</span>
+          <small>exam</small>
+        </RouterLink>
+        <RouterLink to="/exam-student">
+          <span>考试考生</span>
+          <small>exam_student</small>
+        </RouterLink>
+        <RouterLink to="/exam-record">
+          <span>学生考试记录</span>
+          <small>exam_record</small>
+        </RouterLink>
+        <RouterLink to="/answer-record">
+          <span>学生答题记录</span>
+          <small>answer_record</small>
+        </RouterLink>
       </nav>
     </aside>
     <section class="workspace">
       <header class="topbar">
-        <h1>基于Vue3和Spring Boot的在线考试系统</h1>
-        <el-tag type="success" effect="plain">Vue3 Skeleton</el-tag>
+        <div>
+          <p>Bishe Factory</p>
+          <h1>基于Vue3和Spring Boot的在线考试系统</h1>
+        </div>
+        <el-tag type="success" effect="plain">CRUD Ready</el-tag>
       </header>
       <RouterView />
-      <section class="schema-preview">
-        <h2>数据模块</h2>
-        <ul>
-        <li>系统用户表，存储管理员、教师、学生等登录主体信息<span>sys_user</span></li>
-        <li>学生班级表，存储学生所属行政班级信息<span>student_class</span></li>
-        <li>考试科目表，存储题库和试卷归属的课程科目信息<span>subject</span></li>
-        <li>题库题目表，存储各科目的题干、答案、难度和题型信息<span>question</span></li>
-        <li>题目选项表，存储单选题和多选题的候选答案信息<span>question_option</span></li>
-        <li>考试试卷表，存储试卷基本信息、总分、及格分和状态<span>exam_paper</span></li>
-        <li>试卷题目关联表，维护试卷包含的题目、分值和排序<span>exam_paper_question</span></li>
-        <li>考试发布表，存储一次考试的时间、试卷、发布人和状态<span>exam</span></li>
-        </ul>
-      </section>
     </section>
   </main>
 </template>

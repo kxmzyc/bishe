@@ -681,3 +681,506 @@ python run_backend_scaffold.py "基于Vue3和Spring Boot的医院预约挂号系
 ```
 
 更好的后续改进是新增一个 `run_backend_scaffold_all.py` 批量入口，避免手工逐条跑。
+
+## 12. 2026-06-09 IDEA 接手前最新状态
+
+本节是当前最新状态。新窗口或 IDEA 接手时，优先读本节；第 11 节中“Java 环境变量未生效”“建议新增批量入口”等内容已经被后续工作覆盖。
+
+### 12.1 GitHub 备份状态
+
+当前项目已经初始化 Git，并推送到远程仓库：
+
+```text
+https://github.com/kxmzyc/bishe
+```
+
+已创建 `.gitignore`，明确排除了：
+
+- `.env`
+- `__pycache__/`
+- `*.pyc`
+- `generated_projects/**/target/`
+- `*.class`
+- `logs/`
+- `.idea/`
+- `.vscode/`
+- 操作系统临时文件
+
+注意：当前后续新增文件还没有再次提交和推送。不要在未检查 `.env`、`target/`、缓存文件前直接提交。
+
+### 12.2 Phase 2 后端批量脚手架进度
+
+新增批量入口：
+
+```text
+run_backend_scaffold_all.py
+```
+
+核心生成器仍然是：
+
+```text
+bishe_factory/backend_scaffold.py
+```
+
+当前已经从 10 个 `output/{项目名}/schema.json` 批量生成了 10 个 Spring Boot 后端骨架：
+
+```text
+generated_projects/{slug}/backend/
+```
+
+每个后端骨架包含：
+
+- `pom.xml`
+- `src/main/java/com/bishefactory/generated/backend/GeneratedBackendApplication.java`
+- `common/Result.java`
+- `common/PageResult.java`
+- `config/MybatisPlusConfig.java`
+- `entity/`
+- `mapper/`
+- `service/`
+- `service/impl/`
+- `controller/`
+- `src/main/resources/application.yml`
+- `src/main/resources/db/init-db.sql`
+- `src/main/resources/mapper/*.xml`
+
+当前 10 个项目 slug：
+
+```text
+online_exam_system
+takeout_order_system
+lost_found_platform
+dormitory_management_system
+used_book_trade_system
+campus_forum_system
+library_borrow_system
+student_score_system
+campus_recruitment_system
+hospital_appointment_system
+```
+
+批量生成命令：
+
+```powershell
+python run_backend_scaffold_all.py --java-home "C:\Users\kxm\.jdks\graalvm-jdk-17.0.12"
+```
+
+汇总文件：
+
+```text
+generated_projects/backend_scaffold_summary.json
+```
+
+每个项目自己的编译日志：
+
+```text
+generated_projects/{slug}/build_log.json
+```
+
+### 12.3 当前后端编译状态
+
+重要：当前 10 个项目的后端结构都已经生成并通过审计，但本轮 Codex 沙箱里 Maven 编译被网络/权限阻塞。
+
+当前阻塞错误是：
+
+```text
+Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5
+Permission denied: no further information
+```
+
+这表示 Maven 在当前沙箱里无法从 Maven Central 下载 Spring Boot BOM。它不是 Java 模板语法错误，也不是业务代码确认编译失败。
+
+在线考试系统曾经在允许 Maven 下载依赖的情况下成功编译过：
+
+```powershell
+python run_backend_scaffold.py "基于Vue3和Spring Boot的在线考试系统" --compile --java-home "C:\Users\kxm\.jdks\graalvm-jdk-17.0.12"
+```
+
+后续因为按要求不再申请额外权限，批量编译被统一记录为：
+
+```text
+build=blocked
+```
+
+`bishe_factory/backend_scaffold.py` 已经把 Maven 命令改为：
+
+```text
+mvn.cmd clean compile -q
+```
+
+并把 Maven 远程依赖传输被拒绝识别为 `blocked`，避免误判为模板失败。
+
+### 12.4 IDEA 接手建议
+
+建议现在转到 IDEA 继续验证 Maven 编译。
+
+优先打开单个后端项目：
+
+```text
+G:\claudeproject\bishe\generated_projects\online_exam_system\backend
+```
+
+IDEA 中确认：
+
+- Project SDK: `C:\Users\kxm\.jdks\graalvm-jdk-17.0.12`
+- Maven 使用本机配置
+- 可以访问 Maven Central，或配置国内 Maven 镜像
+
+先在 IDEA Maven 面板执行：
+
+```text
+clean compile
+```
+
+如果在线考试系统通过，再回到项目根目录执行批量命令：
+
+```powershell
+cd G:\claudeproject\bishe
+python run_backend_scaffold_all.py --java-home "C:\Users\kxm\.jdks\graalvm-jdk-17.0.12"
+python audit_project.py
+```
+
+如果 IDEA 或普通 PowerShell 里出现真实 Java 编译错误，再根据错误修复：
+
+```text
+bishe_factory/backend_scaffold.py
+```
+
+不要只手工修 `generated_projects/{slug}/backend` 下的生成产物。修生成器后重新生成失败项目。
+
+### 12.5 审计系统最新状态
+
+`audit_project.py` 已经更新：
+
+- source 审计包含 `run_backend_scaffold_all.py`
+- source 审计包含 `run_frontend_scaffold.py`
+- source 审计包含 `bishe_factory/frontend_scaffold.py`
+- 后端脚手架审计不再只看在线考试系统，而是扫描：
+
+```text
+generated_projects/*/manifest.json
+```
+
+最后一次运行：
+
+```powershell
+python audit_project.py
+```
+
+结果：
+
+```text
+Result: all checks passed
+```
+
+其中 10 个后端脚手架都能被审计到，结构数量与 schema 表数量一致。当前 build 状态均为 `blocked`，这是 Maven 网络/权限阻塞，不计为审计失败。
+
+### 12.6 Phase 3 前端 Vue3 骨架进度
+
+新增前端生成器：
+
+```text
+bishe_factory/frontend_scaffold.py
+run_frontend_scaffold.py
+```
+
+已经执行：
+
+```powershell
+python run_frontend_scaffold.py --all
+```
+
+当前已为 10 个项目生成前端空骨架：
+
+```text
+generated_projects/{slug}/frontend/
+```
+
+每个前端骨架包含：
+
+```text
+package.json
+index.html
+vite.config.ts
+tsconfig.json
+src/main.ts
+src/App.vue
+src/router/index.ts
+src/api/request.ts
+src/api/modules/{table_name}.ts
+src/views/DashboardView.vue
+src/layouts/.gitkeep
+src/styles/base.css
+```
+
+技术栈固定为：
+
+```text
+Vue 3 + Vite + TypeScript + Element Plus + Axios + Vue Router
+```
+
+注意：还没有执行 `npm install`，也没有执行 `npm build`。目前只是 Phase 3 的可扩展空骨架，不是完整 CRUD 前端。
+
+### 12.7 最新离线报告
+
+本轮执行生成了：
+
+```text
+OFFLINE_REPORT.md
+```
+
+它记录了：
+
+- 10 个后端项目的批量生成和编译状态
+- Maven blocked 的具体原因
+- 修改过的生成器文件
+- `audit_project.py` 最终状态
+- Phase 3 前端骨架进度
+- 下一步建议
+
+新窗口接手时可以同时阅读：
+
+```text
+PROJECT_HANDOFF.md
+OFFLINE_REPORT.md
+AUDIT.md
+generated_projects/backend_scaffold_summary.json
+```
+
+### 12.8 当前未完成事项
+
+1. **真实 Maven 批量编译**
+   - 当前结构已生成。
+   - 需要在 IDEA 或普通 PowerShell 中解决 Maven 远程依赖下载问题后复跑。
+
+2. **若出现真实 Java 编译错误，修复后端生成器**
+   - 修复目标优先是 `bishe_factory/backend_scaffold.py`。
+   - 修复后重新运行对应项目或全量批量入口。
+
+3. **前端骨架审计**
+   - 当前 `audit_project.py` 还没有专门检查 `frontend/package.json`、`vite.config.ts`、`src/main.ts`、API modules 数量。
+   - 建议下一步把前端骨架纳入审计。
+
+4. **前端依赖安装和构建**
+   - 尚未运行 `npm install`。
+   - 尚未运行 `npm run build`。
+   - 建议先选 `online_exam_system/frontend` 做单样板验证。
+
+5. **Vue3 CRUD 页面生成**
+   - 目前只有 Dashboard 和 API module skeleton。
+   - 还没有生成每张表的列表页、表单页、详情页。
+
+6. **Git 提交**
+   - 最新新增内容还没提交。
+   - 提交前先检查：
+
+```powershell
+git status --short
+git diff --stat
+git check-ignore -v .env
+git check-ignore -v generated_projects\online_exam_system\backend\target\classes\application.yml
+```
+
+### 12.9 建议的新窗口执行顺序
+
+如果新窗口在 IDEA / 普通 PowerShell 中接手，建议顺序如下：
+
+1. 先验证本机 Java / Maven：
+
+```powershell
+java -version
+mvn -version
+```
+
+2. 在 IDEA 或 PowerShell 中验证在线考试系统：
+
+```powershell
+cd G:\claudeproject\bishe\generated_projects\online_exam_system\backend
+mvn clean compile
+```
+
+3. 如果通过，回到根目录批量跑：
+
+```powershell
+cd G:\claudeproject\bishe
+python run_backend_scaffold_all.py --java-home "C:\Users\kxm\.jdks\graalvm-jdk-17.0.12"
+python audit_project.py
+```
+
+4. 如果批量后端全部通过，再做前端单样板：
+
+```powershell
+cd G:\claudeproject\bishe\generated_projects\online_exam_system\frontend
+npm install
+npm run build
+```
+
+5. 前端单样板通过后，再考虑：
+
+- 把前端骨架纳入 `audit_project.py`
+- 生成表级 CRUD 页面
+- 批量验证 10 个前端
+
+### 12.10 不要做的事
+
+- 不要重新生成 `output/` 和 `component_library/`，除非明确需要。
+- 不要重写 SQL parser。
+- 不要只手改 `generated_projects/{slug}` 来修通用问题。
+- 不要把 `.env`、`target/`、`__pycache__/`、`*.class` 提交到 Git。
+- 不要在没有看 `OFFLINE_REPORT.md` 和 `AUDIT.md` 前直接推送。
+
+## 13. 2026-06-09 当前最新状态补充
+
+本节是当前窗口接手后基于 `AUDIT.md`、`build_log.json`、`backend_scaffold_summary.json` 和实际审计重新确认的最新状态。前面第 12 节里关于 Maven 网络权限阻塞、前端骨架尚未审计、在线考试前端尚未构建等内容已经被后续进展覆盖，后续接手时以本节和最新 `AUDIT.md` 为准。
+
+### 13.1 后端批量脚手架已经全部编译成功
+
+当前 10 个项目的 Spring Boot 后端脚手架都已经生成并通过 Maven 编译，最新审计显示：
+
+```text
+Generated Backend Scaffolds: 10 个项目全部 build=success
+```
+
+批量汇总文件：
+
+```text
+generated_projects/backend_scaffold_summary.json
+```
+
+当前 10 个 slug 仍然是：
+
+```text
+online_exam_system
+takeout_order_system
+lost_found_platform
+dormitory_management_system
+used_book_trade_system
+campus_forum_system
+library_borrow_system
+student_score_system
+campus_recruitment_system
+hospital_appointment_system
+```
+
+这说明 `database.sql -> schema.json -> Spring Boot CRUD 工程骨架 -> Maven compile` 这条链路已经跑通。后续如果发现后端通用问题，仍然优先修 `bishe_factory/backend_scaffold.py`，不要只手改某一个 `generated_projects/{slug}/backend`。
+
+### 13.2 前端脚手架审计已经纳入 `audit_project.py`
+
+`audit_project.py` 当前已经检查前端脚手架，包括：
+
+- `frontend/package.json`
+- `frontend/vite.config.ts`
+- `frontend/tsconfig.json`
+- `frontend/src/main.ts`
+- `frontend/src/App.vue`
+- `frontend/src/router/index.ts`
+- `frontend/src/api/request.ts`
+- `frontend/src/styles/base.css`
+- API module 数量
+- views 数量
+- `frontend_stage`
+- `build_log.json` 中的 frontend build 状态
+
+最新审计结果是 `Result: all checks passed`。其中 9 个项目仍是 `stage=skeleton, build=missing`，这是当前阶段允许的 WARN，不是失败。
+
+### 13.3 在线考试系统已经成为完整前端 CRUD 样板
+
+`generated_projects/online_exam_system/frontend` 已经不只是空骨架，而是完成了表级 CRUD 页面生成和构建验证。
+
+当前状态：
+
+```text
+frontend_stage=crud
+api_modules=11
+views=12
+frontend build=success
+integration=success
+crud_smoke=success
+```
+
+已生成的表级视图包括：
+
+```text
+SysUserView.vue
+StudentClassView.vue
+SubjectView.vue
+QuestionView.vue
+QuestionOptionView.vue
+ExamPaperView.vue
+ExamPaperQuestionView.vue
+ExamView.vue
+ExamStudentView.vue
+ExamRecordView.vue
+AnswerRecordView.vue
+```
+
+在线考试系统还新增了：
+
+```text
+generated_projects/online_exam_system/backend/src/main/resources/db/seed-data.sql
+generated_projects/online_exam_system/frontend/package-lock.json
+```
+
+`build_log.json` 记录了：
+
+- 后端 Maven 编译成功。
+- 前端 `npm run build` 成功。
+- 前端 preview 可以代理 `/api` 到后端。
+- 后端 `/api/subject?current=1&size=10` 返回 HTTP 200。
+- 种子数据插入成功。
+- `subject`、`question`、`exam` 三个关键表通过 create/update/detail/delete/list-after-delete 烟测。
+- 外键字段在表格中显示标签，在表单中使用 select 加载候选项，提交时仍提交 id 值。
+
+### 13.4 其余 9 个前端仍是 skeleton
+
+除在线考试系统外，其余 9 个项目目前只有前端基础骨架：
+
+```text
+package.json
+index.html
+vite.config.ts
+tsconfig.json
+src/main.ts
+src/App.vue
+src/router/index.ts
+src/api/request.ts
+src/api/modules/{table_name}.ts
+src/views/DashboardView.vue
+src/styles/base.css
+```
+
+这些项目的审计状态目前是：
+
+```text
+stage=skeleton
+build=missing
+views=1
+```
+
+下一阶段不是重新做后端，也不是重新生成 `output/`，而是把在线考试系统已经验证过的 CRUD 前端生成能力推广到其他 9 个项目。
+
+### 13.5 当前最应该做的下一步
+
+建议后续按这个顺序继续：
+
+1. 确认 `bishe_factory/frontend_scaffold.py` 中的 CRUD 页面生成逻辑已经足够泛化，不依赖在线考试系统的手写特例。
+2. 对其余 9 个项目批量生成 CRUD 前端页面。
+3. 对 10 个前端逐个运行 `npm install` 和 `npm run build`，把 build 状态写入各自的 `build_log.json`。
+4. 如果前端 build 出错，优先修 `bishe_factory/frontend_scaffold.py`，再重新生成失败项目。
+5. 前端全部 build 通过后，再做批量前后端联调和 CRUD 烟测。
+6. 再往后才进入登录鉴权、权限菜单、业务流程页面、论文文档和答辩材料生成。
+
+### 13.6 当前提交注意事项
+
+当前工作区包含大量未提交进展，提交前必须确认：
+
+```powershell
+git status --short
+git check-ignore -v .env
+git check-ignore -v generated_projects\online_exam_system\frontend\node_modules
+git check-ignore -v generated_projects\online_exam_system\frontend\dist
+git check-ignore -v generated_projects\online_exam_system\backend\target
+python audit_project.py
+```
+
+不要提交 `.env`、`node_modules/`、`dist/`、`target/`、`__pycache__/`。

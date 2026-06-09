@@ -5,7 +5,7 @@
   "backend_dir": "generated_projects\\dormitory_management_system\\backend",
   "base_package": "com.bishefactory.generated.backend",
   "tables": 12,
-  "generated_at": 1780984600030,
+  "generated_at": 1780997591116,
   "frontend_dir": "generated_projects\\dormitory_management_system\\frontend",
   "frontend_stack": [
     "Vue 3",
@@ -15,5 +15,5 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780984765068
+  "frontend_generated_at": 1780997899479
 }

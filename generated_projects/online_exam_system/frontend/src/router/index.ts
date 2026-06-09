@@ -1,5 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DashboardView from '@/views/DashboardView.vue'
+import SysUserView from '@/views/SysUserView.vue'
+import StudentClassView from '@/views/StudentClassView.vue'
+import SubjectView from '@/views/SubjectView.vue'
+import QuestionView from '@/views/QuestionView.vue'
+import QuestionOptionView from '@/views/QuestionOptionView.vue'
+import ExamPaperView from '@/views/ExamPaperView.vue'
+import ExamPaperQuestionView from '@/views/ExamPaperQuestionView.vue'
+import ExamView from '@/views/ExamView.vue'
+import ExamStudentView from '@/views/ExamStudentView.vue'
+import ExamRecordView from '@/views/ExamRecordView.vue'
+import AnswerRecordView from '@/views/AnswerRecordView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -8,6 +19,61 @@ const router = createRouter({
       path: '/',
       name: 'dashboard',
       component: DashboardView,
+    },
+    {
+      path: '/sys-user',
+      name: 'sysUser',
+      component: SysUserView,
+    },
+    {
+      path: '/student-class',
+      name: 'studentClass',
+      component: StudentClassView,
+    },
+    {
+      path: '/subject',
+      name: 'subject',
+      component: SubjectView,
+    },
+    {
+      path: '/question',
+      name: 'question',
+      component: QuestionView,
+    },
+    {
+      path: '/question-option',
+      name: 'questionOption',
+      component: QuestionOptionView,
+    },
+    {
+      path: '/exam-paper',
+      name: 'examPaper',
+      component: ExamPaperView,
+    },
+    {
+      path: '/exam-paper-question',
+      name: 'examPaperQuestion',
+      component: ExamPaperQuestionView,
+    },
+    {
+      path: '/exam',
+      name: 'exam',
+      component: ExamView,
+    },
+    {
+      path: '/exam-student',
+      name: 'examStudent',
+      component: ExamStudentView,
+    },
+    {
+      path: '/exam-record',
+      name: 'examRecord',
+      component: ExamRecordView,
+    },
+    {
+      path: '/answer-record',
+      name: 'answerRecord',
+      component: AnswerRecordView,
     },
   ],
 })

@@ -165,6 +165,67 @@ def main() -> int:
             lines.append(warn("尚未发现后端脚手架产物"))
     lines.append("")
 
+    lines.append("## Generated Frontend Scaffolds")
+    frontend_count = 0
+    if not GENERATED_DIR.exists():
+        lines.append(warn("generated_projects 尚未生成"))
+    else:
+        manifest_paths = sorted(GENERATED_DIR.glob("*/manifest.json"))
+        for manifest_path in manifest_paths:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+            project_dir = manifest_path.parent
+            frontend_dir = project_dir / "frontend"
+            if not frontend_dir.exists():
+                continue
+            frontend_count += 1
+            table_count = int(manifest.get("tables", 0))
+            api_module_count = len(list((frontend_dir / "src/api/modules").glob("*.ts")))
+            view_count = len(list((frontend_dir / "src/views").glob("*View.vue")))
+            build_log_path = project_dir / "build_log.json"
+            build_status = "missing"
+            if build_log_path.exists():
+                build_log = json.loads(build_log_path.read_text(encoding="utf-8-sig"))
+                build_status = build_log.get("frontend", {}).get("status", "missing")
+            required_frontend_files = [
+                "package.json",
+                "index.html",
+                "vite.config.ts",
+                "tsconfig.json",
+                "src/main.ts",
+                "src/App.vue",
+                "src/router/index.ts",
+                "src/api/request.ts",
+                "src/views/DashboardView.vue",
+                "src/styles/base.css",
+            ]
+            missing_files = [
+                rel for rel in required_frontend_files if not (frontend_dir / rel).exists()
+            ]
+            manifest_has_frontend = bool(manifest.get("frontend_dir")) and bool(
+                manifest.get("frontend_stack")
+            )
+            frontend_stage = str(manifest.get("frontend_stage") or "skeleton")
+            has_crud_views = view_count >= table_count + 1
+            structure_ok = (
+                not missing_files
+                and manifest_has_frontend
+                and api_module_count == table_count
+                and (frontend_stage != "crud" or has_crud_views)
+            )
+            summary = (
+                f"{manifest.get('system_name', project_dir.name)}: api_modules={api_module_count}, "
+                f"views={view_count}, tables={table_count}, stage={frontend_stage}, build={build_status}, "
+                f"missing={missing_files or 'none'}"
+            )
+            if structure_ok:
+                lines.append(ok(summary) if has_crud_views else warn(summary))
+            else:
+                failures += 1
+                lines.append(fail(summary))
+        if frontend_count == 0:
+            lines.append(warn("尚未发现前端脚手架产物"))
+    lines.append("")
+
     lines.append("## Component Library")
     specs = get_component_specs()
     if not ASSET_DIR.exists():
