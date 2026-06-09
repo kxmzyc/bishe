@@ -1,0 +1,2048 @@
+{
+  "system_name": "基于Vue3和Spring Boot的校园招聘管理系统",
+  "tables": [
+    {
+      "table_name": "sys_role",
+      "comment": "系统角色表，维护用户权限角色基础数据",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "角色主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "role_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色编码，如ADMIN、STUDENT、ENTERPRISE、TEACHER，用于后端权限判断",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色名称，如系统管理员、学生、企业用户、就业老师",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_desc",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "角色说明，描述该角色在校园招聘系统中的职责范围",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "角色状态：0-禁用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "角色排序值，数值越小展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，保存学生、企业、教师和管理员的统一登录信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "role_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "角色ID，关联sys_role.id，决定用户身份和权限",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录账号，系统内唯一，可使用学号、工号或企业账号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "登录密码密文，建议使用BCrypt加密后的哈希值",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户真实姓名或企业联系人姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号码，用于接收招聘通知和登录校验",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "电子邮箱，用于账号找回、投递通知和企业联系",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "avatar_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "头像图片访问地址，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0-未知，1-男，2-女",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0-禁用，1-正常，2-待审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间，用于审计和活跃度统计",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "role_id",
+          "ref_table": "sys_role",
+          "ref_field": "id",
+          "name": "fk_sys_user_role_id"
+        }
+      ]
+    },
+    {
+      "table_name": "student_profile",
+      "comment": "学生档案表，保存学生学籍、专业、毕业年份和就业状态信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生档案主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户ID，关联sys_user.id，一个学生用户对应一份学生档案",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学号，学校内唯一，用于学生身份识别",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "college",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "所属学院名称，如计算机学院",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "major",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "专业名称，如软件工程、计算机科学与技术",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "grade_year",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "入学年份，如2021",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "graduation_year",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "毕业年份，如2025",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "education_level",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "学历层次：1-专科，2-本科，3-硕士，4-博士",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "3"
+        },
+        {
+          "name": "gpa",
+          "type": "DECIMAL(3,2)",
+          "java_type": "BigDecimal",
+          "comment": "平均绩点，范围通常为0.00到5.00",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "employment_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "就业状态：0-未就业，1-求职中，2-已签约，3-升学，4-其他",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_student_profile_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "enterprise_profile",
+      "comment": "企业档案表，保存入驻校园招聘系统的企业主体信息和审核状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "企业档案主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "企业主账号用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "enterprise_name",
+          "type": "VARCHAR(150)",
+          "java_type": "String",
+          "comment": "企业名称，需与营业执照或招聘主体名称一致",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "unified_credit_code",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "统一社会信用代码，用于企业资质审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "industry",
+          "type": "VARCHAR(80)",
+          "java_type": "String",
+          "comment": "所属行业，如互联网、制造业、金融、教育等",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "company_size",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "企业规模：1-少于50人，2-50至200人，3-200至1000人，4-1000人以上",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "province",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "企业所在省份",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "企业所在城市",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "企业详细办公地址",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "website",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "企业官方网站地址",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "企业简介，用于招聘详情页展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "audit_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "审核状态：0-待审核，1-审核通过，2-审核拒绝",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "audit_remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "审核备注，记录就业老师或管理员的审核意见",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_enterprise_profile_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "recruiter_profile",
+      "comment": "企业招聘人员表，保存企业HR联系人及其所属企业关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "招聘人员档案主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "招聘人员用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属企业ID，关联enterprise_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "position_title",
+          "type": "VARCHAR(80)",
+          "java_type": "String",
+          "comment": "招聘人员职务，如HR经理、招聘专员",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "contact_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "招聘联系人姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_mobile",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "招聘联系人手机号码",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "招聘联系人邮箱",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "is_primary_contact",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "是否为企业主联系人：0-否，1-是",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "招聘人员状态：0-停用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_recruiter_profile_user_id"
+        },
+        {
+          "field": "enterprise_id",
+          "ref_table": "enterprise_profile",
+          "ref_field": "id",
+          "name": "fk_recruiter_profile_enterprise_id"
+        }
+      ]
+    },
+    {
+      "table_name": "job_position",
+      "comment": "招聘岗位表，保存企业发布的校园招聘职位信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "招聘岗位主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发布岗位的企业ID，关联enterprise_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "recruiter_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "岗位发布人ID，关联recruiter_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "job_name",
+          "type": "VARCHAR(120)",
+          "java_type": "String",
+          "comment": "岗位名称，如Java开发工程师、前端开发实习生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "job_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "岗位类型：1-全职，2-实习，3-兼职，4-校招管培生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "work_city",
+          "type": "VARCHAR(80)",
+          "java_type": "String",
+          "comment": "工作城市，如广州、深圳、上海",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "work_address",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "详细工作地点或办公地址",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "recruit_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "招聘人数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "min_salary",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "最低月薪，单位元",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "max_salary",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "最高月薪，单位元",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "education_requirement",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "学历要求：1-专科及以上，2-本科及以上，3-硕士及以上，4-博士",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "2"
+        },
+        {
+          "name": "major_requirement",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "专业要求，如计算机相关专业，不限专业可填写不限",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "job_description",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "岗位职责描述，展示给学生查看",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "job_requirement",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "任职要求描述，展示岗位技能、经验、证书要求",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "publish_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "发布状态：0-草稿，1-待审核，2-已发布，3-审核拒绝，4-已下架",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "publish_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "岗位正式发布时间，状态为已发布时记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "deadline_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "简历投递截止日期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "view_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "岗位浏览次数，用于热门岗位统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "enterprise_id",
+          "ref_table": "enterprise_profile",
+          "ref_field": "id",
+          "name": "fk_job_position_enterprise_id"
+        },
+        {
+          "field": "recruiter_id",
+          "ref_table": "recruiter_profile",
+          "ref_field": "id",
+          "name": "fk_job_position_recruiter_id"
+        }
+      ]
+    },
+    {
+      "table_name": "resume",
+      "comment": "学生简历表，保存学生在线简历、附件简历和求职意向信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "简历主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生档案ID，关联student_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "resume_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "简历名称，如默认简历、Java后端求职简历",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "expected_position",
+          "type": "VARCHAR(120)",
+          "java_type": "String",
+          "comment": "期望岗位名称",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "expected_city",
+          "type": "VARCHAR(80)",
+          "java_type": "String",
+          "comment": "期望工作城市",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "expected_salary",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "期望月薪，单位元",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "self_evaluation",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "自我评价，概述学生优势、技能和求职意向",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "skills",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "技能特长，如Java、Vue3、MySQL、Spring Boot等",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "project_experience",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "项目经历，记录课程项目、实习项目或毕业设计项目",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "internship_experience",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "实习经历，记录实习公司、岗位、时间和工作内容",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "certificate_info",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "证书信息，如英语四六级、软考、竞赛获奖等",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "attachment_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "附件简历文件地址，支持PDF或Word文件",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "is_default",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "是否默认简历：0-否，1-是",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "visibility",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "简历可见性：0-仅自己可见，1-投递企业可见，2-平台企业可见",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "student_id",
+          "ref_table": "student_profile",
+          "ref_field": "id",
+          "name": "fk_resume_student_id"
+        }
+      ]
+    },
+    {
+      "table_name": "job_application",
+      "comment": "岗位投递表，记录学生对招聘岗位的简历投递及处理进度",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "岗位投递主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "岗位ID，关联job_position.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "投递学生档案ID，关联student_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "resume_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "投递使用的简历ID，关联resume.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "application_no",
+          "type": "VARCHAR(40)",
+          "java_type": "String",
+          "comment": "投递编号，系统生成，用于学生和企业查询投递记录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "apply_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "投递时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "投递状态：0-已投递，1-企业已查看，2-进入面试，3-不合适，4-已录用，5-学生撤回",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "enterprise_remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "企业处理备注，如不合适原因或面试说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "student_remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "学生投递备注，如补充说明或撤回原因",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "job_id",
+          "ref_table": "job_position",
+          "ref_field": "id",
+          "name": "fk_job_application_job_id"
+        },
+        {
+          "field": "student_id",
+          "ref_table": "student_profile",
+          "ref_field": "id",
+          "name": "fk_job_application_student_id"
+        },
+        {
+          "field": "resume_id",
+          "ref_table": "resume",
+          "ref_field": "id",
+          "name": "fk_job_application_resume_id"
+        }
+      ]
+    },
+    {
+      "table_name": "interview_schedule",
+      "comment": "面试安排表，记录企业对学生投递岗位后的面试时间、方式和结果",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "面试安排主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "application_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "投递记录ID，关联job_application.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "interviewer_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "面试官或招聘人员用户ID，关联sys_user.id，可为空表示暂未指定",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "interview_round",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "面试轮次：1-一面，2-二面，3-三面，4-终面",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "interview_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "面试方式：1-线上，2-线下，3-电话",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "start_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "面试开始时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "end_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "面试结束时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "面试地点或线上会议链接",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "面试状态：0-待确认，1-已确认，2-已完成，3-已取消，4-学生缺席，5-企业缺席",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "result",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "面试结果：0-未通过，1-通过，2-待定，空值表示尚未出结果",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "feedback",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "面试反馈，记录企业对学生表现的评价",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "application_id",
+          "ref_table": "job_application",
+          "ref_field": "id",
+          "name": "fk_interview_schedule_application_id"
+        },
+        {
+          "field": "interviewer_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_interview_schedule_interviewer_id"
+        }
+      ]
+    },
+    {
+      "table_name": "offer_record",
+      "comment": "录用通知表，记录企业向学生发放的Offer及学生确认结果",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "录用通知主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "application_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "投递记录ID，关联job_application.id，一个投递通常对应一份最终Offer",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "offer_no",
+          "type": "VARCHAR(40)",
+          "java_type": "String",
+          "comment": "Offer编号，系统生成，用于录用通知追踪",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "salary_amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "录用月薪金额，单位元，可根据企业策略为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "work_city",
+          "type": "VARCHAR(80)",
+          "java_type": "String",
+          "comment": "录用工作城市",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "report_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "预计报到日期",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "probation_months",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "试用期月数，如3或6",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "offer_content",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "录用通知正文，包含岗位、薪资、报到要求等内容",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "Offer状态：0-待学生确认，1-学生接受，2-学生拒绝，3-企业撤回，4-已过期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "response_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "学生响应Offer的时间，接受或拒绝时记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "expire_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "Offer过期时间，超过该时间学生未响应则可标记过期",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "application_id",
+          "ref_table": "job_application",
+          "ref_field": "id",
+          "name": "fk_offer_record_application_id"
+        }
+      ]
+    },
+    {
+      "table_name": "job_fair",
+      "comment": "招聘会表，保存学校组织的线上线下招聘会和宣讲会信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "招聘会主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "organizer_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "组织者用户ID，关联sys_user.id，通常为就业老师或管理员",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "fair_name",
+          "type": "VARCHAR(150)",
+          "java_type": "String",
+          "comment": "招聘会名称，如2025届春季校园双选会",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "fair_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "招聘会类型：1-线下招聘会，2-线上招聘会，3-宣讲会",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "start_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "招聘会开始时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "end_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "招聘会结束时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "招聘会地点或线上会议入口",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "max_enterprise_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "企业报名上限，0表示不限制",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "招聘会介绍，说明活动背景、参会要求和注意事项",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "registration_deadline",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "企业报名截止时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "招聘会状态：0-筹备中，1-报名中，2-进行中，3-已结束，4-已取消",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "organizer_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_job_fair_organizer_id"
+        }
+      ]
+    },
+    {
+      "table_name": "job_fair_registration",
+      "comment": "招聘会企业报名表，记录企业报名招聘会、审核状态和展位分配信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "招聘会报名主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "fair_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "招聘会ID，关联job_fair.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "报名企业ID，关联enterprise_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "recruiter_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "报名联系人ID，关联recruiter_profile.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "booth_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "展位号，线下招聘会审核通过后分配",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "join_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "参会方式：1-线下展位，2-线上直播，3-线上简历接收",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "applied_job_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "本次招聘会拟发布或关联的岗位数量",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "audit_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "报名审核状态：0-待审核，1-审核通过，2-审核拒绝，3-企业取消",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "audit_remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "报名审核备注，说明通过、拒绝或取消原因",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "audit_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "报名审核时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "fair_id",
+          "ref_table": "job_fair",
+          "ref_field": "id",
+          "name": "fk_job_fair_registration_fair_id"
+        },
+        {
+          "field": "enterprise_id",
+          "ref_table": "enterprise_profile",
+          "ref_field": "id",
+          "name": "fk_job_fair_registration_enterprise_id"
+        },
+        {
+          "field": "recruiter_id",
+          "ref_table": "recruiter_profile",
+          "ref_field": "id",
+          "name": "fk_job_fair_registration_recruiter_id"
+        }
+      ]
+    },
+    {
+      "table_name": "notification_message",
+      "comment": "消息通知表，记录系统向学生、企业和教师发送的业务提醒",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "消息通知主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "receiver_user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "接收人用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "sender_user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发送人用户ID，关联sys_user.id，系统自动发送时可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "message_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "消息类型：1-系统通知，2-投递进度，3-面试通知，4-Offer通知，5-招聘会通知",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(150)",
+          "java_type": "String",
+          "comment": "消息标题，用于通知列表展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "消息正文，记录通知的详细内容",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "related_type",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "关联业务类型，如JOB_APPLICATION、INTERVIEW、OFFER、JOB_FAIR",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "related_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联业务数据ID，根据related_type指向对应业务表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "read_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "阅读状态：0-未读，1-已读",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "read_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "阅读时间，用户查看消息时记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "receiver_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_notification_receiver_user_id"
+        },
+        {
+          "field": "sender_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_notification_sender_user_id"
+        }
+      ]
+    }
+  ]
+}

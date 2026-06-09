@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bishe Factory Console</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail">
+        <div class="brand-block">
+          <div class="mark">BF</div>
+          <div>
+            <p class="eyebrow">LOCAL PIPELINE</p>
+            <h1>Bishe Factory</h1>
+          </div>
+        </div>
+
+        <section class="panel dense">
+          <div class="panel-title">Runtime</div>
+          <dl class="runtime-grid">
+            <div>
+              <dt>Model</dt>
+              <dd id="cfg-model">--</dd>
+            </div>
+            <div>
+              <dt>Base URL</dt>
+              <dd id="cfg-base">--</dd>
+            </div>
+            <div>
+              <dt>Concurrency</dt>
+              <dd id="cfg-concurrency">--</dd>
+            </div>
+            <div>
+              <dt>API Key</dt>
+              <dd id="cfg-key">--</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel controls">
+          <button id="start-btn" class="primary-btn" type="button">Build Projects</button>
+          <button id="start-assets-btn" class="primary-btn alt" type="button">Build Assets</button>
+          <button id="stop-btn" class="ghost-btn" type="button">Stop Projects</button>
+          <button id="stop-assets-btn" class="ghost-btn" type="button">Stop Assets</button>
+        </section>
+
+        <section class="panel dense">
+          <div class="panel-title">Batch</div>
+          <div class="metric-stack">
+            <div>
+              <span>Status</span>
+              <strong id="run-status">idle</strong>
+            </div>
+            <div>
+              <span>Completed</span>
+              <strong id="run-completed">0 / 10</strong>
+            </div>
+            <div>
+              <span>Failed</span>
+              <strong id="run-failed">0</strong>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="top-strip">
+          <div>
+            <p class="eyebrow">GENERATION QUEUE</p>
+            <h2 id="queue-title">十题并发生产线</h2>
+          </div>
+          <div class="view-switch">
+            <button id="projects-view-btn" class="mini-btn active" type="button">Projects</button>
+            <button id="assets-view-btn" class="mini-btn" type="button">Assets</button>
+            <div class="status-chip" id="activity-chip">Waiting</div>
+          </div>
+        </section>
+
+        <section class="topic-grid" id="topic-grid"></section>
+
+        <section class="lower-grid">
+          <div class="panel output-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">ARTIFACTS</p>
+                <h3>输出产物</h3>
+              </div>
+              <div class="view-switch compact">
+                <button id="project-output-btn" class="mini-btn active" type="button">Projects</button>
+                <button id="asset-output-btn" class="mini-btn" type="button">Assets</button>
+                <button id="refresh-output-btn" class="mini-btn" type="button">Refresh</button>
+              </div>
+            </div>
+            <div id="output-list" class="output-list"></div>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">PREVIEW</p>
+                <h3 id="preview-title">文件预览</h3>
+              </div>
+            </div>
+            <pre id="preview-box">选择一个输出文件查看内容。</pre>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">EVENT LOG</p>
+              <h3>运行日志</h3>
+            </div>
+          </div>
+          <div id="event-log" class="event-log"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

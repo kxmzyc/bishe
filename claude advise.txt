@@ -1,0 +1,249 @@
+读完了。这个项目比你之前描述的更进一步，已经有了真实的工程基础。让我客观分析。
+
+## 你现在在哪里
+
+用一句话概括：**你完成了"资产缓存工厂"，还没有完成"工程生成工厂"。**
+
+已经有的东西价值很高：
+- 10个题目的数据库设计和后端核心业务逻辑（每个11-13张表）
+- 8个通用组件（JWT、RBAC、Redis、Excel等）
+- 一个能跑的本地控制台
+- 审计脚本验证产物完整性
+
+还没有的东西是卡脖子的：
+- 没有真正可以编译运行的SpringBoot Maven工程
+- 没有Vue3前端工程
+- 没有从`database.sql`到Entity/Mapper/Controller的自动化链路
+- 没有联调验收能力
+
+**这个差距决定了你现在还不能接单，因为客户要的是能跑的项目，不是Markdown文档。**
+
+---
+
+## 客观评估：最终需求能实现吗
+
+能，但你的交接文档里有一个判断我认为是错的，需要纠正，会影响你下一步的选择。
+
+### 交接文档说"完整全栈自动化风险太高"——这个判断在2024年是对的，现在不一定
+
+你这个项目最初规划时，让AI自动生成可编译的SpringBoot+Vue3工程确实风险很高。但现在有了**Claude Code**，它的核心能力就是在本地项目上下文里迭代生成、编译、修复代码。这件事的可行性已经大幅提升。
+
+你现在的`output/`里已经有了高质量的数据库设计和业务逻辑描述，这恰好是给Claude Code最好的上下文输入。
+
+### 真正的限制在哪里
+
+不是技术上做不到，而是**两个实际瓶颈**：
+
+**瓶颈一：SQL→代码的解析链路还没有**。你有`database.sql`，但没有把它解析成JSON Schema再驱动Entity生成的链路。这是最关键的缺失，做完这一步整条链才能跑通。
+
+**瓶颈二：验收自动化程度不够**。现在的审计只检查文件存在和关键词，不能验证代码是否真的能编译。你说要"同时接数十单"，这意味着你不可能每单都手动跑`mvn compile`验证。
+
+---
+
+## 下一步给Codex的指令
+
+交接文档第8节说的方向是对的，但优先级排序我建议调整。不要按文档的顺序做，按下面这个顺序：
+
+### 指令一：SQL解析器（最优先，基础中的基础）
+
+```
+在 bishe_factory/sql_parser.py 中实现一个SQL解析器。
+
+输入：output/{系统名称}/database.sql 的文件路径
+输出：写入 output/{系统名称}/schema.json
+
+schema.json 格式如下：
+{
+  "system_name": "在线考试系统",
+  "tables": [
+    {
+      "table_name": "exam_paper",
+      "comment": "试卷表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "java_type": "Long",
+          "comment": "主键",
+          "is_primary": true,
+          "nullable": false
+        },
+        {
+          "name": "paper_title",
+          "type": "varchar(200)",
+          "java_type": "String",
+          "comment": "试卷标题",
+          "is_primary": false,
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "course_id",
+          "ref_table": "course",
+          "ref_field": "id"
+        }
+      ]
+    }
+  ]
+}
+
+要求：
+1. 用正则解析 CREATE TABLE 语句，不要引入第三方SQL解析库
+2. 自动将 MySQL 类型映射到 Java 类型：
+   bigint→Long, int→Integer, varchar/text→String, 
+   decimal→BigDecimal, datetime/date→LocalDateTime/LocalDate,
+   tinyint→Integer
+3. 识别 COMMENT 注释，保留中文
+4. 识别外键约束 CONSTRAINT ... FOREIGN KEY
+5. 识别 AUTO_INCREMENT 字段（即主键）
+6. 解析完10个题目全部写入对应schema.json
+7. 在 audit_project.py 中新增审计项：检查schema.json是否存在且tables数量>=8
+
+先用"在线考试系统"测试，通过后批量处理全部10个。
+```
+
+### 指令二：后端脚手架生成器
+
+```
+在 bishe_factory/scaffold_backend.py 中实现SpringBoot工程生成器。
+
+输入：output/{系统名称}/schema.json + component_library/ 下的组件
+输出：generated_projects/{系统slug}/backend/ 下的完整Maven工程
+
+生成逻辑：
+
+1. pom.xml
+   依赖固定：SpringBoot 3.2、MyBatisPlus 3.5、MySQL驱动、
+   Lombok、knife4j、hutool-all、jjwt
+
+2. application.yml
+   数据库配置用占位符 ${DB_HOST:localhost}/${DB_NAME}/${DB_PASSWORD}
+   MyBatisPlus开启驼峰映射和逻辑删除(is_deleted)
+
+3. 公共组件（从component_library直接复制代码块）
+   - common_web_starter：Result.java、PageResult.java、GlobalExceptionHandler.java
+   - jwt_auth_interceptor：JwtUtil.java、UserContext.java、JwtInterceptor.java、WebConfig.java
+
+4. 对每张表生成4个文件（根据schema.json的fields驱动）：
+   Entity.java：
+   - 类名=表名转大驼峰
+   - @TableName、@Data、@TableLogic（is_deleted字段）
+   - 每个字段加 @TableField 和注释
+   
+   Mapper.java：
+   - 继承BaseMapper<Entity>
+   - 只写接口，不写实现
+   
+   Mapper.xml：
+   - namespace对应Mapper接口
+   - 写一条带WHERE条件的分页查询（包含所有非删除、非审计字段的条件）
+   
+   Service.java + ServiceImpl.java：
+   - 继承IService<Entity>
+   - ServiceImpl实现基础的page/getById/save/updateById/removeById
+   - save时校验必填字段不为null
+   
+   Controller.java：
+   - @RestController @RequestMapping("/api/{表名转kebab-case}")
+   - 5个标准接口：GET分页、GET/{id}、POST新增、PUT/{id}修改、DELETE/{id}删除
+   - 每个方法返回Result<>
+
+5. 生成完成后在 generated_projects/{slug}/backend/ 下执行：
+   mvn compile -q
+   记录编译结果（成功/失败+错误信息）到 generated_projects/{slug}/build_log.json
+
+先做"在线考试系统"，编译通过后再批量。
+```
+
+### 指令三：前端脚手架生成器
+
+```
+在 bishe_factory/scaffold_frontend.py 中实现Vue3前端工程生成器。
+
+输入：output/{系统名称}/schema.json（用于生成路由和页面）
+输出：generated_projects/{系统slug}/frontend/
+
+生成逻辑：
+
+1. package.json（固定依赖版本）
+   vue@3.4、vite@5、element-plus@2、vue-router@4、pinia、axios
+
+2. vite.config.ts
+   代理 /api → http://localhost:8080
+
+3. src/utils/request.ts
+   Axios封装，自动带token，统一处理401和错误
+
+4. src/api/{表名}.ts（每张表一个文件）
+   5个函数：getPage/getById/create/update/remove
+   路径与后端Controller对应
+
+5. src/router/index.ts
+   根据schema.json的tables自动生成路由
+   每张表对应一个 /table-name 路由
+
+6. src/layout/Layout.vue
+   固定模板：左侧菜单（根据tables生成菜单项）+ 右侧内容区
+
+7. src/views/{表名}/index.vue（每张表一个页面）
+   标准增删改查模板：
+   - 搜索框+新增按钮
+   - el-table（列根据fields生成，排除id/create_time/update_time/is_deleted）
+   - 分页
+   - 新增/编辑弹窗（表单字段根据fields生成）
+   - 删除确认
+
+8. 生成后执行 npm install && npm run build
+   记录构建结果到 build_log.json
+```
+
+### 指令四：控制台新增Scaffold工作台
+
+```
+在现有 app.py 和 web/ 文件基础上，新增第三个工作台 "Scaffold"。
+
+新增后端API：
+POST /api/scaffold/start  接收 {"system_name": "在线考试系统"}
+GET  /api/scaffold/status 返回当前生成进度和各步骤状态
+GET  /api/scaffold/outputs 返回 generated_projects/ 下的项目列表
+GET  /api/scaffold/file   返回具体文件内容（用于预览）
+POST /api/scaffold/build  对指定项目触发 mvn compile + npm build
+
+web/index.html 新增 Scaffold Tab，展示：
+- 输入框选择要生成全栈工程的系统名（从output/目录读取已有底座）
+- 生成进度：SQL解析 → Entity生成 → Mapper生成 → Controller生成 → 前端生成 → 编译验证
+- 每步状态：pending/running/success/failed
+- 失败时显示错误信息
+- 生成成功后显示项目目录结构预览
+```
+
+### 指令五：更新审计脚本
+
+```
+更新 audit_project.py，新增以下审计项：
+
+1. 检查 generated_projects/ 下已有多少个全栈工程
+2. 对每个工程检查：
+   - backend/pom.xml 是否存在
+   - backend/src/main/java/ 下Entity数量是否与schema.json的tables数量一致
+   - build_log.json 是否存在，后端编译是否成功（status=success）
+   - frontend/package.json 是否存在
+   - frontend/src/views/ 下的目录数量是否与tables数量一致
+   - frontend build_log.json 是否成功
+3. 更新 AUDIT.md 输出格式，新增 Scaffold 章节
+```
+
+---
+
+## 给你的关键建议
+
+**第一，SQL解析器是不可跳过的步骤。** 不要让Codex直接生成Entity代码，必须先有`schema.json`作为中间层。原因是这个中间层可以被多个生成器复用（Entity生成、前端页面生成、测试数据生成、论文表格生成），是整条链的枢纽。
+
+**第二，先让一个题目完整跑通，再批量。** 让Codex先把"在线考试系统"从`database.sql`跑到`mvn compile`成功，中间任何一步失败都修复，整条链通了再批量处理其他9个。不要一上来就让它并发生成10个，出了问题不知道哪里错。
+
+**第三，编译验证必须是自动的。** 你说要同时接数十单，这意味着你根本没时间手动验证每个项目。`mvn compile`和`npm run build`的结果必须写入`build_log.json`，审计脚本必须读它。没有通过编译的项目不算完成，不能交付。
+
+**第四，component_library里的8个组件现在是Markdown文档，Codex需要把它们变成可以被程序读取和插入的代码块。** 建议让Codex在每个组件目录下新增一个`code_blocks.json`，把各个Java类的代码单独存成字段，脚手架生成时直接读JSON插入，不要用字符串截取Markdown。
+
+**第五，不要让Codex同时做太多事。** 上面五条指令分开执行，每条执行完让它跑审计脚本确认通过，再给下一条。这是你现有工程最宝贵的地方——有审计脚本作为"完成标准"，利用好它。

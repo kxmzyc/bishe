@@ -1,0 +1,13 @@
+{
+  "backend": {
+    "target": "generated_projects\\online_exam_system\\backend",
+    "command": "mvn.cmd compile -q",
+    "java_home": "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
+    "started_at": 1780983342103,
+    "finished_at": 1780983392105,
+    "status": "success",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

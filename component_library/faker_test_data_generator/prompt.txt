@@ -1,0 +1,10 @@
+生成一个通用的 Python 测试数据生成器方案，用于给毕设项目批量生成逼真的 MySQL INSERT 数据。
+
+输出要求：
+1. 使用 Python 3 标准库为主，可选 faker、bcrypt。
+2. 支持读取 tables.json 配置描述表、字段、外键关系。
+3. 生成 user 表 50 条真实中文姓名、手机号、头像 URL、BCrypt 假 hash。
+4. 生成业务主表 500 条关联数据，外键必须可控。
+5. 时间字段分布在 2025-01-01 到当前日期之间，update_time 晚于 create_time。
+6. 输出 generator.py、tables.json 示例、生成 SQL 示例。
+7. 输出 Markdown，代码块完整。

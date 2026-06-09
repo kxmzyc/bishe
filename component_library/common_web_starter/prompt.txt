@@ -1,0 +1,10 @@
+为 Spring Boot 3 + MyBatis-Plus 毕设项目生成一个通用 Web Starter 组件。
+
+输出要求：
+1. 统一返回 Result<T>。
+2. 分页返回 PageResult<T>，适配 MyBatis-Plus Page。
+3. 业务异常 BusinessException、错误码 ErrorCode。
+4. 全局异常处理 GlobalExceptionHandler。
+5. 参数校验错误处理，适配 jakarta.validation。
+6. Controller 示例必须简短但可运行。
+7. 输出 Markdown，Java 代码必须完整。

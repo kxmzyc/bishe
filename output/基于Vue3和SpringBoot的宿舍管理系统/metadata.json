@@ -1,0 +1,17 @@
+﻿{
+    "topic":  "基于Vue3和Spring Boot的宿舍管理系统",
+    "dir_name":  "基于Vue3和SpringBoot的宿舍管理系统",
+    "model":  "gpt-5.5",
+    "base_url":  "https://xunsuan.online",
+    "generated_at":  1780918553348,
+    "status":  "completed",
+    "database_warnings":  [
+
+                          ],
+    "backend_warnings":  [
+
+                         ],
+    "errors":  [
+
+               ]
+}

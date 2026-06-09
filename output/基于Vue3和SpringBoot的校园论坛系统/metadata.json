@@ -1,0 +1,17 @@
+﻿{
+    "topic":  "基于Vue3和Spring Boot的校园论坛系统",
+    "dir_name":  "基于Vue3和SpringBoot的校园论坛系统",
+    "model":  "gpt-5.5",
+    "base_url":  "https://xunsuan.online",
+    "generated_at":  1780918534261,
+    "status":  "completed",
+    "database_warnings":  [
+
+                          ],
+    "backend_warnings":  [
+
+                         ],
+    "errors":  [
+
+               ]
+}

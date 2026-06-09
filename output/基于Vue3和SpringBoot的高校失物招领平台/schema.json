@@ -1,0 +1,1572 @@
+{
+  "system_name": "基于Vue3和Spring Boot的高校失物招领平台",
+  "tables": [
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，存储学生、教师、后勤和管理员账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录用户名，支持学号、工号或自定义账号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "加密后的登录密码，禁止存储明文密码",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "用户真实姓名，用于失物招领联系和后台审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学生学号或教职工工号，用于校内身份识别",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "用户手机号，用于找回密码和招领联系",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "用户邮箱，用于消息通知和身份补充",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "avatar_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "用户头像图片访问地址",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "user_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户类型：1学生，2教师，3后勤人员，9系统管理员",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1正常，2待审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "college",
+      "comment": "学院信息表，维护高校学院或部门基础数据",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学院主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "college_code",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学院编码，如CS、MATH，用于系统集成和快速检索",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "college_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "学院名称，如计算机学院、外国语学院",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "学院办公联系电话，用于平台运营联系",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越小展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "学院状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "campus_location",
+      "comment": "校内地点表，维护失物或拾物发生地点的标准化信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "校内地点主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "college_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属学院ID，公共区域可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "location_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "地点名称，如一食堂、图书馆二楼、教学楼A区",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "location_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "地点类型：1教学楼，2宿舍区，3食堂，4图书馆，5操场，6办公楼，9其他",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "父级地点ID，用于楼栋、楼层、房间等层级结构",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "address_detail",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "地点详细描述，便于用户准确定位",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "longitude",
+          "type": "DECIMAL(10,7)",
+          "java_type": "BigDecimal",
+          "comment": "经度坐标，用于地图展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "latitude",
+          "type": "DECIMAL(10,7)",
+          "java_type": "BigDecimal",
+          "comment": "纬度坐标，用于地图展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "地点状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "college_id",
+          "ref_table": "college",
+          "ref_field": "id",
+          "name": "fk_campus_location_college_id"
+        },
+        {
+          "field": "parent_id",
+          "ref_table": "campus_location",
+          "ref_field": "id",
+          "name": "fk_campus_location_parent_id"
+        }
+      ]
+    },
+    {
+      "table_name": "item_category",
+      "comment": "物品分类表，维护失物和拾物的统一分类体系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "物品分类主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "父级分类ID，用于构建多级分类",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "category_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "分类名称，如证件、电子产品、书籍、钥匙",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "分类编码，如CARD、DIGITAL、BOOK、KEY",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "icon_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "分类图标访问地址，用于前端展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越小展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "分类状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "parent_id",
+          "ref_table": "item_category",
+          "ref_field": "id",
+          "name": "fk_item_category_parent_id"
+        }
+      ]
+    },
+    {
+      "table_name": "lost_item",
+      "comment": "失物发布表，存储用户丢失物品的寻物信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "失物信息主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "publisher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发布失物信息的用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "物品分类ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "location_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "疑似丢失地点ID",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "失物标题，用于列表展示和检索",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "item_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "丢失物品名称，如校园卡、黑色雨伞",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "item_color",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "物品主要颜色，如黑色、蓝色、银色",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "brand",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "物品品牌或显著标识，如Apple、得力",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "lost_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "物品丢失时间或估计丢失时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "detail_description",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "丢失物品详细描述，包括外观、特征、包装等",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_name",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "联系人姓名，默认可取发布人真实姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "联系人手机号，用于拾到者联系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "reward_amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "酬谢金额，0表示无酬谢",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "失物状态：1寻找中，2已找回，3已关闭，4待审核，5审核不通过",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "view_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "浏览次数，用于热度统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "publisher_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_lost_item_publisher_id"
+        },
+        {
+          "field": "category_id",
+          "ref_table": "item_category",
+          "ref_field": "id",
+          "name": "fk_lost_item_category_id"
+        },
+        {
+          "field": "location_id",
+          "ref_table": "campus_location",
+          "ref_field": "id",
+          "name": "fk_lost_item_location_id"
+        }
+      ]
+    },
+    {
+      "table_name": "found_item",
+      "comment": "拾物发布表，存储用户拾到物品的招领信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "拾物信息主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "publisher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发布拾物信息的用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "物品分类ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "location_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "拾到地点ID",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "拾物标题，用于列表展示和检索",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "item_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "拾到物品名称，如校园卡、耳机、钥匙",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "item_color",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "物品主要颜色，如黑色、白色、红色",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "brand",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "物品品牌或显著标识，如小米、Apple",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "found_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "拾到物品的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "detail_description",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "拾到物品详细描述，包括外观、特征、拾取环境等",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "storage_location",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "当前保管地点，如保卫处、宿管站、发布人处",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "contact_name",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "联系人姓名，默认可取发布人真实姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "联系人手机号，用于失主联系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "拾物状态：1待认领，2认领审核中，3已归还，4已关闭，5待审核，6审核不通过",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "view_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "浏览次数，用于热度统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "publisher_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_found_item_publisher_id"
+        },
+        {
+          "field": "category_id",
+          "ref_table": "item_category",
+          "ref_field": "id",
+          "name": "fk_found_item_category_id"
+        },
+        {
+          "field": "location_id",
+          "ref_table": "campus_location",
+          "ref_field": "id",
+          "name": "fk_found_item_location_id"
+        }
+      ]
+    },
+    {
+      "table_name": "item_image",
+      "comment": "物品图片表，统一存储失物和拾物相关图片",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "物品图片主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "business_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "图片所属业务类型：1失物信息，2拾物信息",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "business_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图片所属业务记录ID，当business_type为1关联lost_item.id，为2关联found_item.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "image_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "图片访问地址，用于前端展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "image_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "图片原始文件名或展示名称",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "image_size",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "图片文件大小，单位字节",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "图片排序值，数值越小展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "is_cover",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否封面图：0否，1是",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "claim_application",
+      "comment": "认领申请表，记录失主对拾物信息发起的认领流程",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "认领申请主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "found_item_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被认领的拾物信息ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "applicant_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "申请认领的用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "handler_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "处理认领申请的发布人或管理员用户ID",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "claim_reason",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "认领理由，描述为什么该物品属于申请人",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "proof_description",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "证明信息，如物品细节、照片、证件后四位等",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "申请人联系电话，便于发布人核实",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "申请状态：1待审核，2通过，3驳回，4取消，5已完成交接",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "handle_remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "审核处理备注，记录通过或驳回原因",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "handle_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "审核处理时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "return_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "物品实际归还时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "found_item_id",
+          "ref_table": "found_item",
+          "ref_field": "id",
+          "name": "fk_claim_application_found_item_id"
+        },
+        {
+          "field": "applicant_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_claim_application_applicant_id"
+        },
+        {
+          "field": "handler_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_claim_application_handler_id"
+        }
+      ]
+    },
+    {
+      "table_name": "message_notice",
+      "comment": "消息通知表，存储系统提醒、认领申请和评论回复等站内消息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "消息通知主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "receiver_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "消息接收用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "sender_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "消息发送用户ID，系统消息可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "notice_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "通知类型：1系统公告，2认领申请，3审核结果，4评论回复，5平台提醒",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "通知标题，用于消息列表展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "通知内容摘要或正文",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "related_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "关联业务类型：1失物信息，2拾物信息，3认领申请，4评论",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "related_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联业务记录ID，与related_type配合使用",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "read_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "阅读状态：0未读，1已读",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "read_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "用户阅读消息的时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "receiver_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_message_notice_receiver_id"
+        },
+        {
+          "field": "sender_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_message_notice_sender_id"
+        }
+      ]
+    },
+    {
+      "table_name": "item_comment",
+      "comment": "物品评论表，存储失物和拾物信息下的用户留言与回复",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评论主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发表评论的用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "父级评论ID，用于评论回复，一级评论为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "business_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "评论所属业务类型：1失物信息，2拾物信息",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "business_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评论所属业务记录ID，当business_type为1关联lost_item.id，为2关联found_item.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "评论内容，用于线索补充、沟通提醒或信息纠错",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "评论状态：0隐藏，1正常，2待审核，3审核不通过",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_item_comment_user_id"
+        },
+        {
+          "field": "parent_id",
+          "ref_table": "item_comment",
+          "ref_field": "id",
+          "name": "fk_item_comment_parent_id"
+        }
+      ]
+    },
+    {
+      "table_name": "user_favorite",
+      "comment": "用户收藏表，记录用户收藏的失物或拾物信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "收藏主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "收藏用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "business_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "收藏业务类型：1失物信息，2拾物信息",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "business_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "收藏业务记录ID，当business_type为1关联lost_item.id，为2关联found_item.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "favorite_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "收藏时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_user_favorite_user_id"
+        }
+      ]
+    }
+  ]
+}

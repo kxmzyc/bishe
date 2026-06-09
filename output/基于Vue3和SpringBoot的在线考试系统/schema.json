@@ -1,0 +1,1541 @@
+{
+  "system_name": "基于Vue3和Spring Boot的在线考试系统",
+  "tables": [
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，存储管理员、教师、学生等登录主体信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录账号，全系统唯一，用于登录认证",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "登录密码密文，建议存储BCrypt加密后的密码",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户真实姓名，用于考试展示和成绩统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号，用于联系用户和找回密码",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "邮箱地址，用于通知和账号绑定",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "role_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户角色类型：1管理员，2教师，3学生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "class_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属班级ID，仅学生用户必填，关联student_class.id",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间，用于审计和安全分析",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "class_id",
+          "ref_table": "student_class",
+          "ref_field": "id",
+          "name": "fk_sys_user_class"
+        }
+      ]
+    },
+    {
+      "table_name": "student_class",
+      "comment": "学生班级表，存储学生所属行政班级信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "班级主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "class_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "班级名称，例如软件工程2101班",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "grade_year",
+          "type": "SMALLINT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "入学年份或年级年份，例如2021",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "major_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "专业名称，例如软件工程、计算机科学与技术",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "college_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "学院名称，例如计算机学院",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "head_teacher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "班主任或负责教师ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "班级备注信息，用于补充说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "head_teacher_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_student_class_head_teacher"
+        }
+      ]
+    },
+    {
+      "table_name": "subject",
+      "comment": "考试科目表，存储题库和试卷归属的课程科目信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "科目主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "subject_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "科目名称，例如Java程序设计、数据库原理",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "subject_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "科目编码，全系统唯一，用于业务检索和导入",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "科目描述，说明课程范围和考试内容",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "creator_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "创建人用户ID，通常为教师或管理员，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "科目状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "creator_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_subject_creator"
+        }
+      ]
+    },
+    {
+      "table_name": "question",
+      "comment": "题库题目表，存储各科目的题干、答案、难度和题型信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "题目主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "subject_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属科目ID，关联subject.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "creator_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "出题人用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "question_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "题型：1单选题，2多选题，3判断题，4填空题，5简答题",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "difficulty",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "难度等级：1简单，2中等，3困难",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "2"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "题干内容，存储题目的完整描述",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "analysis",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "题目解析，用于考试结束后查看答案说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "answer_text",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "标准答案文本，主观题、判断题、填空题可直接使用；选择题可存储正确选项标识",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "score",
+          "type": "DECIMAL(6,2)",
+          "java_type": "BigDecimal",
+          "comment": "题目默认分值，组卷时可被试卷题目分值覆盖",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "题目状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "subject_id",
+          "ref_table": "subject",
+          "ref_field": "id",
+          "name": "fk_question_subject"
+        },
+        {
+          "field": "creator_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_question_creator"
+        }
+      ]
+    },
+    {
+      "table_name": "question_option",
+      "comment": "题目选项表，存储单选题和多选题的候选答案信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "题目选项主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "question_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属题目ID，关联question.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "option_label",
+          "type": "VARCHAR(10)",
+          "java_type": "String",
+          "comment": "选项标识，例如A、B、C、D",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "option_content",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "选项内容，存储选择题的具体候选答案",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "is_correct",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否正确答案：0否，1是；多选题可存在多个正确选项",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "选项排序号，数值越小展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "question_id",
+          "ref_table": "question",
+          "ref_field": "id",
+          "name": "fk_question_option_question"
+        }
+      ]
+    },
+    {
+      "table_name": "exam_paper",
+      "comment": "考试试卷表，存储试卷基本信息、总分、及格分和状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "试卷主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "paper_name",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "试卷名称，例如Java程序设计期末考试A卷",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "subject_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属科目ID，关联subject.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "creator_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "创建试卷的教师或管理员ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "total_score",
+          "type": "DECIMAL(7,2)",
+          "java_type": "BigDecimal",
+          "comment": "试卷总分，由试卷题目分值汇总得到",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "pass_score",
+          "type": "DECIMAL(7,2)",
+          "java_type": "BigDecimal",
+          "comment": "及格分数，用于成绩判定",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "60.00"
+        },
+        {
+          "name": "question_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "试卷题目数量，由试卷题目关联记录统计得到",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "paper_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "试卷类型：1固定试卷，2随机试卷",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "试卷状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "试卷说明，用于描述适用范围和组卷规则",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "subject_id",
+          "ref_table": "subject",
+          "ref_field": "id",
+          "name": "fk_exam_paper_subject"
+        },
+        {
+          "field": "creator_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_exam_paper_creator"
+        }
+      ]
+    },
+    {
+      "table_name": "exam_paper_question",
+      "comment": "试卷题目关联表，维护试卷包含的题目、分值和排序",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "试卷题目关联主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "paper_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "试卷ID，关联exam_paper.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "question_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "题目ID，关联question.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "question_score",
+          "type": "DECIMAL(6,2)",
+          "java_type": "BigDecimal",
+          "comment": "该题在当前试卷中的分值",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "题目在试卷中的排序号，数值越小越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "paper_id",
+          "ref_table": "exam_paper",
+          "ref_field": "id",
+          "name": "fk_exam_paper_question_paper"
+        },
+        {
+          "field": "question_id",
+          "ref_table": "question",
+          "ref_field": "id",
+          "name": "fk_exam_paper_question_question"
+        }
+      ]
+    },
+    {
+      "table_name": "exam",
+      "comment": "考试发布表，存储一次考试的时间、试卷、发布人和状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "exam_name",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "考试名称，例如Java程序设计期末考试",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "paper_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试使用的试卷ID，关联exam_paper.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "subject_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试所属科目ID，关联subject.id，便于按科目统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "creator_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发布考试的教师或管理员ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "start_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "考试开始时间，学生只能在该时间之后进入考试",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "end_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "考试结束时间，学生超过该时间不能继续提交",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "duration_minutes",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "考试时长，单位分钟，用于前端倒计时和自动交卷",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "allow_submit_times",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "允许提交次数，默认1次",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "考试状态：0未发布，1已发布，2已结束",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "考试备注或注意事项，展示给学生查看",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "paper_id",
+          "ref_table": "exam_paper",
+          "ref_field": "id",
+          "name": "fk_exam_paper"
+        },
+        {
+          "field": "subject_id",
+          "ref_table": "subject",
+          "ref_field": "id",
+          "name": "fk_exam_subject"
+        },
+        {
+          "field": "creator_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_exam_creator"
+        }
+      ]
+    },
+    {
+      "table_name": "exam_student",
+      "comment": "考试考生表，维护考试与学生之间的可参加关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试考生关联主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "exam_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试ID，关联exam.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "class_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生考试时所属班级ID，关联student_class.id，用于历史统计",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "assign_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "分配方式：1按班级分配，2按学生单独分配",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "考试参与状态：0未开始，1考试中，2已交卷，3缺考",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "exam_id",
+          "ref_table": "exam",
+          "ref_field": "id",
+          "name": "fk_exam_student_exam"
+        },
+        {
+          "field": "student_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_exam_student_student"
+        },
+        {
+          "field": "class_id",
+          "ref_table": "student_class",
+          "ref_field": "id",
+          "name": "fk_exam_student_class"
+        }
+      ]
+    },
+    {
+      "table_name": "exam_record",
+      "comment": "学生考试记录表，存储学生一次考试的开始、提交、得分和状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试记录主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "exam_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试ID，关联exam.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "paper_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "试卷ID，关联exam_paper.id，记录学生作答时使用的试卷",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "start_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "学生实际开始考试时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "submit_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "学生实际提交试卷时间，未提交时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "used_seconds",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "实际用时，单位秒，用于统计答题效率",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "objective_score",
+          "type": "DECIMAL(7,2)",
+          "java_type": "BigDecimal",
+          "comment": "客观题得分，系统自动判分结果",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "subjective_score",
+          "type": "DECIMAL(7,2)",
+          "java_type": "BigDecimal",
+          "comment": "主观题得分，教师批阅结果",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "total_score",
+          "type": "DECIMAL(7,2)",
+          "java_type": "BigDecimal",
+          "comment": "最终总分，等于客观题得分加主观题得分",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "is_passed",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否通过：0未通过，1通过，根据及格分计算",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "record_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "记录状态：0考试中，1已提交待批阅，2已完成批阅，3已作废",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "client_ip",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "考试客户端IP地址，用于异常行为追踪",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "exam_id",
+          "ref_table": "exam",
+          "ref_field": "id",
+          "name": "fk_exam_record_exam"
+        },
+        {
+          "field": "student_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_exam_record_student"
+        },
+        {
+          "field": "paper_id",
+          "ref_table": "exam_paper",
+          "ref_field": "id",
+          "name": "fk_exam_record_paper"
+        }
+      ]
+    },
+    {
+      "table_name": "answer_record",
+      "comment": "学生答题记录表，存储每道题的作答内容、得分和判题状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "答题记录主键ID，自增唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "exam_record_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试记录ID，关联exam_record.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "exam_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "考试ID，冗余关联exam.id，便于按考试快速统计答题情况",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生用户ID，冗余关联sys_user.id，便于查询学生答题明细",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "question_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "题目ID，关联question.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "question_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "答题时题型快照：1单选题，2多选题，3判断题，4填空题，5简答题",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "answer_content",
+          "type": "VARCHAR(2000)",
+          "java_type": "String",
+          "comment": "学生作答内容，选择题存储选项标识，主观题存储文本答案",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "standard_answer",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "标准答案快照，用于考试结束后判分和复核",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "question_score",
+          "type": "DECIMAL(6,2)",
+          "java_type": "BigDecimal",
+          "comment": "本题满分，来源于试卷题目分值快照",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "get_score",
+          "type": "DECIMAL(6,2)",
+          "java_type": "BigDecimal",
+          "comment": "学生本题实际得分",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "is_correct",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否答对：0错误，1正确，主观题未批阅时可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "judge_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "判题状态：0未判题，1系统已判题，2教师已批阅",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "teacher_comment",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "教师批阅评语，主要用于主观题反馈",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "exam_record_id",
+          "ref_table": "exam_record",
+          "ref_field": "id",
+          "name": "fk_answer_record_exam_record"
+        },
+        {
+          "field": "exam_id",
+          "ref_table": "exam",
+          "ref_field": "id",
+          "name": "fk_answer_record_exam"
+        },
+        {
+          "field": "student_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_answer_record_student"
+        },
+        {
+          "field": "question_id",
+          "ref_table": "question",
+          "ref_field": "id",
+          "name": "fk_answer_record_question"
+        }
+      ]
+    }
+  ]
+}

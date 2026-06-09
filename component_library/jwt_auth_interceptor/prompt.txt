@@ -1,0 +1,11 @@
+为 Spring Boot 3 + MyBatis-Plus 项目编写即插即用的 JWT 全局鉴权模块。
+
+输出要求：
+1. 使用 jjwt 0.12.x。
+2. 包含 Token 生成、解析、刷新、过期校验工具类。
+3. 包含 CurrentUser、UserContext ThreadLocal 工具。
+4. 包含 HandlerInterceptor，从 Authorization 请求头读取 Bearer Token。
+5. 包含 WebMvcConfigurer 注册拦截器，并支持白名单路径。
+6. 包含统一异常处理片段。
+7. 给出 pom.xml 和 application.yml 配置片段。
+8. 输出 Markdown，代码必须完整。

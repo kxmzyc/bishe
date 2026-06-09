@@ -1,0 +1,10 @@
+{
+  "slug": "excel_import_export",
+  "name": "Excel 导入导出组件",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1780979490367,
+  "status": "completed",
+  "warnings": [],
+  "errors": []
+}

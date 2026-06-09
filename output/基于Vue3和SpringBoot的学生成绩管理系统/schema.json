@@ -1,0 +1,1383 @@
+{
+  "system_name": "基于Vue3和Spring Boot的学生成绩管理系统",
+  "tables": [
+    {
+      "table_name": "sys_role",
+      "comment": "系统角色表，维护学生成绩管理系统中的用户角色信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，角色唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "role_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色编码，如ADMIN、TEACHER、STUDENT，用于权限判断",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色名称，如系统管理员、任课教师、学生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_sort",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "角色排序值，数值越小显示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "角色状态：0-禁用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "角色备注说明，用于描述角色职责范围",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，保存管理员、教师、学生的统一登录账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，用户唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "role_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "角色ID，关联sys_role.id，表示用户所属角色",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录用户名，全系统唯一，用于登录认证",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "登录密码哈希值，禁止存储明文密码",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户真实姓名，用于页面展示和业务审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0-未知，1-男，2-女",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号码，用于联系和找回账号",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "电子邮箱，用于通知和账号绑定",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "avatar_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "头像URL，保存用户头像文件访问地址",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0-禁用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "最后登录时间，用于安全审计",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录账号创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录账号最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "role_id",
+          "ref_table": "sys_role",
+          "ref_field": "id",
+          "name": "fk_sys_user_role"
+        }
+      ]
+    },
+    {
+      "table_name": "department",
+      "comment": "院系表，维护学校院系基础信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，院系唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "department_code",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "院系编码，如CS、MATH，用于业务唯一识别",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "department_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "院系名称，如计算机学院、数学学院",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "leader_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "院系负责人姓名，用于教务管理展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "院系联系电话",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "office_location",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "院系办公地点",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "院系状态：0-停用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录院系数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录院系数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "major",
+      "comment": "专业表，维护院系下属专业信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，专业唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "院系ID，关联department.id，表示专业所属院系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "major_code",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "专业编码，如080901，用于专业唯一识别",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "major_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "专业名称，如计算机科学与技术",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "education_years",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "标准学制年限，通常为3、4或5年",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "4"
+        },
+        {
+          "name": "degree_type",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "授予学位类型，如工学学士、理学学士",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "专业状态：0-停用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录专业数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录专业数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_major_department"
+        }
+      ]
+    },
+    {
+      "table_name": "class_info",
+      "comment": "班级表，维护专业下的行政班级信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，班级唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "major_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "专业ID，关联major.id，表示班级所属专业",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "class_code",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "班级编码，如CS202201，用于班级唯一识别",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "class_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "班级名称，如计科2022级1班",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "grade_year",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "入学年份，如2022，用于区分年级",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "head_teacher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "班主任教师ID，关联teacher.id；建表后通过外键补充约束",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "student_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "班级学生人数冗余统计值，可由学生表定期同步",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "班级状态：0-停用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录班级数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录班级数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "major_id",
+          "ref_table": "major",
+          "ref_field": "id",
+          "name": "fk_class_info_major"
+        },
+        {
+          "field": "head_teacher_id",
+          "ref_table": "teacher",
+          "ref_field": "id",
+          "name": "fk_class_info_head_teacher"
+        }
+      ]
+    },
+    {
+      "table_name": "student",
+      "comment": "学生表，维护学生学籍和班级归属信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，学生唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户ID，关联sys_user.id，用于学生登录系统",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "class_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "班级ID，关联class_info.id，表示学生所属班级",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学号，全校唯一，是学生业务身份标识",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "学生姓名，用于成绩登记和查询展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0-未知，1-男，2-女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "出生日期，用于学生档案管理",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "id_card_no",
+          "type": "VARCHAR(18)",
+          "java_type": "String",
+          "comment": "身份证号，可为空，需在应用层脱敏展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "enrollment_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "入学日期，用于学籍管理",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "graduation_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "毕业日期，未毕业学生为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "student_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "学籍状态：0-休学，1-在读，2-毕业，3-退学",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录学生数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录学生数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_student_user"
+        },
+        {
+          "field": "class_id",
+          "ref_table": "class_info",
+          "ref_field": "id",
+          "name": "fk_student_class"
+        }
+      ]
+    },
+    {
+      "table_name": "teacher",
+      "comment": "教师表，维护教师档案和院系归属信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，教师唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户ID，关联sys_user.id，用于教师登录系统",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "院系ID，关联department.id，表示教师所属院系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "teacher_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "教师工号，全校唯一，是教师业务身份标识",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "teacher_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "教师姓名，用于课程安排和成绩录入展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0-未知，1-男，2-女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "职称，如讲师、副教授、教授",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "hire_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "入职日期，用于教师档案管理",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "teacher_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "教师状态：0-离职，1-在职，2-停聘",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录教师数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录教师数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_teacher_user"
+        },
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_teacher_department"
+        }
+      ]
+    },
+    {
+      "table_name": "course",
+      "comment": "课程表，维护课程基础信息和学分学时信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，课程唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "开课院系ID，关联department.id，表示课程归属院系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "course_code",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "课程编码，全校唯一，如CS101",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "course_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "课程名称，如数据结构、数据库原理",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "course_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "课程类型：1-必修，2-选修，3-公共课，4-实践课",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "credit",
+          "type": "DECIMAL(3,1)",
+          "java_type": "BigDecimal",
+          "comment": "课程学分，如2.0、3.5，用于绩点计算",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "total_hours",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "总学时，表示课程教学总课时",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "exam_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "考核方式：1-考试，2-考查，3-论文，4-项目",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "课程状态：0-停用，1-启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录课程数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录课程数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_course_department"
+        }
+      ]
+    },
+    {
+      "table_name": "teaching_task",
+      "comment": "教学任务表，维护课程、教师、班级、学年学期之间的授课关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，教学任务唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "course_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "课程ID，关联course.id，表示本次教学任务对应课程",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "teacher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "任课教师ID，关联teacher.id，表示负责授课教师",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "class_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "授课班级ID，关联class_info.id，表示本次授课面向的班级",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "academic_year",
+          "type": "VARCHAR(9)",
+          "java_type": "String",
+          "comment": "学年，如2024-2025，用于区分教学年度",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "semester",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "学期：1-第一学期，2-第二学期，3-小学期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "max_score",
+          "type": "DECIMAL(5,2)",
+          "java_type": "BigDecimal",
+          "comment": "课程满分，默认100分，用于成绩校验",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "100.00"
+        },
+        {
+          "name": "usual_score_ratio",
+          "type": "DECIMAL(5,2)",
+          "java_type": "BigDecimal",
+          "comment": "平时成绩占比百分数，如30.00表示30%",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "30.00"
+        },
+        {
+          "name": "exam_score_ratio",
+          "type": "DECIMAL(5,2)",
+          "java_type": "BigDecimal",
+          "comment": "考试成绩占比百分数，如70.00表示70%",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "70.00"
+        },
+        {
+          "name": "task_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "教学任务状态：0-未开始，1-进行中，2-已结课，3-已归档",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录教学任务创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录教学任务最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "course_id",
+          "ref_table": "course",
+          "ref_field": "id",
+          "name": "fk_teaching_task_course"
+        },
+        {
+          "field": "teacher_id",
+          "ref_table": "teacher",
+          "ref_field": "id",
+          "name": "fk_teaching_task_teacher"
+        },
+        {
+          "field": "class_id",
+          "ref_table": "class_info",
+          "ref_field": "id",
+          "name": "fk_teaching_task_class"
+        }
+      ]
+    },
+    {
+      "table_name": "student_score",
+      "comment": "学生成绩表，记录学生在具体教学任务中的成绩明细、审核状态和绩点信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "主键ID，学生成绩记录唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "teaching_task_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "教学任务ID，关联teaching_task.id，表示成绩所属课程教学任务",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "学生ID，关联student.id，表示成绩所属学生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "usual_score",
+          "type": "DECIMAL(5,2)",
+          "java_type": "BigDecimal",
+          "comment": "平时成绩，允许为空，录入后参与总评计算",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "exam_score",
+          "type": "DECIMAL(5,2)",
+          "java_type": "BigDecimal",
+          "comment": "期末或考试成绩，允许为空，录入后参与总评计算",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "total_score",
+          "type": "DECIMAL(5,2)",
+          "java_type": "BigDecimal",
+          "comment": "总评成绩，可由平时成绩和考试成绩按比例计算得到",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "grade_point",
+          "type": "DECIMAL(3,2)",
+          "java_type": "BigDecimal",
+          "comment": "绩点，如4.00、3.50，用于学业评价",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "pass_flag",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否通过：0-未通过，1-通过；总评成绩为空时可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "score_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "成绩状态：0-未录入，1-已保存，2-已提交，3-已审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "submit_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "提交时间，教师提交成绩时记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "audit_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "审核时间，管理员或教务审核成绩时记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "audit_user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "审核用户ID，关联sys_user.id，记录执行审核的用户",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "成绩备注，如缓考、缺考、作弊、补考说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录成绩数据创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录成绩数据最后修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0-未删除，1-已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "teaching_task_id",
+          "ref_table": "teaching_task",
+          "ref_field": "id",
+          "name": "fk_student_score_task"
+        },
+        {
+          "field": "student_id",
+          "ref_table": "student",
+          "ref_field": "id",
+          "name": "fk_student_score_student"
+        },
+        {
+          "field": "audit_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_student_score_audit_user"
+        }
+      ]
+    }
+  ]
+}

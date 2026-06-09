@@ -1,0 +1,10 @@
+为 Spring Boot 3 项目编写一个轻量级 Redis 分布式缓存切面。
+
+输出要求：
+1. 自定义注解 @CacheResult，支持 key、prefix、expire、timeUnit。
+2. 使用 Spring AOP 拦截方法返回值。
+3. 使用 RedisTemplate 或 StringRedisTemplate 存取 JSON。
+4. 支持 SpEL 表达式构建缓存 key。
+5. 缓存空值策略要说明并在代码中体现。
+6. 包含 pom.xml 依赖片段、Redis 配置、注解、切面类、序列化配置。
+7. 输出 Markdown，代码必须高内聚、低冗余。

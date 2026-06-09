@@ -1,0 +1,152 @@
+{
+  "component": "common_web_starter",
+  "source": "artifact.md",
+  "classes": [
+    {
+      "type": "java",
+      "filename": "Result.java",
+      "class_name": "Result",
+      "package_placeholder": "{{BASE_PACKAGE}}.web.response",
+      "content": "package {{BASE_PACKAGE}}.web.response;\n\nimport com.example.common.web.exception.ErrorCode;\n\nimport java.io.Serializable;\n\n/**\n * 统一接口返回对象\n *\n * @param <T> data 类型\n */\npublic class Result<T> implements Serializable {\n\n    private static final long serialVersionUID = 1L;\n\n    /**\n     * 业务状态码\n     */\n    private Integer code;\n\n    /**\n     * 提示信息\n     */\n    private String message;\n\n    /**\n     * 返回数据\n     */\n    private T data;\n\n    /**\n     * 是否成功\n     */\n    private Boolean success;\n\n    public Result() {\n    }\n\n    private Result(Integer code, String message, T data, Boolean success) {\n        this.code = code;\n        this.message = message;\n        this.data = data;\n        this.success = success;\n    }\n\n    public static <T> Result<T> success() {\n        return new Result<>(ErrorCode.SUCCESS.getCode(), ErrorCode.SUCCESS.getMessage(), null, true);\n    }\n\n    public static <T> Result<T> success(T data) {\n        return new Result<>(ErrorCode.SUCCESS.getCode(), ErrorCode.SUCCESS.getMessage(), data, true);\n    }\n\n    public static <T> Result<T> success(String message, T data) {\n        return new Result<>(ErrorCode.SUCCESS.getCode(), message, data, true);\n    }\n\n    public static <T> Result<T> fail() {\n        return new Result<>(ErrorCode.SYSTEM_ERROR.getCode(), ErrorCode.SYSTEM_ERROR.getMessage(), null, false);\n    }\n\n    public static <T> Result<T> fail(ErrorCode errorCode) {\n        return new Result<>(errorCode.getCode(), errorCode.getMessage(), null, false);\n    }\n\n    public static <T> Result<T> fail(ErrorCode errorCode, String message) {\n        return new Result<>(errorCode.getCode(), message, null, false);\n    }\n\n    public static <T> Result<T> fail(Integer code, String message) {\n        return new Result<>(code, message, null, false);\n    }\n\n    public static <T> Result<T> fail(Integer code, String message, T data) {\n        return new Result<>(code, message, data, false);\n    }\n\n    public Integer getCode() {\n        return code;\n    }\n\n    public Result<T> setCode(Integer code) {\n        this.code = code;\n        return this;\n    }\n\n    public String getMessage() {\n        return message;\n    }\n\n    public Result<T> setMessage(String message) {\n        this.message = message;\n        return this;\n    }\n\n    public T getData() {\n        return data;\n    }\n\n    public Result<T> setData(T data) {\n        this.data = data;\n        return this;\n    }\n\n    public Boolean getSuccess() {\n        return success;\n    }\n\n    public Result<T> setSuccess(Boolean success) {\n        this.success = success;\n        return this;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "PageResult.java",
+      "class_name": "PageResult",
+      "package_placeholder": "{{BASE_PACKAGE}}.web.response",
+      "content": "package {{BASE_PACKAGE}}.web.response;\n\nimport com.baomidou.mybatisplus.core.metadata.IPage;\n\nimport java.io.Serializable;\nimport java.util.Collections;\nimport java.util.List;\n\n/**\n * 分页返回对象\n *\n * @param <T> records 元素类型\n */\npublic class PageResult<T> implements Serializable {\n\n    private static final long serialVersionUID = 1L;\n\n    /**\n     * 当前页码\n     */\n    private Long current;\n\n    /**\n     * 每页条数\n     */\n    private Long size;\n\n    /**\n     * 总条数\n     */\n    private Long total;\n\n    /**\n     * 总页数\n     */\n    private Long pages;\n\n    /**\n     * 数据列表\n     */\n    private List<T> records;\n\n    public PageResult() {\n    }\n\n    public PageResult(Long current, Long size, Long total, Long pages, List<T> records) {\n        this.current = current;\n        this.size = size;\n        this.total = total;\n        this.pages = pages;\n        this.records = records;\n    }\n\n    public static <T> PageResult<T> empty(Long current, Long size) {\n        return new PageResult<>(current, size, 0L, 0L, Collections.emptyList());\n    }\n\n    public static <T> PageResult<T> of(IPage<T> page) {\n        if (page == null) {\n            return empty(1L, 10L);\n        }\n\n        return new PageResult<>(\n                page.getCurrent(),\n                page.getSize(),\n                page.getTotal(),\n                page.getPages(),\n                page.getRecords() == null ? Collections.emptyList() : page.getRecords()\n        );\n    }\n\n    /**\n     * 用于 Entity 分页后转换为 VO 分页\n     *\n     * @param page    原 MyBatis-Plus 分页对象\n     * @param records 转换后的 records\n     * @param <T>     VO 类型\n     * @return PageResult\n     */\n    public static <T> PageResult<T> of(IPage<?> page, List<T> records) {\n        if (page == null) {\n            return empty(1L, 10L);\n        }\n\n        return new PageResult<>(\n                page.getCurrent(),\n                page.getSize(),\n                page.getTotal(),\n                page.getPages(),\n                records == null ? Collections.emptyList() : records\n        );\n    }\n\n    public Long getCurrent() {\n        return current;\n    }\n\n    public PageResult<T> setCurrent(Long current) {\n        this.current = current;\n        return this;\n    }\n\n    public Long getSize() {\n        return size;\n    }\n\n    public PageResult<T> setSize(Long size) {\n        this.size = size;\n        return this;\n    }\n\n    public Long getTotal() {\n        return total;\n    }\n\n    public PageResult<T> setTotal(Long total) {\n        this.total = total;\n        return this;\n    }\n\n    public Long getPages() {\n        return pages;\n    }\n\n    public PageResult<T> setPages(Long pages) {\n        this.pages = pages;\n        return this;\n    }\n\n    public List<T> getRecords() {\n        return records;\n    }\n\n    public PageResult<T> setRecords(List<T> records) {\n        this.records = records;\n        return this;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "ErrorCode.java",
+      "class_name": "ErrorCode",
+      "package_placeholder": "{{BASE_PACKAGE}}.web.exception",
+      "content": "package {{BASE_PACKAGE}}.web.exception;\n\n/**\n * 通用错误码\n */\npublic enum ErrorCode {\n\n    SUCCESS(0, \"成功\"),\n\n    PARAM_ERROR(40000, \"请求参数错误\"),\n    UNAUTHORIZED(40100, \"未登录或登录已过期\"),\n    FORBIDDEN(40300, \"无权限访问\"),\n    NOT_FOUND(40400, \"请求资源不存在\"),\n    METHOD_NOT_ALLOWED(40500, \"请求方法不支持\"),\n\n    BUSINESS_ERROR(50000, \"业务处理失败\"),\n    SYSTEM_ERROR(50001, \"系统内部异常\"),\n    THIRD_PARTY_ERROR(50002, \"第三方服务异常\"),\n    TOO_MANY_REQUESTS(42900, \"请求过于频繁\");\n\n    private final Integer code;\n\n    private final String message;\n\n    ErrorCode(Integer code, String message) {\n        this.code = code;\n        this.message = message;\n    }\n\n    public Integer getCode() {\n        return code;\n    }\n\n    public String getMessage() {\n        return message;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "BusinessException.java",
+      "class_name": "BusinessException",
+      "package_placeholder": "{{BASE_PACKAGE}}.web.exception",
+      "content": "package {{BASE_PACKAGE}}.web.exception;\n\n/**\n * 业务异常\n */\npublic class BusinessException extends RuntimeException {\n\n    private final Integer code;\n\n    private final String message;\n\n    public BusinessException(ErrorCode errorCode) {\n        super(errorCode.getMessage());\n        this.code = errorCode.getCode();\n        this.message = errorCode.getMessage();\n    }\n\n    public BusinessException(ErrorCode errorCode, String message) {\n        super(message);\n        this.code = errorCode.getCode();\n        this.message = message;\n    }\n\n    public BusinessException(Integer code, String message) {\n        super(message);\n        this.code = code;\n        this.message = message;\n    }\n\n    public BusinessException(ErrorCode errorCode, Throwable cause) {\n        super(errorCode.getMessage(), cause);\n        this.code = errorCode.getCode();\n        this.message = errorCode.getMessage();\n    }\n\n    public BusinessException(ErrorCode errorCode, String message, Throwable cause) {\n        super(message, cause);\n        this.code = errorCode.getCode();\n        this.message = message;\n    }\n\n    public Integer getCode() {\n        return code;\n    }\n\n    @Override\n    public String getMessage() {\n        return message;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "GlobalExceptionHandler.java",
+      "class_name": "GlobalExceptionHandler",
+      "package_placeholder": "{{BASE_PACKAGE}}.web.exception",
+      "content": "package {{BASE_PACKAGE}}.web.exception;\n\nimport com.example.common.web.response.Result;\nimport jakarta.validation.ConstraintViolation;\nimport jakarta.validation.ConstraintViolationException;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.http.converter.HttpMessageNotReadableException;\nimport org.springframework.validation.BindException;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.HttpRequestMethodNotSupportedException;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.MissingServletRequestParameterException;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\nimport org.springframework.web.method.annotation.HandlerMethodValidationException;\nimport org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;\nimport org.springframework.web.servlet.NoHandlerFoundException;\n\nimport java.util.List;\nimport java.util.stream.Collectors;\n\n/**\n * 全局异常处理器\n */\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    /**\n     * 业务异常\n     */\n    @ExceptionHandler(BusinessException.class)\n    public ResponseEntity<Result<Void>> handleBusinessException(BusinessException ex) {\n        return ResponseEntity\n                .status(HttpStatus.OK)\n                .body(Result.fail(ex.getCode(), ex.getMessage()));\n    }\n\n    /**\n     * @RequestBody + @Valid 参数校验异常\n     */\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    public ResponseEntity<Result<List<String>>> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {\n        List<String> errors = ex.getBindingResult()\n                .getFieldErrors()\n                .stream()\n                .map(this::formatFieldError)\n                .collect(Collectors.toList());\n\n        String message = String.join(\"；\", errors);\n\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR.getCode(), message, errors));\n    }\n\n    /**\n     * 表单对象参数绑定异常\n     */\n    @ExceptionHandler(BindException.class)\n    public ResponseEntity<Result<List<String>>> handleBindException(BindException ex) {\n        List<String> errors = ex.getBindingResult()\n                .getFieldErrors()\n                .stream()\n                .map(this::formatFieldError)\n                .collect(Collectors.toList());\n\n        String message = String.join(\"；\", errors);\n\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR.getCode(), message, errors));\n    }\n\n    /**\n     * @RequestParam / @PathVariable + @Validated 参数校验异常\n     */\n    @ExceptionHandler(ConstraintViolationException.class)\n    public ResponseEntity<Result<List<String>>> handleConstraintViolationException(ConstraintViolationException ex) {\n        List<String> errors = ex.getConstraintViolations()\n                .stream()\n                .map(this::formatConstraintViolation)\n                .collect(Collectors.toList());\n\n        String message = String.join(\"；\", errors);\n\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR.getCode(), message, errors));\n    }\n\n    /**\n     * Spring Boot 3 / Spring 6 方法级参数校验异常\n     */\n    @ExceptionHandler(HandlerMethodValidationException.class)\n    public ResponseEntity<Result<Void>> handleHandlerMethodValidationException(HandlerMethodValidationException ex) {\n        String message = ex.getAllErrors()\n                .stream()\n                .map(error -> error.getDefaultMessage() == null ? ErrorCode.PARAM_ERROR.getMessage() : error.getDefaultMessage())\n                .collect(Collectors.joining(\"；\"));\n\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR, message));\n    }\n\n    /**\n     * 缺少请求参数\n     */\n    @ExceptionHandler(MissingServletRequestParameterException.class)\n    public ResponseEntity<Result<Void>> handleMissingServletRequestParameterException(MissingServletRequestParameterException ex) {\n        String message = \"缺少必填参数：\" + ex.getParameterName();\n\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR, message));\n    }\n\n    /**\n     * 参数类型转换失败\n     */\n    @ExceptionHandler(MethodArgumentTypeMismatchException.class)\n    public ResponseEntity<Result<Void>> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException ex) {\n        String requiredType = ex.getRequiredType() == null ? \"未知类型\" : ex.getRequiredType().getSimpleName();\n        String message = \"参数类型错误：\" + ex.getName() + \"，期望类型：\" + requiredType;\n\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR, message));\n    }\n\n    /**\n     * JSON 格式错误、请求体不可读\n     */\n    @ExceptionHandler(HttpMessageNotReadableException.class)\n    public ResponseEntity<Result<Void>> handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {\n        return ResponseEntity\n                .status(HttpStatus.BAD_REQUEST)\n                .body(Result.fail(ErrorCode.PARAM_ERROR, \"请求体格式错误，请检查 JSON 格式\"));\n    }\n\n    /**\n     * 请求方式不支持\n     */\n    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)\n    public ResponseEntity<Result<Void>> handleHttpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException ex) {\n        String message = \"不支持 \" + ex.getMethod() + \" 请求\";\n\n        return ResponseEntity\n                .status(HttpStatus.METHOD_NOT_ALLOWED)\n                .body(Result.fail(ErrorCode.METHOD_NOT_ALLOWED, message));\n    }\n\n    /**\n     * 404\n     *\n     * 需要配置：\n     * spring.mvc.throw-exception-if-no-handler-found=true\n     * spring.web.resources.add-mappings=false\n     */\n    @ExceptionHandler(NoHandlerFoundException.class)\n    public ResponseEntity<Result<Void>> handleNoHandlerFoundException(NoHandlerFoundException ex) {\n        String message = \"接口不存在：\" + ex.getRequestURL();\n\n        return ResponseEntity\n                .status(HttpStatus.NOT_FOUND)\n                .body(Result.fail(ErrorCode.NOT_FOUND, message));\n    }\n\n    /**\n     * 兜底异常\n     */\n    @ExceptionHandler(Exception.class)\n    public ResponseEntity<Result<Void>> handleException(Exception ex) {\n        return ResponseEntity\n                .status(HttpStatus.INTERNAL_SERVER_ERROR)\n                .body(Result.fail(ErrorCode.SYSTEM_ERROR));\n    }\n\n    private String formatFieldError(FieldError fieldError) {\n        String field = fieldError.getField();\n        String message = fieldError.getDefaultMessage();\n        return field + \" \" + message;\n    }\n\n    private String formatConstraintViolation(ConstraintViolation<?> violation) {\n        String path = violation.getPropertyPath() == null ? \"\" : violation.getPropertyPath().toString();\n        String message = violation.getMessage();\n        return path + \" \" + message;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "CommonWebAutoConfiguration.java",
+      "class_name": "CommonWebAutoConfiguration",
+      "package_placeholder": "{{BASE_PACKAGE}}.web.autoconfigure",
+      "content": "package {{BASE_PACKAGE}}.web.autoconfigure;\n\nimport com.example.common.web.exception.GlobalExceptionHandler;\nimport org.springframework.boot.autoconfigure.AutoConfiguration;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Conditional;\n\n/**\n * Common Web Starter 自动配置\n */\n@AutoConfiguration\npublic class CommonWebAutoConfiguration {\n\n    @Bean\n    public GlobalExceptionHandler globalExceptionHandler() {\n        return new GlobalExceptionHandler();\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "DemoApplication.java",
+      "class_name": "DemoApplication",
+      "package_placeholder": "{{BASE_PACKAGE}}",
+      "content": "package {{BASE_PACKAGE}};\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class DemoApplication {\n\n    public static void main(String[] args) {\n        SpringApplication.run(DemoApplication.class, args);\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "UserController.java",
+      "class_name": "UserController",
+      "package_placeholder": "{{BASE_PACKAGE}}.controller",
+      "content": "package {{BASE_PACKAGE}}.controller;\n\nimport com.baomidou.mybatisplus.extension.plugins.pagination.Page;\nimport com.example.common.web.exception.BusinessException;\nimport com.example.common.web.exception.ErrorCode;\nimport com.example.common.web.response.PageResult;\nimport com.example.common.web.response.Result;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.Max;\nimport jakarta.validation.constraints.Min;\nimport jakarta.validation.constraints.NotBlank;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n@Validated\n@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n\n    private static final List<UserVO> MOCK_USERS = new ArrayList<>();\n\n    static {\n        MOCK_USERS.add(new UserVO(1L, \"张三\", 20));\n        MOCK_USERS.add(new UserVO(2L, \"李四\", 21));\n        MOCK_USERS.add(new UserVO(3L, \"王五\", 22));\n    }\n\n    @GetMapping(\"/{id}\")\n    public Result<UserVO> getById(@PathVariable Long id) {\n        return MOCK_USERS.stream()\n                .filter(user -> user.getId().equals(id))\n                .findFirst()\n                .map(Result::success)\n                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_FOUND, \"用户不存在\"));\n    }\n\n    @GetMapping(\"/page\")\n    public Result<PageResult<UserVO>> page(\n            @RequestParam(defaultValue = \"1\") @Min(value = 1, message = \"页码不能小于 1\") Long current,\n            @RequestParam(defaultValue = \"10\") @Min(value = 1, message = \"每页条数不能小于 1\") @Max(value = 100, message = \"每页条数不能大于 100\") Long size\n    ) {\n        Page<UserVO> page = new Page<>(current, size);\n\n        int fromIndex = Math.toIntExact(Math.min((current - 1) * size, MOCK_USERS.size()));\n        int toIndex = Math.toIntExact(Math.min(current * size, MOCK_USERS.size()));\n\n        page.setTotal(MOCK_USERS.size());\n        page.setRecords(MOCK_USERS.subList(fromIndex, toIndex));\n\n        return Result.success(PageResult.of(page));\n    }\n\n    @PostMapping\n    public Result<UserVO> create(@Valid @RequestBody CreateUserRequest request) {\n        Long id = (long) MOCK_USERS.size() + 1;\n\n        UserVO user = new UserVO(id, request.getName(), request.getAge());\n        MOCK_USERS.add(user);\n\n        return Result.success(\"创建成功\", user);\n    }\n\n    public static class CreateUserRequest {\n\n        @NotBlank(message = \"用户名不能为空\")\n        private String name;\n\n        @Min(value = 1, message = \"年龄不能小于 1\")\n        @Max(value = 120, message = \"年龄不能大于 120\")\n        private Integer age;\n\n        public CreateUserRequest() {\n        }\n\n        public String getName() {\n            return name;\n        }\n\n        public CreateUserRequest setName(String name) {\n            this.name = name;\n            return this;\n        }\n\n        public Integer getAge() {\n            return age;\n        }\n\n        public CreateUserRequest setAge(Integer age) {\n            this.age = age;\n            return this;\n        }\n    }\n\n    public static class UserVO {\n\n        private Long id;\n\n        private String name;\n\n        private Integer age;\n\n        public UserVO() {\n        }\n\n        public UserVO(Long id, String name, Integer age) {\n            this.id = id;\n            this.name = name;\n            this.age = age;\n        }\n\n        public Long getId() {\n            return id;\n        }\n\n        public UserVO setId(Long id) {\n            this.id = id;\n            return this;\n        }\n\n        public String getName() {\n            return name;\n        }\n\n        public UserVO setName(String name) {\n            this.name = name;\n            return this;\n        }\n\n        public Integer getAge() {\n            return age;\n        }\n\n        public UserVO setAge(Integer age) {\n            this.age = age;\n            return this;\n        }\n    }\n}\n"
+    }
+  ],
+  "xmls": [
+    {
+      "type": "xml",
+      "filename": "pom.xml",
+      "language": "xml",
+      "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.example</groupId>\n    <artifactId>common-web-spring-boot-starter</artifactId>\n    <version>1.0.0</version>\n    <packaging>jar</packaging>\n\n    <name>common-web-spring-boot-starter</name>\n\n    <properties>\n        <java.version>17</java.version>\n        <spring.boot.version>3.2.5</spring.boot.version>\n        <mybatis-plus.version>3.5.6</mybatis-plus.version>\n    </properties>\n\n    <dependencyManagement>\n        <dependencies>\n            <dependency>\n                <groupId>org.springframework.boot</groupId>\n                <artifactId>spring-boot-dependencies</artifactId>\n                <version>${spring.boot.version}</version>\n                <type>pom</type>\n                <scope>import</scope>\n            </dependency>\n        </dependencies>\n    </dependencyManagement>\n\n    <dependencies>\n        <!-- Spring Web -->\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>\n\n        <!-- 参数校验：jakarta.validation -->\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-validation</artifactId>\n        </dependency>\n\n        <!-- MyBatis-Plus Spring Boot 3 Starter -->\n        <dependency>\n            <groupId>com.baomidou</groupId>\n            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>\n            <version>${mybatis-plus.version}</version>\n        </dependency>\n    </dependencies>\n\n</project>\n"
+    },
+    {
+      "type": "xml",
+      "filename": "dependency-12.xml",
+      "language": "xml",
+      "content": "<dependency>\n    <groupId>com.example</groupId>\n    <artifactId>common-web-spring-boot-starter</artifactId>\n    <version>1.0.0</version>\n</dependency>\n"
+    }
+  ],
+  "yamls": [
+    {
+      "type": "yaml",
+      "filename": "application-16.yml",
+      "language": "yaml",
+      "content": "spring:\n  mvc:\n    throw-exception-if-no-handler-found: true\n  web:\n    resources:\n      add-mappings: false\n"
+    }
+  ],
+  "snippets": [
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 1,
+      "content": "common-web-spring-boot-starter\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 3,
+      "content": "src/main/java\n└── com/example/common/web\n    ├── autoconfigure\n    │   └── CommonWebAutoConfiguration.java\n    ├── exception\n    │   ├── BusinessException.java\n    │   ├── ErrorCode.java\n    │   └── GlobalExceptionHandler.java\n    └── response\n        ├── PageResult.java\n        └── Result.java\n\nsrc/main/resources\n└── META-INF/spring\n    └── org.springframework.boot.autoconfigure.AutoConfiguration.imports\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 10,
+      "content": "src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 11,
+      "content": "com.example.common.web.autoconfigure.CommonWebAutoConfiguration\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 13,
+      "content": "src/main/java\n└── com/example/demo\n    ├── DemoApplication.java\n    └── controller\n        └── UserController.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "http",
+      "index": 17,
+      "content": "GET http://localhost:8080/api/users/page?current=1&size=2\n"
+    },
+    {
+      "type": "snippet",
+      "language": "json",
+      "index": 18,
+      "content": "{\n  \"code\": 0,\n  \"message\": \"成功\",\n  \"data\": {\n    \"current\": 1,\n    \"size\": 2,\n    \"total\": 3,\n    \"pages\": 2,\n    \"records\": [\n      {\n        \"id\": 1,\n        \"name\": \"张三\",\n        \"age\": 20\n      },\n      {\n        \"id\": 2,\n        \"name\": \"李四\",\n        \"age\": 21\n      }\n    ]\n  },\n  \"success\": true\n}\n"
+    },
+    {
+      "type": "snippet",
+      "language": "http",
+      "index": 19,
+      "content": "GET http://localhost:8080/api/users/page?current=0&size=200\n"
+    },
+    {
+      "type": "snippet",
+      "language": "json",
+      "index": 20,
+      "content": "{\n  \"code\": 40000,\n  \"message\": \"page.current 页码不能小于 1；page.size 每页条数不能大于 100\",\n  \"data\": [\n    \"page.current 页码不能小于 1\",\n    \"page.size 每页条数不能大于 100\"\n  ],\n  \"success\": false\n}\n"
+    },
+    {
+      "type": "snippet",
+      "language": "http",
+      "index": 21,
+      "content": "GET http://localhost:8080/api/users/999\n"
+    },
+    {
+      "type": "snippet",
+      "language": "json",
+      "index": 22,
+      "content": "{\n  \"code\": 40400,\n  \"message\": \"用户不存在\",\n  \"data\": null,\n  \"success\": false\n}\n"
+    }
+  ]
+}

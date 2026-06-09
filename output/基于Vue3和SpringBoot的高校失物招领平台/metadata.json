@@ -1,0 +1,17 @@
+﻿{
+    "topic":  "基于Vue3和Spring Boot的高校失物招领平台",
+    "dir_name":  "基于Vue3和SpringBoot的高校失物招领平台",
+    "model":  "gpt-5.5",
+    "base_url":  "https://xunsuan.online",
+    "generated_at":  1780917965483,
+    "status":  "completed",
+    "database_warnings":  [
+
+                          ],
+    "backend_warnings":  [
+
+                         ],
+    "errors":  [
+
+               ]
+}

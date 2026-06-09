@@ -1,0 +1,9 @@
+为 Spring Boot 3 + MyBatis-Plus 项目生成一个通用 RBAC 权限模块。
+
+输出要求：
+1. 给出 sys_user、sys_role、sys_permission、sys_menu、用户角色关联、角色权限关联表 SQL。
+2. 给出权限注解 @RequirePermission。
+3. 给出权限拦截器或 AOP 切面。
+4. 给出 PermissionService 核心实现，支持加载用户权限码、缓存权限、校验权限。
+5. 兼容前端动态菜单。
+6. 输出 Markdown，SQL 和 Java 分代码块。

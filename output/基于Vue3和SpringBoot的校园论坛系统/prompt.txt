@@ -1,0 +1,26 @@
+# 基于Vue3和Spring Boot的校园论坛系统
+
+## Database Prompt
+请为《基于Vue3和Spring Boot的校园论坛系统》生成完整 MySQL 8 数据库建表脚本。
+
+硬性要求：
+1. 只输出 SQL，不要输出 Markdown 解释，不要输出代码块围栏。
+2. 至少 8-10 张业务表，符合第三范式，表之间要有清晰外键或业务关联字段。
+3. 每张表必须包含 id 主键、create_time、update_time、is_deleted 字段。
+4. 每张表和每个字段必须有详尽中文 COMMENT。
+5. 字段类型、索引、唯一约束要合理，避免只有 varchar 和 text。
+6. 表名使用小写下划线风格，字段名保持一致。
+7. 使用 InnoDB、utf8mb4、utf8mb4_general_ci。
+8. 生成的 SQL 应该可以直接保存为 database.sql 并导入 MySQL。
+
+## Backend Prompt
+请为《基于Vue3和Spring Boot的校园论坛系统》生成 Spring Boot 3 + MyBatis-Plus 的核心业务流程代码。
+
+输出要求：
+1. 用 Markdown 输出。
+2. 只给最核心、最复杂的两个 Service 层完整实现类。
+3. 每个 Service 必须包含 @Service、@RequiredArgsConstructor、@Transactional。
+4. 业务逻辑必须体现真实项目复杂度，例如库存扣减、订单状态机、审核流、预约冲突校验、考试交卷计分、权限边界等。
+5. 使用 MyBatis-Plus 的 BaseMapper 或 ServiceImpl 风格均可，但代码里的实体、Mapper、DTO 命名必须自洽。
+6. 包含必要的异常处理、并发控制思路、状态校验和中文注释。
+7. 不要输出 Controller、Entity、Mapper XML，不要写泛泛说明。

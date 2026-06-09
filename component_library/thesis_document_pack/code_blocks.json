@@ -1,0 +1,147 @@
+{
+  "component": "thesis_document_pack",
+  "source": "artifact.md",
+  "classes": [],
+  "xmls": [],
+  "yamls": [],
+  "snippets": [
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 1,
+      "content": "请为一篇计算机本科毕业设计论文生成中文摘要和英文 Abstract。\n\n论文题目：《【项目名称】的设计与实现》\n\n项目背景：\n【简要说明系统产生的背景，例如传统人工管理效率低、数据统计困难、信息共享不及时等】\n\n系统功能：\n本系统主要包括：\n1. 用户登录与注册\n2. 用户管理\n3. 角色权限管理\n4. 【核心功能模块1】\n5. 【核心功能模块2】\n6. 【核心功能模块3】\n7. 数据查询与统计\n8. 系统公告 / 日志管理\n\n技术架构：\n前端采用 Vue3、Element Plus、Axios；\n后端采用 Spring Boot 3、Spring MVC、MyBatis-Plus；\n数据库采用 MySQL；\n系统采用前后端分离架构，通过 RESTful API 进行数据交互。\n\n写作要求：\n1. 中文摘要 300～500 字。\n2. 英文 Abstract 与中文摘要含义一致。\n3. 摘要内容包括研究背景、系统目标、主要功能、技术路线、实现效果。\n4. 最后给出 3～5 个关键词。\n5. 语言正式，符合本科毕业论文风格。\n6. 不要出现“本文首先、然后、最后”过于机械的表达。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 2,
+      "content": "请为《【项目名称】的设计与实现》论文生成“需求分析”章节。\n\n系统类型：\n【例如：校园二手交易平台 / 图书管理系统 / 在线考试系统】\n\n技术架构：\nSpring Boot 3 + Vue3 + MySQL，前后端分离。\n\n用户角色：\n1. 管理员：负责系统用户、角色权限、基础数据和业务数据管理。\n2. 普通用户：【说明普通用户职责】\n3. 可选角色：【如教师、学生、商家、审核员等】\n\n核心业务功能：\n1. 登录注册\n2. 用户管理\n3. 角色权限管理\n4. 【业务功能1】\n5. 【业务功能2】\n6. 【业务功能3】\n7. 数据查询与统计\n8. 系统公告 / 日志管理\n\n请按照以下结构写作：\n3.1 系统总体需求\n3.2 用户角色分析\n3.3 功能需求分析\n    3.3.1 登录认证需求\n    3.3.2 用户管理需求\n    3.3.3 权限管理需求\n    3.3.4 核心业务模块需求\n    3.3.5 数据统计需求\n3.4 非功能需求分析\n    3.4.1 性能需求\n    3.4.2 安全性需求\n    3.4.3 易用性需求\n    3.4.4 可维护性需求\n    3.4.5 扩展性需求\n3.5 系统用例分析\n3.6 本章小结\n\n写作要求：\n1. 内容不少于 1800 字。\n2. 结合 Spring Boot + Vue3 + MySQL 系统特点。\n3. 功能需求要具体到“用户可以做什么，系统如何响应”。\n4. 非功能需求要写出可衡量指标，例如响应时间、并发量、权限控制等。\n5. 语言正式，符合本科论文规范。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 3,
+      "content": "请为《【项目名称】的设计与实现》论文生成“系统可行性分析”章节。\n\n项目说明：\n【简要描述项目用途和目标用户】\n\n技术选型：\n后端：Spring Boot 3、Spring MVC、MyBatis-Plus\n前端：Vue3、Element Plus、Axios\n数据库：MySQL\n架构：前后端分离架构\n开发工具：IntelliJ IDEA、Visual Studio Code、Navicat、Postman\n运行环境：JDK 17、Node.js、Maven、MySQL 8\n\n请按照以下结构写作：\n4.1 技术可行性分析\n4.2 经济可行性分析\n4.3 操作可行性分析\n4.4 法律可行性分析\n4.5 本章小结\n\n写作要求：\n1. 内容不少于 1200 字。\n2. 技术可行性中说明 Spring Boot 3、Vue3、MySQL 的成熟性和适用性。\n3. 经济可行性中说明使用开源技术，开发成本低，部署成本可控。\n4. 操作可行性中说明界面简洁、交互友好、用户学习成本低。\n5. 法律可行性中说明系统遵循合法数据使用、用户隐私保护、开源协议合规。\n6. 语言正式，符合本科毕业论文风格。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 4,
+      "content": "请为《【项目名称】的设计与实现》论文生成“系统总体设计”章节。\n\n系统技术架构：\n前端：Vue3 + Vue Router + Pinia + Element Plus + Axios\n后端：Spring Boot 3 + Spring MVC + MyBatis-Plus\n数据库：MySQL 8\n接口风格：RESTful API\n认证方式：【JWT Token / Session / Spring Security JWT】\n\n用户角色：\n1. 管理员\n2. 【普通用户角色】\n3. 【其他角色】\n\n主要功能模块：\n1. 登录认证模块\n2. 用户管理模块\n3. 角色权限模块\n4. 【业务模块1】\n5. 【业务模块2】\n6. 【业务模块3】\n7. 数据统计模块\n8. 系统日志模块\n\n请按照以下结构生成：\n5.1 系统设计目标\n5.2 系统总体架构设计\n5.3 系统功能模块设计\n5.4 系统业务流程设计\n5.5 系统权限设计\n5.6 系统接口设计\n5.7 本章小结\n\n写作要求：\n1. 内容不少于 2000 字。\n2. 系统架构设计要描述前端层、接口层、业务层、持久层、数据库层。\n3. 功能模块设计要按模块说明输入、处理逻辑、输出结果。\n4. 权限设计要说明不同角色可访问的功能范围。\n5. 接口设计要说明 RESTful API 风格，例如 GET 查询、POST 新增、PUT 修改、DELETE 删除。\n6. 可插入系统架构图、功能模块图、业务流程图的位置说明。\n7. 语言正式，符合本科毕业论文规范。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 5,
+      "content": "请为《【项目名称】的设计与实现》论文生成“数据库设计”章节。\n\n数据库：\nMySQL 8\n\n系统主要数据实体：\n1. 用户 User\n2. 角色 Role\n3. 权限 Permission\n4. 【业务实体1】\n5. 【业务实体2】\n6. 【业务实体3】\n7. 操作日志 OperationLog\n8. 系统公告 Notice\n\n请按照以下结构生成：\n6.1 数据库设计原则\n6.2 数据库概念结构设计\n6.3 数据库逻辑结构设计\n6.4 数据库表结构设计\n6.5 数据库 ER 图设计\n6.6 本章小结\n\n表结构输出要求：\n请使用 Markdown 表格输出每张表，字段包括：\n字段名、数据类型、长度、是否主键、是否允许为空、默认值、字段说明。\n\n基础表请包含：\n1. sys_user\n2. sys_role\n3. sys_permission\n4. sys_user_role\n5. sys_role_permission\n6. sys_operation_log\n7. sys_notice\n\n业务表请根据以下业务实体生成：\n【填写业务实体和字段，例如：\n商品表 product：商品名称、分类、价格、库存、图片、状态、创建时间\n订单表 orders：订单编号、用户ID、总金额、订单状态、支付状态、创建时间\n】\n\n写作要求：\n1. 内容不少于 2000 字。\n2. 说明主键、外键、索引、唯一约束的设计原因。\n3. 表结构字段命名采用小写下划线风格。\n4. 每张表包含 create_time、update_time、deleted 字段。\n5. 说明逻辑删除字段 deleted 的作用。\n6. 说明数据库如何支持业务查询、权限控制和统计分析。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 6,
+      "content": "请为《【项目名称】的设计与实现》论文生成“系统详细设计与实现”章节。\n\n技术架构：\n后端：Spring Boot 3、Spring MVC、MyBatis-Plus、MySQL\n前端：Vue3、Vue Router、Pinia、Element Plus、Axios\n认证方式：【JWT Token / Session】\n接口风格：RESTful API\n\n后端包结构：\ncom.example.project\n├── common\n├── config\n├── controller\n├── service\n├── service.impl\n├── mapper\n├── entity\n├── dto\n├── vo\n├── exception\n└── utils\n\n前端目录结构：\nsrc\n├── api\n├── assets\n├── components\n├── router\n├── stores\n├── utils\n└── views\n\n核心模块：\n1. 登录认证模块\n2. 用户管理模块\n3. 角色权限模块\n4. 【业务模块1】\n5. 【业务模块2】\n6. 【业务模块3】\n7. 数据统计模块\n8. 系统日志模块\n\n请按照以下结构生成：\n7.1 开发环境介绍\n7.2 后端项目结构设计\n7.3 前端项目结构设计\n7.4 登录认证模块设计与实现\n7.5 用户管理模块设计与实现\n7.6 角色权限模块设计与实现\n7.7 核心业务模块设计与实现\n7.8 数据统计模块设计与实现\n7.9 系统异常处理设计\n7.10 本章小结\n\n写作要求：\n1. 内容不少于 2500 字。\n2. 每个模块说明：模块职责、接口路径、请求方式、核心处理流程、返回结果。\n3. 对后端分层架构进行说明：Controller、Service、Mapper、Entity、DTO、VO。\n4. 对前端页面实现进行说明：页面组件、路由配置、接口调用、表单校验、数据渲染。\n5. 登录模块需说明 Token 生成、Token 存储、请求拦截器、权限校验流程。\n6. 异常处理需说明统一返回格式、业务异常、参数校验异常。\n7. 可插入时序图和流程图的位置说明。\n8. 语言正式，符合本科毕业论文规范。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 7,
+      "content": "请为《【项目名称】的设计与实现》论文生成“系统测试”章节。\n\n系统说明：\n本系统采用 Spring Boot 3 + Vue3 + MySQL 前后端分离架构。\n\n测试环境：\n操作系统：Windows 10 / Windows 11\nJDK：17\nNode.js：【版本】\nMySQL：8.0\n浏览器：Chrome / Edge\n接口测试工具：Postman\n开发工具：IntelliJ IDEA、Visual Studio Code\n\n测试模块：\n1. 登录认证模块\n2. 用户管理模块\n3. 角色权限模块\n4. 【业务模块1】\n5. 【业务模块2】\n6. 【业务模块3】\n7. 数据统计模块\n\n请按照以下结构生成：\n8.1 测试目的\n8.2 测试环境\n8.3 测试方法\n8.4 功能测试\n8.5 接口测试\n8.6 性能测试\n8.7 安全性测试\n8.8 测试结果分析\n8.9 本章小结\n\n测试用例要求：\n请用 Markdown 表格生成测试用例，字段包括：\n测试编号、测试模块、测试内容、前置条件、测试步骤、预期结果、实际结果、是否通过。\n\n写作要求：\n1. 内容不少于 2000 字。\n2. 至少生成 12 条功能测试用例。\n3. 至少生成 6 条接口测试用例。\n4. 性能测试要包含响应时间、并发访问、分页查询等测试。\n5. 安全测试要包含登录校验、越权访问、SQL 注入、XSS 输入等测试。\n6. 测试结果分析要说明系统功能基本满足需求。\n7. 语言正式，符合本科毕业论文风格。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 8,
+      "content": "请为《【项目名称】的设计与实现》论文生成“总结与展望”章节。\n\n项目说明：\n本系统基于 Spring Boot 3、Vue3 和 MySQL 实现，采用前后端分离架构，主要面向【目标用户】，用于解决【核心问题】。\n\n已实现功能：\n1. 用户登录与身份认证\n2. 用户管理\n3. 角色权限管理\n4. 【业务功能1】\n5. 【业务功能2】\n6. 【业务功能3】\n7. 数据查询与统计\n8. 系统日志 / 公告管理\n\n请按照以下结构生成：\n9.1 工作总结\n9.2 系统不足\n9.3 后续展望\n\n写作要求：\n1. 内容不少于 1000 字。\n2. 工作总结要说明系统完成了需求分析、架构设计、数据库设计、编码实现和测试验证。\n3. 系统不足要客观，例如移动端适配不足、智能化分析不足、高并发能力有限等。\n4. 后续展望要具体，例如接入 Redis 缓存、引入消息队列、优化权限模型、增加数据可视化、开发移动端。\n5. 语言自然，避免过度夸大，符合本科论文风格。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 9,
+      "content": "docs\n├── README.md\n├── 00-项目说明\n│   ├── 项目简介.md\n│   ├── 技术选型.md\n│   ├── 开发环境.md\n│   └── 部署说明.md\n│\n├── 01-论文\n│   ├── 论文目录.md\n│   ├── 摘要.md\n│   ├── 第1章-绪论.md\n│   ├── 第2章-相关技术介绍.md\n│   ├── 第3章-系统需求分析.md\n│   ├── 第4章-系统可行性分析.md\n│   ├── 第5章-系统总体设计.md\n│   ├── 第6章-数据库设计.md\n│   ├── 第7章-系统详细设计与实现.md\n│   ├── 第8章-系统测试.md\n│   ├── 第9章-总结与展望.md\n│   ├── 参考文献.md\n│   ├── 致谢.md\n│   └── 附录.md\n│\n├── 02-图表\n│   ├── drawio\n│   │   ├── 系统架构图.drawio\n│   │   ├── 系统用例图.drawio\n│   │   ├── 功能模块图.drawio\n│   │   ├── 数据库ER图.drawio\n│   │   ├── 登录认证时序图.drawio\n│   │   └── 业务流程图.drawio\n│   │\n│   ├── images\n│   │   ├── 系统架构图.png\n│   │   ├── 系统用例图.png\n│   │   ├── 功能模块图.png\n│   │   ├── 数据库ER图.png\n│   │   ├── 登录认证时序图.png\n│   │   └── 业务流程图.png\n│   │\n│   ├── mermaid\n│   │   ├── 系统架构图.md\n│   │   ├── 系统用例图.md\n│   │   ├── 功能模块图.md\n│   │   ├── 数据库ER图.md\n│   │   ├── 登录认证时序图.md\n│   │   └── 业务流程图.md\n│   │\n│   └── 图表清单.md\n│\n├── 03-数据库\n│   ├── 数据库设计说明.md\n│   ├── 表结构设计.md\n│   ├── ER图说明.md\n│   ├── init.sql\n│   ├── schema.sql\n│   └── data.sql\n│\n├── 04-接口文档\n│   ├── 接口设计总览.md\n│   ├── 登录认证接口.md\n│   ├── 用户管理接口.md\n│   ├── 角色权限接口.md\n│   ├── 业务模块接口.md\n│   ├── 数据统计接口.md\n│   └── postman_collection.json\n│\n├── 05-测试文档\n│   ├── 测试计划.md\n│   ├── 测试环境.md\n│   ├── 功能测试用例.md\n│   ├── 接口测试用例.md\n│   ├── 性能测试记录.md\n│   ├── 安全测试记录.md\n│   └── 测试总结.md\n│\n├── 06-截图\n│   ├── 登录页面.png\n│   ├── 首页.png\n│   ├── 用户管理.png\n│   ├── 角色管理.png\n│   ├── 权限管理.png\n│   ├── 业务模块1.png\n│   ├── 业务模块2.png\n│   ├── 数据统计.png\n│   └── 系统日志.png\n│\n├── 07-答辩PPT\n│   ├── 答辩PPT大纲.md\n│   ├── 答辩PPT.pptx\n│   └── 答辩讲稿.md\n│\n└── 08-归档\n    ├── 论文终稿.docx\n    ├── 论文终稿.pdf\n    ├── 查重报告.pdf\n    ├── 源码压缩包.zip\n    └── 毕设提交清单.md\n"
+    },
+    {
+      "type": "snippet",
+      "language": "markdown",
+      "index": 10,
+      "content": "# 项目文档目录\n\n本目录用于存放《【项目名称】的设计与实现》毕业设计相关文档。\n\n## 目录说明\n\n| 目录 | 说明 |\n|---|---|\n| 00-项目说明 | 项目简介、技术选型、开发环境、部署说明 |\n| 01-论文 | 毕业论文各章节 Markdown 原稿 |\n| 02-图表 | 系统架构图、用例图、ER 图、流程图、时序图 |\n| 03-数据库 | 数据库设计文档、SQL 脚本 |\n| 04-接口文档 | RESTful API 接口设计与 Postman 集合 |\n| 05-测试文档 | 测试计划、测试用例、测试总结 |\n| 06-截图 | 系统运行截图 |\n| 07-答辩PPT | 答辩 PPT、大纲、讲稿 |\n| 08-归档 | 论文终稿、查重报告、提交材料 |\n\n## 项目信息\n\n- 项目名称：【项目名称】\n- 技术架构：Spring Boot 3 + Vue3 + MySQL\n- 后端版本：JDK 17、Spring Boot 3.x\n- 前端版本：Vue3、Element Plus\n- 数据库：MySQL 8\n- 开发工具：IntelliJ IDEA、Visual Studio Code、Navicat、Postman\n\n## 文档维护建议\n\n1. 论文初稿按章节分别维护，最后统一合并。\n2. 图表源文件和导出图片同时保存。\n3. 数据库 SQL 脚本需与实际项目保持一致。\n4. 接口文档应与后端 Controller 接口保持一致。\n5. 测试用例应覆盖登录、权限、核心业务、异常场景。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "mermaid",
+      "index": 11,
+      "content": "flowchart TB\n    U[用户浏览器] --> F[Vue3 前端应用]\n    F --> R[Vue Router 路由管理]\n    F --> S[Pinia 状态管理]\n    F --> A[Axios 请求封装]\n\n    A --> N[HTTP/HTTPS RESTful API]\n\n    N --> C[Spring Boot Controller 层]\n    C --> V[参数校验与权限校验]\n    V --> B[Service 业务逻辑层]\n    B --> M[Mapper 持久层]\n    M --> D[(MySQL 数据库)]\n\n    B --> E[统一异常处理]\n    C --> G[统一响应结果]\n"
+    },
+    {
+      "type": "snippet",
+      "language": "mermaid",
+      "index": 12,
+      "content": "mindmap\n  root((XXX系统))\n    登录认证模块\n      用户登录\n      用户退出\n      Token校验\n      密码修改\n    用户管理模块\n      用户新增\n      用户修改\n      用户删除\n      用户查询\n    角色权限模块\n      角色管理\n      权限管理\n      用户分配角色\n      角色分配权限\n    核心业务模块\n      业务数据新增\n      业务数据修改\n      业务数据删除\n      业务数据查询\n    数据统计模块\n      数量统计\n      状态统计\n      趋势统计\n    系统管理模块\n      系统公告\n      操作日志\n      数据字典\n"
+    },
+    {
+      "type": "snippet",
+      "language": "mermaid",
+      "index": 13,
+      "content": "sequenceDiagram\n    actor User as 用户\n    participant Web as Vue3前端\n    participant API as Spring Boot接口\n    participant Service as AuthService\n    participant DB as MySQL数据库\n\n    User->>Web: 输入账号和密码\n    Web->>API: POST /api/auth/login\n    API->>Service: 校验登录参数\n    Service->>DB: 根据用户名查询用户\n    DB-->>Service: 返回用户信息\n    Service->>Service: 校验密码和账号状态\n    Service->>Service: 生成Token\n    Service-->>API: 返回Token和用户信息\n    API-->>Web: 返回登录成功结果\n    Web->>Web: 保存Token到本地存储\n    Web->>API: 请求业务接口并携带Token\n    API->>API: 校验Token和权限\n    API-->>Web: 返回业务数据\n"
+    },
+    {
+      "type": "snippet",
+      "language": "mermaid",
+      "index": 14,
+      "content": "flowchart TD\n    A[用户进入系统] --> B{是否已登录}\n    B -- 否 --> C[跳转登录页面]\n    C --> D[输入账号密码]\n    D --> E{登录是否成功}\n    E -- 否 --> F[提示错误信息]\n    F --> D\n    E -- 是 --> G[进入系统首页]\n\n    B -- 是 --> G\n    G --> H[进入业务模块]\n    H --> I[填写或筛选业务数据]\n    I --> J[提交请求]\n    J --> K[后端参数校验]\n    K --> L{校验是否通过}\n    L -- 否 --> M[返回错误提示]\n    L -- 是 --> N[执行业务处理]\n    N --> O[写入或查询数据库]\n    O --> P[返回处理结果]\n    P --> Q[前端刷新页面]\n"
+    },
+    {
+      "type": "snippet",
+      "language": "mermaid",
+      "index": 15,
+      "content": "erDiagram\n    SYS_USER {\n        bigint id PK\n        varchar username\n        varchar password\n        varchar nickname\n        varchar phone\n        varchar email\n        tinyint status\n        datetime create_time\n        datetime update_time\n        tinyint deleted\n    }\n\n    SYS_ROLE {\n        bigint id PK\n        varchar role_name\n        varchar role_code\n        varchar description\n        tinyint status\n        datetime create_time\n        datetime update_time\n        tinyint deleted\n    }\n\n    SYS_PERMISSION {\n        bigint id PK\n        varchar permission_name\n        varchar permission_code\n        varchar permission_type\n        varchar path\n        bigint parent_id\n        int sort_order\n        datetime create_time\n        datetime update_time\n        tinyint deleted\n    }\n\n    SYS_USER_ROLE {\n        bigint id PK\n        bigint user_id FK\n        bigint role_id FK\n    }\n\n    SYS_ROLE_PERMISSION {\n        bigint id PK\n        bigint role_id FK\n        bigint permission_id FK\n    }\n\n    SYS_OPERATION_LOG {\n        bigint id PK\n        bigint user_id FK\n        varchar username\n        varchar operation\n        varchar request_method\n        varchar request_url\n        varchar ip\n        datetime create_time\n    }\n\n    SYS_NOTICE {\n        bigint id PK\n        varchar title\n        text content\n        tinyint status\n        datetime create_time\n        datetime update_time\n        tinyint deleted\n    }\n\n    SYS_USER ||--o{ SYS_USER_ROLE : has\n    SYS_ROLE ||--o{ SYS_USER_ROLE : has\n    SYS_ROLE ||--o{ SYS_ROLE_PERMISSION : has\n    SYS_PERMISSION ||--o{ SYS_ROLE_PERMISSION : has\n    SYS_USER ||--o{ SYS_OPERATION_LOG : writes\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 16,
+      "content": "项目名称：\n项目类型：\n目标用户：\n系统背景：\n主要解决的问题：\n用户角色：\n核心业务模块：\n技术架构：\n数据库实体：\n是否包含权限管理：\n是否包含数据统计：\n是否包含文件上传：\n"
+    },
+    {
+      "type": "snippet",
+      "language": "markdown",
+      "index": 17,
+      "content": "# 毕设提交清单\n\n## 论文材料\n\n- [ ] 论文终稿 Word 版\n- [ ] 论文终稿 PDF 版\n- [ ] 查重报告\n- [ ] 开题报告\n- [ ] 中期检查表\n- [ ] 指导记录表\n- [ ] 任务书\n\n## 项目源码\n\n- [ ] 后端 Spring Boot 项目源码\n- [ ] 前端 Vue3 项目源码\n- [ ] 数据库 SQL 脚本\n- [ ] README 运行说明\n- [ ] application 配置示例\n- [ ] package.json\n- [ ] pom.xml\n\n## 文档材料\n\n- [ ] 数据库设计文档\n- [ ] 接口文档\n- [ ] 测试用例文档\n- [ ] 系统截图\n- [ ] 系统架构图\n- [ ] ER 图\n- [ ] 用例图\n- [ ] 流程图\n- [ ] 时序图\n\n## 答辩材料\n\n- [ ] 答辩 PPT\n- [ ] 答辩讲稿\n- [ ] 系统演示视频，若需要\n- [ ] 常见问题回答准备\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 18,
+      "content": "Spring Boot 3 简化了 Spring 项目的配置和依赖管理，能够快速搭建后端服务。它内置 Web 开发、参数校验、异常处理等能力，适合构建 RESTful API。相比传统 SSM 框架，Spring Boot 具有开发效率高、项目结构清晰、部署方便等优点，因此本系统选择 Spring Boot 3 作为后端开发框架。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 19,
+      "content": "Vue3 是目前主流的前端框架，具有组件化、响应式和开发效率高的特点。系统前端页面较多，采用 Vue3 可以将页面拆分为多个组件，提高代码复用性和维护性。同时 Vue Router 可以实现前端路由管理，Pinia 可以管理登录用户信息和权限状态，因此 Vue3 适合本系统前端开发。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 20,
+      "content": "前后端分离可以使前端专注于页面展示和用户交互，后端专注于业务逻辑和数据处理。前后端通过 RESTful API 进行通信，降低了模块之间的耦合度，也便于后续扩展移动端、小程序端等多种客户端。因此本系统采用前后端分离架构。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 21,
+      "content": "系统主要从身份认证、权限控制、参数校验和异常处理几个方面保证安全性。用户登录成功后系统生成 Token，前端在后续请求中携带 Token，后端对 Token 进行校验。同时系统根据用户角色控制可访问的功能范围，避免越权访问。对于用户输入的数据，后端进行参数校验，数据库操作使用 MyBatis-Plus 参数绑定方式，降低 SQL 注入风险。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 22,
+      "content": "逻辑删除字段 deleted 用于标识数据是否被删除，而不是直接从数据库中物理删除。这样可以保留历史数据，便于后续审计、恢复和统计分析。同时在业务查询时默认过滤 deleted 为 1 的数据，可以保证用户看到的是有效数据。\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 23,
+      "content": "目前系统主要满足基础业务管理需求，但在高并发处理、移动端适配和智能化分析方面仍有提升空间。后续可以引入 Redis 缓存提高热点数据访问效率，引入消息队列处理异步任务，增加移动端页面适配，并结合 ECharts 实现更丰富的数据可视化分析。\n"
+    }
+  ]
+}

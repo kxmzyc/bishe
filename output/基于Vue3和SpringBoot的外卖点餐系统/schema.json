@@ -1,0 +1,1876 @@
+{
+  "system_name": "基于Vue3和Spring Boot的外卖点餐系统",
+  "tables": [
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，统一存储顾客、商家管理员、配送员和系统管理员账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID，系统内所有用户的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录用户名，要求全局唯一，用于后台或前台登录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "用户密码加密后的哈希值，禁止存储明文密码",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户真实姓名或管理员姓名，用于订单联系人或后台展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "nickname",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户昵称，用于前端个人中心展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号，要求全局唯一，用于登录、下单联系和配送联系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "电子邮箱，用于找回密码或接收系统通知",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "avatar_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "头像图片访问地址，存储相对路径或完整URL",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "user_role",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户角色：1普通顾客，2商家管理员，3配送员，9系统管理员",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "user_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1正常",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间，用于安全审计和用户活跃度统计",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "user_address",
+      "comment": "用户收货地址表，存储顾客下单时可选择的配送地址",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "收货地址主键ID，用户地址的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属用户ID，关联sys_user.id，表示该地址属于哪个顾客",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "receiver_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "收货人姓名，下单时用于配送联系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "receiver_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "收货人手机号，下单时用于骑手联系",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "province",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "省份名称，例如广东省",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "城市名称，例如广州市",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "district",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "区县名称，例如天河区",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "detail_address",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "详细地址，例如街道、门牌号、宿舍楼和房间号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "DECIMAL(10, 6)",
+          "java_type": "BigDecimal",
+          "comment": "地址经度，用于距离计算和地图定位",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "latitude",
+          "type": "DECIMAL(10, 6)",
+          "java_type": "BigDecimal",
+          "comment": "地址纬度，用于距离计算和地图定位",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "is_default",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否默认地址：0否，1是，同一用户通常只有一个默认地址",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "address_tag",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "地址标签，例如家、公司、学校，便于用户识别",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_user_address_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "shop",
+      "comment": "店铺表，存储外卖商家基础信息、营业状态和配送配置",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "店铺主键ID，外卖商家的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "owner_user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "店铺负责人用户ID，关联sys_user.id，角色通常为商家管理员",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "shop_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "店铺名称，用于前端列表、搜索和订单展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "shop_logo",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "店铺Logo图片地址，用于首页和店铺详情展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "shop_notice",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "店铺公告，例如营业说明、优惠信息或临时通知",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "店铺联系电话，用于用户咨询和平台联系商家",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "province",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "店铺所在省份",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "店铺所在城市",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "district",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "店铺所在区县",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "detail_address",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "店铺详细地址，用于配送距离计算和后台管理",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "DECIMAL(10, 6)",
+          "java_type": "BigDecimal",
+          "comment": "店铺经度，用于地图定位和配送范围计算",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "latitude",
+          "type": "DECIMAL(10, 6)",
+          "java_type": "BigDecimal",
+          "comment": "店铺纬度，用于地图定位和配送范围计算",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "business_start_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "每日营业开始时间，例如09:00:00",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "business_end_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "每日营业结束时间，例如22:00:00",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "minimum_order_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "起送金额，订单商品金额达到该值才允许提交",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "delivery_fee",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "基础配送费，下单时计入订单总金额",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "average_score",
+          "type": "DECIMAL(3, 2)",
+          "java_type": "BigDecimal",
+          "comment": "店铺平均评分，来源于用户评价统计，满分5分",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "5.00"
+        },
+        {
+          "name": "monthly_sales",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "店铺月销量，用于前端排序和展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "shop_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "店铺状态：0停业，1营业，2休息，3审核中",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "owner_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_shop_owner_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "dish_category",
+      "comment": "菜品分类表，存储店铺下的菜品分类信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "菜品分类主键ID，店铺内分类的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "shop_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属店铺ID，关联shop.id，表示该分类属于哪个店铺",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "分类名称，例如热销、主食、饮品、套餐",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越小越靠前展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "category_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "分类状态：0禁用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "shop_id",
+          "ref_table": "shop",
+          "ref_field": "id",
+          "name": "fk_dish_category_shop_id"
+        }
+      ]
+    },
+    {
+      "table_name": "dish",
+      "comment": "菜品表，存储店铺可售卖菜品、价格、库存和上下架状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "菜品主键ID，菜品的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "shop_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属店铺ID，关联shop.id，表示菜品属于哪个店铺",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属分类ID，关联dish_category.id，表示菜品所在分类",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dish_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "菜品名称，用于前端展示、搜索和订单明细",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dish_description",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "菜品描述，说明口味、食材、规格等信息",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "dish_image",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "菜品图片地址，用于菜单页面展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "菜品销售单价，单位元，下单时写入订单明细快照",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "original_price",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "菜品原价，存在促销时用于展示划线价",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "stock_quantity",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "库存数量，适用于限量商品，普通菜品可设置较大值",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "9999"
+        },
+        {
+          "name": "sales_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "菜品累计销量，用于热销排序和统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "packing_fee",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "单份打包费，下单时按购买数量计入订单金额",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "taste_tag",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "口味标签，例如微辣、清淡、甜口，用于筛选和展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越小越靠前展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "dish_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "菜品状态：0下架，1上架，2售罄",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "shop_id",
+          "ref_table": "shop",
+          "ref_field": "id",
+          "name": "fk_dish_shop_id"
+        },
+        {
+          "field": "category_id",
+          "ref_table": "dish_category",
+          "ref_field": "id",
+          "name": "fk_dish_category_id"
+        }
+      ]
+    },
+    {
+      "table_name": "shopping_cart",
+      "comment": "购物车表，存储顾客临时选择的菜品和数量",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "购物车主键ID，购物车条目的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "顾客用户ID，关联sys_user.id，表示购物车归属用户",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "shop_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "店铺ID，关联shop.id，便于按店铺提交订单",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dish_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "菜品ID，关联dish.id，表示加入购物车的菜品",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "购买数量，必须大于0",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "selected",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "是否选中结算：0未选中，1已选中",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "购物车菜品备注，例如不要香菜、少辣",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_cart_user_id"
+        },
+        {
+          "field": "shop_id",
+          "ref_table": "shop",
+          "ref_field": "id",
+          "name": "fk_cart_shop_id"
+        },
+        {
+          "field": "dish_id",
+          "ref_table": "dish",
+          "ref_field": "id",
+          "name": "fk_cart_dish_id"
+        }
+      ]
+    },
+    {
+      "table_name": "order_info",
+      "comment": "订单主表，存储订单状态、金额、收货信息和支付概要",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "订单主键ID，订单的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "订单编号，业务唯一，用于支付、查询和客服沟通",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "下单顾客用户ID，关联sys_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "shop_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "订单所属店铺ID，关联shop.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "address_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户地址ID，关联user_address.id，允许为空以保留历史订单",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "receiver_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "订单收货人姓名快照，避免用户修改地址后影响历史订单",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "receiver_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "订单收货人手机号快照，避免用户修改地址后影响历史订单",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "receiver_address",
+          "type": "VARCHAR(300)",
+          "java_type": "String",
+          "comment": "订单完整收货地址快照，包含省市区和详细地址",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "order_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "订单状态：10待支付，20已支付待接单，30商家已接单，40配送中，50已完成，60已取消，70已退款",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "10"
+        },
+        {
+          "name": "pay_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "支付状态：0未支付，1已支付，2已退款",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "delivery_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "配送方式：1平台配送，2商家配送，3到店自取",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(300)",
+          "java_type": "String",
+          "comment": "订单备注，例如口味要求、餐具数量、配送要求",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "dish_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "菜品金额合计，不包含配送费和优惠",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "packing_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "打包费合计，来源于订单明细打包费乘以数量",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "delivery_fee",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "配送费金额，下单时根据店铺配置或距离计算",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "discount_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "优惠金额，例如满减、优惠券抵扣",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "应付总金额，通常为菜品金额加打包费加配送费减优惠",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "paid_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "实际支付金额，支付成功后记录支付渠道返回的金额",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "cancel_reason",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "订单取消原因，由用户、商家或系统取消时填写",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "paid_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "支付成功时间，未支付时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "completed_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "订单完成时间，用于统计履约时长和销量",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_order_info_user_id"
+        },
+        {
+          "field": "shop_id",
+          "ref_table": "shop",
+          "ref_field": "id",
+          "name": "fk_order_info_shop_id"
+        },
+        {
+          "field": "address_id",
+          "ref_table": "user_address",
+          "ref_field": "id",
+          "name": "fk_order_info_address_id"
+        }
+      ]
+    },
+    {
+      "table_name": "order_item",
+      "comment": "订单明细表，存储订单包含的菜品快照、数量和小计金额",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "订单明细主键ID，订单中单个菜品行的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属订单ID，关联order_info.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dish_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "菜品ID，关联dish.id，允许为空以兼容菜品被删除后的历史订单",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "dish_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "菜品名称快照，下单时从菜品表复制",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dish_image",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "菜品图片快照，下单时从菜品表复制",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "unit_price",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "下单时菜品单价快照，避免后续改价影响历史订单",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "packing_fee",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "下单时单份打包费快照",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "购买数量，必须大于0",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "item_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "该明细菜品小计金额，通常为unit_price乘以quantity",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "item_remark",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "该菜品备注，例如少盐、不要辣椒",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "order_id",
+          "ref_table": "order_info",
+          "ref_field": "id",
+          "name": "fk_order_item_order_id"
+        },
+        {
+          "field": "dish_id",
+          "ref_table": "dish",
+          "ref_field": "id",
+          "name": "fk_order_item_dish_id"
+        }
+      ]
+    },
+    {
+      "table_name": "payment_record",
+      "comment": "支付记录表，存储订单支付流水、支付渠道、支付状态和退款信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "支付记录主键ID，支付流水的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "订单ID，关联order_info.id，一个订单通常对应一条成功支付记录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "payment_no",
+          "type": "VARCHAR(64)",
+          "java_type": "String",
+          "comment": "系统支付流水号，业务唯一，用于对账和退款",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "channel_trade_no",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "第三方支付平台交易号，例如支付宝或微信支付返回的流水号",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "pay_channel",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "支付渠道：1微信支付，2支付宝，3余额支付，4现金支付",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "pay_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "支付金额，单位元，应与订单实际支付金额保持一致",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "payment_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "支付记录状态：0待支付，1支付成功，2支付失败，3已退款",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "pay_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "支付成功时间，支付未完成时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "refund_amount",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "已退款金额，发生退款时累加记录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "refund_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次退款时间，未退款时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "notify_content",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "支付平台回调摘要内容，用于排查支付通知问题",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "order_id",
+          "ref_table": "order_info",
+          "ref_field": "id",
+          "name": "fk_payment_record_order_id"
+        }
+      ]
+    },
+    {
+      "table_name": "delivery_record",
+      "comment": "配送记录表，存储订单从分配骑手到送达的配送过程信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "配送记录主键ID，订单配送过程的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "订单ID，关联order_info.id，一个配送订单对应一条配送记录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "rider_user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "配送员用户ID，关联sys_user.id，未分配配送员时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "delivery_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "配送状态：0待分配，1已接单，2取餐中，3配送中，4已送达，5配送取消",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "pickup_code",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "取餐码，用于骑手到店取餐核验",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "expected_delivery_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "预计送达时间，用于前端展示和超时判断",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "assigned_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "配送员接单或系统分配时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "pickup_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "骑手取餐时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "delivered_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "订单实际送达时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "delivery_distance",
+          "type": "DECIMAL(10, 2)",
+          "java_type": "BigDecimal",
+          "comment": "配送距离，单位公里，用于配送费计算和履约分析",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "rider_remark",
+          "type": "VARCHAR(300)",
+          "java_type": "String",
+          "comment": "配送备注，例如无法联系用户、已放门口",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "order_id",
+          "ref_table": "order_info",
+          "ref_field": "id",
+          "name": "fk_delivery_record_order_id"
+        },
+        {
+          "field": "rider_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_delivery_record_rider_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "dish_review",
+      "comment": "菜品与店铺评价表，存储顾客对已完成订单的评分、文字评价和商家回复",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评价主键ID，用户评价记录的唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "订单ID，关联order_info.id，一个订单完成后可评价一次",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评价用户ID，关联sys_user.id，表示评价由哪个顾客发布",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "shop_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被评价店铺ID，关联shop.id，用于店铺评分统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "rating",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "综合评分，1到5分，分数越高表示越满意",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "taste_score",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "口味评分，1到5分，允许为空表示用户未单独评分",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "delivery_score",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "配送评分，1到5分，允许为空表示用户未单独评分",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "评价文字内容，用于展示顾客对菜品、服务和配送的反馈",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "image_urls",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "评价图片地址集合，多个图片地址使用英文逗号分隔",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "reply_content",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "商家回复内容，用于商家对用户评价进行解释或致谢",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "reply_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "商家回复时间，未回复时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "review_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "评价状态：0隐藏，1展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "order_id",
+          "ref_table": "order_info",
+          "ref_field": "id",
+          "name": "fk_dish_review_order_id"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_dish_review_user_id"
+        },
+        {
+          "field": "shop_id",
+          "ref_table": "shop",
+          "ref_field": "id",
+          "name": "fk_dish_review_shop_id"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "topic": "基于Vue3和Spring Boot的在线考试系统",
+  "system_name": "基于Vue3和Spring Boot的在线考试系统",
+  "slug": "online_exam_system",
+  "backend_dir": "generated_projects\\online_exam_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780983342102
+}

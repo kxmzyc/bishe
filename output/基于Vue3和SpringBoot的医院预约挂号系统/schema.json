@@ -1,0 +1,1803 @@
+{
+  "system_name": "基于Vue3和Spring Boot的医院预约挂号系统",
+  "tables": [
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，存储管理员、医生、患者的统一登录账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录用户名，全系统唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "登录密码密文，建议后端使用BCrypt加密存储",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户真实姓名，用于页面展示和业务识别",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号码，用于登录、找回密码和预约通知",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "电子邮箱，用于接收系统通知，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "avatar_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "用户头像访问地址，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "role_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户角色类型：1管理员，2医生，3患者",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1正常",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "patient",
+      "comment": "患者档案表，存储患者实名认证和基础健康档案信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "患者主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联系统用户ID，一个患者对应一个登录账号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "patient_no",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "患者编号，全系统唯一，用于业务展示和检索",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "患者姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "患者性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "birth_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "出生日期，用于计算年龄",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "id_card",
+          "type": "VARCHAR(18)",
+          "java_type": "String",
+          "comment": "身份证号码，实名认证使用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "患者联系电话",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "患者联系地址",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "emergency_contact",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "紧急联系人姓名",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "emergency_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "紧急联系人电话",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "allergy_history",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "过敏史说明，如青霉素过敏等",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_patient_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "department",
+      "comment": "医院科室表，维护医院科室层级和基础信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "科室主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "上级科室ID，NULL表示一级科室",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "dept_code",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "科室编码，全系统唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dept_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "科室名称，如内科、外科、儿科",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dept_level",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "科室层级：1一级科室，2二级科室",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "科室所在位置，如门诊楼3层A区",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "telephone",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "科室联系电话",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序号，数值越小越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "科室状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "科室简介，用于前台展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "parent_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_department_parent_id"
+        }
+      ]
+    },
+    {
+      "table_name": "doctor",
+      "comment": "医生信息表，存储医生所属科室、职称、挂号费和出诊状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "医生主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联系统用户ID，一个医生对应一个登录账号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属科室ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "doctor_no",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "医生工号，全系统唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "医生姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "医生性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "医生职称，如主任医师、副主任医师、主治医师",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "specialty",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "医生擅长方向，如高血压、糖尿病、呼吸系统疾病",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "introduction",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "医生个人简介，用于患者预约时查看",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "consultation_fee",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "挂号咨询费用，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "working_years",
+          "type": "SMALLINT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "从业年限",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "医生状态：0停诊，1正常出诊",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_doctor_user_id"
+        },
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_doctor_department_id"
+        }
+      ]
+    },
+    {
+      "table_name": "doctor_schedule",
+      "comment": "医生排班表，定义医生在指定日期和时段的出诊计划",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "医生排班主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "doctor_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "医生ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "排班科室ID，通常与医生所属科室一致",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "work_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "出诊日期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "period_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "出诊时段类型：1上午，2下午，3晚上",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "start_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "出诊开始时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "end_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "出诊结束时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "total_quota",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "本次排班总号源数量",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "remaining_quota",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "本次排班剩余号源数量",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "room_no",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "诊室编号或诊室名称",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "schedule_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "排班状态：0停诊，1可预约，2已约满",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "排班备注，如临时专家门诊、节假日门诊",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "doctor_id",
+          "ref_table": "doctor",
+          "ref_field": "id",
+          "name": "fk_doctor_schedule_doctor_id"
+        },
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_doctor_schedule_department_id"
+        }
+      ]
+    },
+    {
+      "table_name": "schedule_slot",
+      "comment": "排班号源时段表，将医生排班拆分为可预约的具体时间段",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "号源时段主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "schedule_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联医生排班ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "slot_no",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "号源序号，用于患者排队叫号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "start_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "号源开始时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "end_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "号源结束时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "quota",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "该时间段可预约人数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "booked_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "该时间段已预约人数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "slot_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "号源状态：0停用，1可预约，2已约满",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "schedule_id",
+          "ref_table": "doctor_schedule",
+          "ref_field": "id",
+          "name": "fk_schedule_slot_schedule_id"
+        }
+      ]
+    },
+    {
+      "table_name": "appointment",
+      "comment": "预约挂号表，记录患者对医生排班号源的预约信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "预约挂号主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "appointment_no",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "预约单号，全系统唯一，用于查询和支付对账",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "patient_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "患者ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "doctor_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "医生ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "科室ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "schedule_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "医生排班ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "slot_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "号源时段ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "visit_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "就诊日期，冗余自排班日期，便于快速查询",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "visit_start_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "预计就诊开始时间，冗余自号源开始时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "visit_end_time",
+          "type": "TIME",
+          "java_type": "LocalDateTime",
+          "comment": "预计就诊结束时间，冗余自号源结束时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "queue_no",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "就诊排队号，通常取号源序号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "fee_amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "挂号费用金额，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "pay_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "支付状态：0未支付，1已支付，2已退款",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "appointment_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "预约状态：0已取消，1待就诊，2已完成，3爽约",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "cancel_reason",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "取消原因，预约取消时填写",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "cancel_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "取消时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "patient_id",
+          "ref_table": "patient",
+          "ref_field": "id",
+          "name": "fk_appointment_patient_id"
+        },
+        {
+          "field": "doctor_id",
+          "ref_table": "doctor",
+          "ref_field": "id",
+          "name": "fk_appointment_doctor_id"
+        },
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_appointment_department_id"
+        },
+        {
+          "field": "schedule_id",
+          "ref_table": "doctor_schedule",
+          "ref_field": "id",
+          "name": "fk_appointment_schedule_id"
+        },
+        {
+          "field": "slot_id",
+          "ref_table": "schedule_slot",
+          "ref_field": "id",
+          "name": "fk_appointment_slot_id"
+        }
+      ]
+    },
+    {
+      "table_name": "medical_record",
+      "comment": "电子病历表，记录医生接诊后的诊断和处理意见",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "病历主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "appointment_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联预约挂号ID，一个已就诊预约通常对应一份病历",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "patient_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "患者ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "doctor_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "接诊医生ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "接诊科室ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "chief_complaint",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "主诉，记录患者主要症状和持续时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "present_illness",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "现病史，记录本次发病经过",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "past_history",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "既往史，记录既往疾病、手术、过敏等情况",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "physical_exam",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "体格检查结果",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "diagnosis",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "诊断结果",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "treatment_advice",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "处理意见和医嘱",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "visit_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "实际就诊时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "appointment_id",
+          "ref_table": "appointment",
+          "ref_field": "id",
+          "name": "fk_medical_record_appointment_id"
+        },
+        {
+          "field": "patient_id",
+          "ref_table": "patient",
+          "ref_field": "id",
+          "name": "fk_medical_record_patient_id"
+        },
+        {
+          "field": "doctor_id",
+          "ref_table": "doctor",
+          "ref_field": "id",
+          "name": "fk_medical_record_doctor_id"
+        },
+        {
+          "field": "department_id",
+          "ref_table": "department",
+          "ref_field": "id",
+          "name": "fk_medical_record_department_id"
+        }
+      ]
+    },
+    {
+      "table_name": "medicine",
+      "comment": "药品字典表，维护处方开药所需的药品基础信息和库存信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "药品主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "medicine_code",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "药品编码，全系统唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "medicine_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "药品名称",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "specification",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "药品规格，如0.25g*24片/盒",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dosage_form",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "剂型，如片剂、胶囊、注射液",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "manufacturer",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "生产厂家",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "最小销售单位，如盒、瓶、支",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "unit_price",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "药品单价，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "stock_quantity",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "当前库存数量",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "药品状态：0下架，1可用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "prescription",
+      "comment": "处方主表，记录医生为患者开具处方的汇总信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "处方主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "prescription_no",
+          "type": "VARCHAR(32)",
+          "java_type": "String",
+          "comment": "处方单号，全系统唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "medical_record_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联电子病历ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "appointment_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联预约挂号ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "patient_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "患者ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "doctor_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "开方医生ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "处方药品总金额，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "prescription_status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "处方状态：0作废，1待取药，2已取药",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "处方备注，如特殊用药说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "medical_record_id",
+          "ref_table": "medical_record",
+          "ref_field": "id",
+          "name": "fk_prescription_medical_record_id"
+        },
+        {
+          "field": "appointment_id",
+          "ref_table": "appointment",
+          "ref_field": "id",
+          "name": "fk_prescription_appointment_id"
+        },
+        {
+          "field": "patient_id",
+          "ref_table": "patient",
+          "ref_field": "id",
+          "name": "fk_prescription_patient_id"
+        },
+        {
+          "field": "doctor_id",
+          "ref_table": "doctor",
+          "ref_field": "id",
+          "name": "fk_prescription_doctor_id"
+        }
+      ]
+    },
+    {
+      "table_name": "prescription_item",
+      "comment": "处方明细表，记录处方中每一种药品的用法用量和金额信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "处方明细主键ID",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "prescription_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "处方主表ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "medicine_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "药品ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "medicine_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "开方时药品名称快照，避免药品字典变更影响历史处方展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "specification",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "开方时药品规格快照",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "dosage",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "单次用量，如一次1片、一次5ml",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "frequency",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "用药频次，如每日三次、睡前一次",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "usage_method",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "用药方式，如口服、外用、静脉滴注",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "days",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "用药天数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "quantity",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "开药数量",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "unit_price",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "开方时药品单价，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "该药品明细金额，等于数量乘以单价",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "单项药品备注，如饭后服用、忌酒等",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "记录最后更新时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "prescription_id",
+          "ref_table": "prescription",
+          "ref_field": "id",
+          "name": "fk_prescription_item_prescription_id"
+        },
+        {
+          "field": "medicine_id",
+          "ref_table": "medicine",
+          "ref_field": "id",
+          "name": "fk_prescription_item_medicine_id"
+        }
+      ]
+    }
+  ]
+}

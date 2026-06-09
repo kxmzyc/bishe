@@ -1,0 +1,12 @@
+{
+  "slug": "faker_test_data_generator",
+  "name": "测试数据生成器",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1780979582725,
+  "status": "completed",
+  "warnings": [
+    "未检测到关键内容：Faker"
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+基于 Spring Boot 3 开发一个高度解耦的通用文件上传服务。
+
+技术要求：
+1. 兼容 Amazon S3 协议，能对接 Cloudflare R2。
+2. 使用策略模式，预留本地存储和 S3 存储切换接口。
+3. 提供 pom.xml 依赖片段。
+4. 提供 application.yml 配置模板。
+5. 提供 FileStorageService 接口、Local 实现、S3 实现。
+6. 提供 FileUploadController，包含单文件上传和批量上传。
+7. 提供统一异常类和异常处理器。
+8. 输出 Markdown，Java/YAML/XML 分别放入对应代码块。

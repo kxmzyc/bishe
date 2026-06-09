@@ -1,0 +1,1358 @@
+{
+  "system_name": "基于Vue3和Spring Boot的校园论坛系统",
+  "tables": [
+    {
+      "table_name": "campus_user",
+      "comment": "校园论坛用户表，存储学生、教师和管理员账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录用户名，要求全系统唯一，支持学号或自定义账号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "用户密码加密后的哈希值，不存储明文密码",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "nickname",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户昵称，用于论坛页面展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "avatar_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "用户头像图片访问地址，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "用户邮箱，用于账号绑定、通知和找回密码",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "用户手机号，用于账号绑定或安全验证",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "student_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学生学号或教职工工号，用于校园身份识别",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "真实姓名，用于后台审核和校园身份核验",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "user_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户类型：1学生，2教师，3管理员",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1正常，2待审核",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "bio",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "个人简介，用于展示用户的个性签名或自我介绍",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间，用于安全审计和活跃度统计",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "last_login_ip",
+          "type": "VARCHAR(45)",
+          "java_type": "String",
+          "comment": "最近一次登录IP地址，兼容IPv4和IPv6",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "forum_category",
+      "comment": "论坛板块表，存储帖子分类和板块层级信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "板块主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "父级板块ID，用于支持板块分组；为空表示一级板块",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "category_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "板块名称，例如失物招领、学习交流、校园活动",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "板块编码，作为前后端交互和权限控制的业务唯一标识",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "板块说明，描述该板块允许发布的内容范围",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "icon_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "板块图标访问地址，用于前端页面展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越小展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "板块状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "parent_id",
+          "ref_table": "forum_category",
+          "ref_field": "id",
+          "name": "fk_forum_category_parent"
+        }
+      ]
+    },
+    {
+      "table_name": "forum_post",
+      "comment": "论坛帖子表，存储用户发布的主题帖内容和统计数据",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "帖子主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属板块ID，关联forum_category.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发帖用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(120)",
+          "java_type": "String",
+          "comment": "帖子标题，用于列表展示和搜索",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "summary",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "帖子摘要，通常由正文截取生成，用于列表简要展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "content",
+          "type": "MEDIUMTEXT",
+          "java_type": "String",
+          "comment": "帖子正文内容，支持富文本或Markdown转换后的内容",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "cover_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "帖子封面图片地址，可用于活动或公告类帖子展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "post_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "帖子类型：1普通帖，2求助帖，3公告帖，4活动帖",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "帖子状态：0草稿，1已发布，2待审核，3审核拒绝，4已下架",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "is_top",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "是否置顶：0否，1是",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "is_essence",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "是否精华：0否，1是",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "view_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "浏览次数，用户打开帖子详情时累加",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "comment_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "评论数量，发评或删评时维护",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "like_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "点赞数量，点赞或取消点赞时维护",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "favorite_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "收藏数量，收藏或取消收藏时维护",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "publish_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "发布时间，草稿状态可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "last_reply_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "最近回复时间，用于帖子列表按活跃度排序",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "category_id",
+          "ref_table": "forum_category",
+          "ref_field": "id",
+          "name": "fk_forum_post_category"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_post_user"
+        }
+      ]
+    },
+    {
+      "table_name": "forum_comment",
+      "comment": "帖子评论表，存储帖子一级评论和评论回复数据",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评论主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "post_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "所属帖子ID，关联forum_post.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评论用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "父评论ID，用于楼中楼回复；为空表示一级评论",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "reply_to_user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被回复用户ID，用于展示回复对象和发送通知",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "评论内容，存储用户对帖子或评论的回复文本",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "评论状态：1正常，2待审核，3审核拒绝，4已隐藏",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "like_count",
+          "type": "INT UNSIGNED",
+          "java_type": "Integer",
+          "comment": "评论点赞数量，点赞或取消点赞时维护",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "post_id",
+          "ref_table": "forum_post",
+          "ref_field": "id",
+          "name": "fk_forum_comment_post"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_comment_user"
+        },
+        {
+          "field": "parent_id",
+          "ref_table": "forum_comment",
+          "ref_field": "id",
+          "name": "fk_forum_comment_parent"
+        },
+        {
+          "field": "reply_to_user_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_comment_reply_user"
+        }
+      ]
+    },
+    {
+      "table_name": "post_like",
+      "comment": "帖子点赞表，记录用户对帖子的点赞关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "帖子点赞主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "post_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被点赞帖子ID，关联forum_post.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "点赞用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "like_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "点赞时间，记录用户执行点赞操作的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除；取消点赞时可置为1",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "post_id",
+          "ref_table": "forum_post",
+          "ref_field": "id",
+          "name": "fk_post_like_post"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_post_like_user"
+        }
+      ]
+    },
+    {
+      "table_name": "comment_like",
+      "comment": "评论点赞表，记录用户对评论的点赞关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "评论点赞主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "comment_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被点赞评论ID，关联forum_comment.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "点赞用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "like_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "点赞时间，记录用户执行点赞操作的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除；取消点赞时可置为1",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "comment_id",
+          "ref_table": "forum_comment",
+          "ref_field": "id",
+          "name": "fk_comment_like_comment"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_comment_like_user"
+        }
+      ]
+    },
+    {
+      "table_name": "post_favorite",
+      "comment": "帖子收藏表，记录用户收藏帖子的关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "帖子收藏主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "post_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被收藏帖子ID，关联forum_post.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "收藏用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "favorite_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "收藏时间，记录用户执行收藏操作的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "收藏备注，用户可对收藏内容进行简短标记",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除；取消收藏时可置为1",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "post_id",
+          "ref_table": "forum_post",
+          "ref_field": "id",
+          "name": "fk_post_favorite_post"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_post_favorite_user"
+        }
+      ]
+    },
+    {
+      "table_name": "user_follow",
+      "comment": "用户关注表，记录论坛用户之间的关注关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户关注主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "follower_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关注发起人用户ID，即谁关注别人，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "followed_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "被关注用户ID，即被谁关注，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "follow_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "关注时间，记录关注关系建立时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除；取消关注时可置为1",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "follower_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_user_follow_follower"
+        },
+        {
+          "field": "followed_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_user_follow_followed"
+        }
+      ]
+    },
+    {
+      "table_name": "forum_report",
+      "comment": "内容举报表，记录用户对帖子、评论或用户的举报及处理结果",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "举报主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "reporter_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "举报人用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "target_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "举报对象类型：1帖子，2评论，3用户",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "target_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "举报对象ID，根据target_type对应帖子ID、评论ID或用户ID",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "reason_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "举报原因类型：1垃圾广告，2不友善言论，3违法违规，4涉黄涉暴，5其他",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "reason_detail",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "举报补充说明，用户填写的详细举报原因",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "evidence_url",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "举报证据图片或附件地址，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "处理状态：1待处理，2处理中，3已处理，4已驳回",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "handler_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "处理人用户ID，通常为管理员，关联campus_user.id",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "handle_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "处理时间，管理员完成举报处理时记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "handle_result",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "处理结果说明，例如删除内容、禁用用户或驳回原因",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "reporter_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_report_reporter"
+        },
+        {
+          "field": "handler_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_report_handler"
+        }
+      ]
+    },
+    {
+      "table_name": "forum_notification",
+      "comment": "用户通知表，存储评论、点赞、关注、系统公告等站内消息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "通知主键ID，系统内部唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "receiver_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "通知接收人用户ID，关联campus_user.id",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "sender_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "通知触发人用户ID，系统通知时可为空，关联campus_user.id",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "notification_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "通知类型：1评论回复，2帖子点赞，3评论点赞，4关注提醒，5系统公告，6举报处理",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "通知标题，用于消息列表展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "通知内容，描述消息详情",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "related_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "关联业务类型：1帖子，2评论，3用户，4举报；系统公告可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "related_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "关联业务ID，根据related_type指向对应业务数据",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "is_read",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "是否已读：0未读，1已读",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "read_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "阅读时间，用户查看通知后记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次写入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT(1)",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "receiver_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_notification_receiver"
+        },
+        {
+          "field": "sender_id",
+          "ref_table": "campus_user",
+          "ref_field": "id",
+          "name": "fk_forum_notification_sender"
+        }
+      ]
+    }
+  ]
+}

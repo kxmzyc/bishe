@@ -1,0 +1,100 @@
+{
+  "component": "redis_cache_aspect",
+  "source": "artifact.md",
+  "classes": [
+    {
+      "type": "java",
+      "filename": "RedisCacheConfig.java",
+      "class_name": "RedisCacheConfig",
+      "package_placeholder": "{{BASE_PACKAGE}}.cache.config",
+      "content": "package {{BASE_PACKAGE}}.cache.config;\n\nimport com.fasterxml.jackson.databind.DeserializationFeature;\nimport com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\nimport com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;\nimport org.springframework.beans.factory.annotation.Qualifier;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.data.redis.connection.RedisConnectionFactory;\nimport org.springframework.data.redis.core.StringRedisTemplate;\nimport org.springframework.data.redis.serializer.StringRedisSerializer;\n\n@Configuration\npublic class RedisCacheConfig {\n\n    @Bean\n    public StringRedisTemplate stringRedisTemplate(RedisConnectionFactory connectionFactory) {\n        StringRedisTemplate template = new StringRedisTemplate();\n        template.setConnectionFactory(connectionFactory);\n\n        StringRedisSerializer stringSerializer = new StringRedisSerializer();\n\n        template.setKeySerializer(stringSerializer);\n        template.setValueSerializer(stringSerializer);\n        template.setHashKeySerializer(stringSerializer);\n        template.setHashValueSerializer(stringSerializer);\n\n        template.afterPropertiesSet();\n        return template;\n    }\n\n    @Bean(\"cacheObjectMapper\")\n    public ObjectMapper cacheObjectMapper() {\n        ObjectMapper objectMapper = new ObjectMapper();\n\n        objectMapper.registerModule(new JavaTimeModule());\n\n        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);\n        objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);\n\n        return objectMapper;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "CacheResult.java",
+      "class_name": "CacheResult",
+      "package_placeholder": "{{BASE_PACKAGE}}.cache.annotation",
+      "content": "package {{BASE_PACKAGE}}.cache.annotation;\n\nimport java.lang.annotation.Documented;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.Target;\nimport java.util.concurrent.TimeUnit;\n\nimport static java.lang.annotation.ElementType.METHOD;\nimport static java.lang.annotation.RetentionPolicy.RUNTIME;\n\n@Documented\n@Target(METHOD)\n@Retention(RUNTIME)\npublic @interface CacheResult {\n\n    /**\n     * SpEL 表达式，用于生成缓存 key。\n     *\n     * 示例：\n     * key = \"#id\"\n     * key = \"#userId + ':' + #type\"\n     * key = \"#query.keyword + ':' + #query.pageNo\"\n     *\n     * 支持：\n     * #p0、#p1\n     * #a0、#a1\n     * #参数名\n     */\n    String key() default \"\";\n\n    /**\n     * Redis key 前缀。\n     */\n    String prefix() default \"cache\";\n\n    /**\n     * 过期时间。\n     *\n     * expire <= 0 表示不设置过期时间。\n     */\n    long expire() default 30;\n\n    /**\n     * 过期时间单位。\n     */\n    TimeUnit timeUnit() default TimeUnit.MINUTES;\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "CacheResultAspect.java",
+      "class_name": "CacheResultAspect",
+      "package_placeholder": "{{BASE_PACKAGE}}.cache.aspect",
+      "content": "package {{BASE_PACKAGE}}.cache.aspect;\n\nimport com.example.common.cache.annotation.CacheResult;\nimport com.fasterxml.jackson.databind.JavaType;\nimport com.fasterxml.jackson.databind.ObjectMapper;\nimport org.aspectj.lang.ProceedingJoinPoint;\nimport org.aspectj.lang.annotation.Around;\nimport org.aspectj.lang.annotation.Aspect;\nimport org.aspectj.lang.reflect.MethodSignature;\nimport org.springframework.aop.support.AopUtils;\nimport org.springframework.beans.factory.annotation.Qualifier;\nimport org.springframework.core.BridgeMethodResolver;\nimport org.springframework.core.DefaultParameterNameDiscoverer;\nimport org.springframework.core.Ordered;\nimport org.springframework.core.annotation.Order;\nimport org.springframework.data.redis.core.StringRedisTemplate;\nimport org.springframework.expression.EvaluationContext;\nimport org.springframework.expression.ExpressionParser;\nimport org.springframework.expression.spel.standard.SpelExpressionParser;\nimport org.springframework.lang.Nullable;\nimport org.springframework.stereotype.Component;\nimport org.springframework.util.DigestUtils;\nimport org.springframework.util.StringUtils;\nimport org.springframework.context.expression.MethodBasedEvaluationContext;\n\nimport java.lang.reflect.Method;\nimport java.lang.reflect.Type;\nimport java.nio.charset.StandardCharsets;\nimport java.util.concurrent.TimeUnit;\n\n@Aspect\n@Component\n@Order(Ordered.LOWEST_PRECEDENCE - 100)\npublic class CacheResultAspect {\n\n    private static final String NULL_VALUE = \"__CACHE_NULL_VALUE__\";\n\n    private final StringRedisTemplate stringRedisTemplate;\n    private final ObjectMapper objectMapper;\n    private final ExpressionParser expressionParser = new SpelExpressionParser();\n    private final DefaultParameterNameDiscoverer parameterNameDiscoverer =\n            new DefaultParameterNameDiscoverer();\n\n    public CacheResultAspect(\n            StringRedisTemplate stringRedisTemplate,\n            @Qualifier(\"cacheObjectMapper\") ObjectMapper objectMapper\n    ) {\n        this.stringRedisTemplate = stringRedisTemplate;\n        this.objectMapper = objectMapper;\n    }\n\n    @Around(\"@annotation(cacheResult)\")\n    public Object around(ProceedingJoinPoint joinPoint, CacheResult cacheResult) throws Throwable {\n        Method method = getSpecificMethod(joinPoint);\n\n        if (Void.TYPE.equals(method.getReturnType())) {\n            return joinPoint.proceed();\n        }\n\n        String redisKey = buildRedisKey(joinPoint, method, cacheResult);\n\n        String cachedValue = safeGet(redisKey);\n\n        if (cachedValue != null) {\n            if (NULL_VALUE.equals(cachedValue)) {\n                return null;\n            }\n\n            try {\n                return deserialize(cachedValue, method.getGenericReturnType());\n            } catch (Exception ex) {\n                safeDelete(redisKey);\n            }\n        }\n\n        Object result = joinPoint.proceed();\n\n        if (result == null) {\n            safeSet(redisKey, NULL_VALUE, cacheResult.expire(), cacheResult.timeUnit());\n            return null;\n        }\n\n        try {\n            String json = objectMapper.writeValueAsString(result);\n            safeSet(redisKey, json, cacheResult.expire(), cacheResult.timeUnit());\n        } catch (Exception ignored) {\n            // 序列化失败时不影响业务返回\n        }\n\n        return result;\n    }\n\n    private Method getSpecificMethod(ProceedingJoinPoint joinPoint) {\n        MethodSignature signature = (MethodSignature) joinPoint.getSignature();\n        Method method = signature.getMethod();\n\n        Class<?> targetClass = joinPoint.getTarget() != null\n                ? joinPoint.getTarget().getClass()\n                : signature.getDeclaringType();\n\n        Method specificMethod = AopUtils.getMostSpecificMethod(method, targetClass);\n        return BridgeMethodResolver.findBridgedMethod(specificMethod);\n    }\n\n    private String buildRedisKey(\n            ProceedingJoinPoint joinPoint,\n            Method method,\n            CacheResult cacheResult\n    ) {\n        String prefix = StringUtils.hasText(cacheResult.prefix())\n                ? cacheResult.prefix().trim()\n                : \"cache\";\n\n        String keyExpression = cacheResult.key();\n\n        String keyPart;\n\n        if (StringUtils.hasText(keyExpression)) {\n            keyPart = parseSpelKey(joinPoint, method, keyExpression);\n        } else {\n            keyPart = buildDefaultKey(joinPoint, method);\n        }\n\n        return prefix + \":\" + keyPart;\n    }\n\n    private String parseSpelKey(\n            ProceedingJoinPoint joinPoint,\n            Method method,\n            String keyExpression\n    ) {\n        Object target = joinPoint.getTarget();\n        Object[] args = joinPoint.getArgs();\n\n        EvaluationContext context = new MethodBasedEvaluationContext(\n                target,\n                method,\n                args,\n                parameterNameDiscoverer\n        );\n\n        context.setVariable(\"target\", target);\n        context.setVariable(\"methodName\", method.getName());\n        context.setVariable(\"args\", args);\n\n        Object value = expressionParser.parseExpression(keyExpression).getValue(context);\n\n        return stringifyKey(value);\n    }\n\n    private String buildDefaultKey(ProceedingJoinPoint joinPoint, Method method) {\n        String argsJson;\n\n        try {\n            argsJson = objectMapper.writeValueAsString(joinPoint.getArgs());\n        } catch (Exception ex) {\n            argsJson = String.valueOf(joinPoint.getArgs());\n        }\n\n        String rawKey = method.getDeclaringClass().getName()\n                + \"#\"\n                + method.getName()\n                + \":\"\n                + argsJson;\n\n        return method.getName() + \":\" + md5(rawKey);\n    }\n\n    private String stringifyKey(@Nullable Object value) {\n        if (value == null) {\n            return \"null\";\n        }\n\n        if (value instanceof CharSequence\n                || value instanceof Number\n                || value instanceof Boolean\n                || value instanceof Enum<?>) {\n            return value.toString();\n        }\n\n        try {\n            String json = objectMapper.writeValueAsString(value);\n            return md5(json);\n        } catch (Exception ex) {\n            return md5(String.valueOf(value));\n        }\n    }\n\n    private Object deserialize(String json, Type returnType) throws Exception {\n        JavaType javaType = objectMapper.getTypeFactory().constructType(returnType);\n        return objectMapper.readValue(json, javaType);\n    }\n\n    private String md5(String raw) {\n        return DigestUtils.md5DigestAsHex(raw.getBytes(StandardCharsets.UTF_8));\n    }\n\n    @Nullable\n    private String safeGet(String key) {\n        try {\n            return stringRedisTemplate.opsForValue().get(key);\n        } catch (Exception ex) {\n            return null;\n        }\n    }\n\n    private void safeSet(String key, String value, long expire, TimeUnit timeUnit) {\n        try {\n            if (expire > 0) {\n                stringRedisTemplate.opsForValue().set(key, value, expire, timeUnit);\n            } else {\n                stringRedisTemplate.opsForValue().set(key, value);\n            }\n        } catch (Exception ignored) {\n            // Redis 写入失败不影响主流程\n        }\n    }\n\n    private void safeDelete(String key) {\n        try {\n            stringRedisTemplate.delete(key);\n        } catch (Exception ignored) {\n            // Redis 删除失败不影响主流程\n        }\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "UserService.java",
+      "class_name": "UserService",
+      "package_placeholder": "{{BASE_PACKAGE}}.user.service",
+      "content": "package {{BASE_PACKAGE}}.user.service;\n\nimport com.example.common.cache.annotation.CacheResult;\nimport com.example.module.user.dto.UserDetailDTO;\nimport org.springframework.stereotype.Service;\n\nimport java.util.concurrent.TimeUnit;\n\n@Service\npublic class UserService {\n\n    @CacheResult(\n            prefix = \"user:detail\",\n            key = \"#userId\",\n            expire = 10,\n            timeUnit = TimeUnit.MINUTES\n    )\n    public UserDetailDTO getUserDetail(Long userId) {\n        // 查询数据库或远程接口\n        return queryUserDetailFromDatabase(userId);\n    }\n\n    @CacheResult(\n            prefix = \"user:list\",\n            key = \"#status + ':' + #pageNo + ':' + #pageSize\",\n            expire = 1,\n            timeUnit = TimeUnit.MINUTES\n    )\n    public Object listUsers(Integer status, Integer pageNo, Integer pageSize) {\n        return queryUserListFromDatabase(status, pageNo, pageSize);\n    }\n\n    private UserDetailDTO queryUserDetailFromDatabase(Long userId) {\n        return null;\n    }\n\n    private Object queryUserListFromDatabase(Integer status, Integer pageNo, Integer pageSize) {\n        return null;\n    }\n}\n"
+    }
+  ],
+  "xmls": [
+    {
+      "type": "xml",
+      "filename": "configuration-1.xml",
+      "language": "xml",
+      "content": "<dependencies>\n    <!-- Spring AOP -->\n    <dependency>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-aop</artifactId>\n    </dependency>\n\n    <!-- Redis -->\n    <dependency>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-data-redis</artifactId>\n    </dependency>\n\n    <!-- Jackson Java 8 Time 支持，Spring Boot Web 项目通常已间接包含 -->\n    <dependency>\n        <groupId>com.fasterxml.jackson.datatype</groupId>\n        <artifactId>jackson-datatype-jsr310</artifactId>\n    </dependency>\n\n    <!-- Redis Lettuce 连接池，可选但推荐 -->\n    <dependency>\n        <groupId>org.apache.commons</groupId>\n        <artifactId>commons-pool2</artifactId>\n    </dependency>\n</dependencies>\n\n<build>\n    <plugins>\n        <!-- 支持 SpEL 使用方法参数名，例如 #userId、#dto.id -->\n        <plugin>\n            <groupId>org.apache.maven.plugins</groupId>\n            <artifactId>maven-compiler-plugin</artifactId>\n            <configuration>\n                <parameters>true</parameters>\n                <source>17</source>\n                <target>17</target>\n            </configuration>\n        </plugin>\n    </plugins>\n</build>\n"
+    },
+    {
+      "type": "xml",
+      "filename": "parameters-14.xml",
+      "language": "xml",
+      "content": "<parameters>true</parameters>\n"
+    }
+  ],
+  "yamls": [
+    {
+      "type": "yaml",
+      "filename": "application-2.yml",
+      "language": "yaml",
+      "content": "spring:\n  data:\n    redis:\n      host: localhost\n      port: 6379\n      database: 0\n      timeout: 3s\n      lettuce:\n        pool:\n          max-active: 16\n          max-idle: 8\n          min-idle: 2\n          max-wait: 3s\n"
+    }
+  ],
+  "snippets": [
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 5,
+      "content": "__CACHE_NULL_VALUE__\n"
+    },
+    {
+      "type": "java_snippet",
+      "language": "java",
+      "index": 8,
+      "content": "@CacheResult(prefix = \"user:detail\", key = \"#userId\")\n"
+    },
+    {
+      "type": "java_snippet",
+      "language": "java",
+      "index": 9,
+      "content": "getUserDetail(1001L)\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 10,
+      "content": "user:detail:1001\n"
+    },
+    {
+      "type": "java_snippet",
+      "language": "java",
+      "index": 11,
+      "content": "@CacheResult(prefix = \"order:detail\", key = \"#userId + ':' + #orderId\")\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 12,
+      "content": "order:detail:1001:90001\n"
+    },
+    {
+      "type": "java_snippet",
+      "language": "java",
+      "index": 13,
+      "content": "this.getUserDetail(1L);\n"
+    }
+  ]
+}

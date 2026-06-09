@@ -1,0 +1,10 @@
+{
+  "slug": "redis_cache_aspect",
+  "name": "Redis 分布式缓存切面",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1780979295265,
+  "status": "completed",
+  "warnings": [],
+  "errors": []
+}

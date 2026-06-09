@@ -1,0 +1,1651 @@
+{
+  "system_name": "基于Vue3和Spring Boot的宿舍管理系统",
+  "tables": [
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，存储管理员、宿管、学生等登录账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，系统用户唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录账号，系统内唯一，用于管理员、宿管、学生登录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "登录密码，存储BCrypt等加密后的密码摘要，禁止存储明文",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "用户真实姓名，用于页面展示和业务审计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号码，用于联系用户和找回账号",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "邮箱地址，用于通知或账号扩展功能",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "user_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户类型：1管理员，2宿管，3学生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "related_student_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "关联学生ID，当用户类型为学生时关联student表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "last_login_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "最近一次登录时间，用于安全审计",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "related_student_id",
+          "ref_table": "student",
+          "ref_field": "id",
+          "name": "fk_sys_user_student"
+        }
+      ]
+    },
+    {
+      "table_name": "sys_role",
+      "comment": "系统角色表，存储系统登录用户的角色定义",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，角色唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "role_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色编码，例如ADMIN、DORM_MANAGER、STUDENT，用于后端权限判断",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色名称，例如系统管理员、宿舍管理员、学生",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "角色说明，描述该角色的权限范围和业务职责",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "角色状态：0禁用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "sys_user_role",
+      "comment": "用户角色关联表，用于实现一个用户拥有多个角色",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，用户角色关系唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "用户ID，关联sys_user表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "角色ID，关联sys_role表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录用户授予角色的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录用户角色关系最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_sys_user_role_user"
+        },
+        {
+          "field": "role_id",
+          "ref_table": "sys_role",
+          "ref_field": "id",
+          "name": "fk_sys_user_role_role"
+        }
+      ]
+    },
+    {
+      "table_name": "student",
+      "comment": "学生信息表，存储住宿学生的基础学籍信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，学生唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "student_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学号，学校范围内唯一，是学生业务身份标识",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "学生姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：1男，2女，0未知",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "id_card_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "身份证号，用于实名登记，业务中应脱敏展示",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "学生联系电话",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "college",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "学院名称，例如计算机学院",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "major",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "专业名称，例如软件工程",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "class_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "班级名称，例如软工2201",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "grade_year",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "入学年份，例如2022",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "学生状态：0离校，1在读，2休学，3毕业",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "dorm_building",
+      "comment": "宿舍楼表，存储宿舍楼基础信息和负责宿管",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，宿舍楼唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "building_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "宿舍楼编号，例如A01、B02，系统内唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "building_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "宿舍楼名称，例如一号男生公寓",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "gender_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "住宿性别类型：1男生宿舍，2女生宿舍，3混合宿舍",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "floor_count",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "楼层总数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "宿舍楼详细地址或校区位置描述",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "manager_user_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "负责宿管用户ID，关联sys_user表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "宿舍楼状态：0停用，1启用，2维修中",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "manager_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_dorm_building_manager_user"
+        }
+      ]
+    },
+    {
+      "table_name": "dorm_room",
+      "comment": "宿舍房间表，存储每栋宿舍楼下的房间信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，宿舍房间唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "building_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "所属宿舍楼ID，关联dorm_building表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "room_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "房间号，例如101、602",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "floor_no",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "所在楼层",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "room_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "房间类型：1四人间，2六人间，3八人间，4其他",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "capacity",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "房间床位容量，表示该房间最多可住人数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "occupied_count",
+          "type": "SMALLINT",
+          "java_type": "Integer",
+          "comment": "已入住人数，便于快速统计，实际以床位入住记录为准",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "monthly_fee",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "月住宿费标准，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "房间状态：0停用，1可用，2已满，3维修中",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "房间备注，例如朝向、设施说明等",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "building_id",
+          "ref_table": "dorm_building",
+          "ref_field": "id",
+          "name": "fk_dorm_room_building"
+        }
+      ]
+    },
+    {
+      "table_name": "dorm_bed",
+      "comment": "宿舍床位表，存储房间内具体床位信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，床位唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "room_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "所属房间ID，关联dorm_room表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "bed_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "床位号，例如1号床、A床、上铺1",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "床位状态：0空闲，1已入住，2维修中，3停用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "room_id",
+          "ref_table": "dorm_room",
+          "ref_field": "id",
+          "name": "fk_dorm_bed_room"
+        }
+      ]
+    },
+    {
+      "table_name": "accommodation_record",
+      "comment": "住宿记录表，记录学生入住、退宿和调宿历史",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，住宿记录唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "学生ID，关联student表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "building_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "宿舍楼ID，冗余保存便于查询，关联dorm_building表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "room_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "房间ID，关联dorm_room表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "bed_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "床位ID，关联dorm_bed表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "住宿状态：1在住，2已退宿，3调宿中",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "operator_user_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "办理人员用户ID，关联sys_user表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(300)",
+          "java_type": "String",
+          "comment": "住宿记录备注，例如调宿原因、特殊说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录数据首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录数据最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "student_id",
+          "ref_table": "student",
+          "ref_field": "id",
+          "name": "fk_accommodation_student"
+        },
+        {
+          "field": "building_id",
+          "ref_table": "dorm_building",
+          "ref_field": "id",
+          "name": "fk_accommodation_building"
+        },
+        {
+          "field": "room_id",
+          "ref_table": "dorm_room",
+          "ref_field": "id",
+          "name": "fk_accommodation_room"
+        },
+        {
+          "field": "bed_id",
+          "ref_table": "dorm_bed",
+          "ref_field": "id",
+          "name": "fk_accommodation_bed"
+        },
+        {
+          "field": "operator_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_accommodation_operator_user"
+        }
+      ]
+    },
+    {
+      "table_name": "repair_order",
+      "comment": "报修工单表，记录宿舍设施报修、处理和完成情况",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，报修工单唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(40)",
+          "java_type": "String",
+          "comment": "报修单号，系统生成，业务唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "报修学生ID，关联student表主键，宿管代报时也可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "building_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "报修所属宿舍楼ID，关联dorm_building表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "room_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "报修所属房间ID，关联dorm_room表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "repair_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "报修类型：1水电，2门窗，3家具，4网络，5其他",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "报修标题，简要描述问题",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "报修详细内容，说明故障现象和位置",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "联系人姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "联系人电话",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "工单状态：1待受理，2处理中，3已完成，4已取消",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "handler_user_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "处理人员用户ID，关联sys_user表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "handle_result",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "处理结果说明，完成维修时填写",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "finish_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "维修完成时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录报修提交时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录工单最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "student_id",
+          "ref_table": "student",
+          "ref_field": "id",
+          "name": "fk_repair_order_student"
+        },
+        {
+          "field": "building_id",
+          "ref_table": "dorm_building",
+          "ref_field": "id",
+          "name": "fk_repair_order_building"
+        },
+        {
+          "field": "room_id",
+          "ref_table": "dorm_room",
+          "ref_field": "id",
+          "name": "fk_repair_order_room"
+        },
+        {
+          "field": "handler_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_repair_order_handler_user"
+        }
+      ]
+    },
+    {
+      "table_name": "visitor_record",
+      "comment": "访客登记表，记录外来人员进出宿舍楼情况",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，访客登记记录唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "visitor_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "访客姓名",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "visitor_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "访客联系电话",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "visitor_id_card_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "访客身份证号，用于门禁实名登记，展示时应脱敏",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "被访学生ID，关联student表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "building_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "访问宿舍楼ID，关联dorm_building表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "visit_reason",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "访问事由，例如探亲、送物品、维修协助",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "enter_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "进入时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "leave_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "离开时间，未离开时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "register_user_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "登记人员用户ID，关联sys_user表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "访问状态：1已进入，2已离开，3拒绝进入",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录访客登记时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录访客记录最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "student_id",
+          "ref_table": "student",
+          "ref_field": "id",
+          "name": "fk_visitor_student"
+        },
+        {
+          "field": "building_id",
+          "ref_table": "dorm_building",
+          "ref_field": "id",
+          "name": "fk_visitor_building"
+        },
+        {
+          "field": "register_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_visitor_register_user"
+        }
+      ]
+    },
+    {
+      "table_name": "fee_bill",
+      "comment": "费用账单表，记录学生住宿费、水电费等缴费信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，费用账单唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "bill_no",
+          "type": "VARCHAR(40)",
+          "java_type": "String",
+          "comment": "账单编号，系统生成，业务唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "缴费学生ID，关联student表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "room_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "关联房间ID，关联dorm_room表主键，用于住宿费、水电费等账单归属",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "fee_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "费用类型：1住宿费，2水费，3电费，4赔偿费，5其他",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "bill_period",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "账单周期，例如2024-09或2024学年第一学期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "应缴金额，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "paid_amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "已缴金额，单位元",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "due_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "缴费截止日期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "pay_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "缴费完成时间，未支付时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "pay_method",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "支付方式：1现金，2支付宝，3微信，4银行卡，5其他",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账单状态：1待缴费，2部分缴费，3已缴费，4已逾期，5已取消",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(300)",
+          "java_type": "String",
+          "comment": "账单备注，例如费用说明或减免原因",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录账单生成时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录账单最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "student_id",
+          "ref_table": "student",
+          "ref_field": "id",
+          "name": "fk_fee_bill_student"
+        },
+        {
+          "field": "room_id",
+          "ref_table": "dorm_room",
+          "ref_field": "id",
+          "name": "fk_fee_bill_room"
+        }
+      ]
+    },
+    {
+      "table_name": "notice",
+      "comment": "公告通知表，记录宿舍管理系统发布的通知公告",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "主键ID，公告唯一标识",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(150)",
+          "java_type": "String",
+          "comment": "公告标题",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "公告内容，支持存储较长文本",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "notice_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "公告类型：1普通通知，2安全提醒，3缴费通知，4维修通知",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "target_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "发布范围：1全部用户，2指定宿舍楼，3学生，4宿管",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "target_building_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "目标宿舍楼ID，当发布范围为指定宿舍楼时关联dorm_building表主键",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "publisher_user_id",
+          "type": "BIGINT",
+          "java_type": "Long",
+          "comment": "发布人用户ID，关联sys_user表主键",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "publish_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "发布时间，未发布时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "公告状态：0草稿，1已发布，2已撤回",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录公告创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录公告最后一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "target_building_id",
+          "ref_table": "dorm_building",
+          "ref_field": "id",
+          "name": "fk_notice_target_building"
+        },
+        {
+          "field": "publisher_user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_notice_publisher_user"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1390 @@
+{
+  "system_name": "基于Vue3和Spring Boot的图书借阅管理系统",
+  "tables": [
+    {
+      "table_name": "sys_user",
+      "comment": "系统用户表，存储读者和管理员的基础账号信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户主键ID，系统内唯一标识一个登录账号",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "登录用户名，用于系统登录，要求全库唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "登录密码密文，建议后端使用BCrypt等算法加密后存储",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "real_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "真实姓名，用于借阅登记、后台管理和页面展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "student_no",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "学号或工号，读者为学号，管理员或教师可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "手机号码，用于联系读者和逾期提醒",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "电子邮箱，用于接收系统通知，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "gender",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "性别：0未知，1男，2女",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "user_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "用户类型：1读者，2管理员",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "账号状态：0禁用，1正常",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "max_borrow_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "最大可借图书数量，用于限制读者同时借阅册数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "5"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录该用户账号首次写入数据库的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录该用户账号最近一次被修改的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "sys_role",
+      "comment": "系统角色表，存储管理员和读者等权限角色信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "角色主键ID，系统内唯一标识一个权限角色",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "role_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色编码，例如ADMIN、READER，用于后端权限判断",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_name",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "角色名称，例如系统管理员、普通读者，用于页面展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "角色说明，描述该角色可执行的业务范围",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "角色状态：0禁用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录角色首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录角色最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "sys_user_role",
+      "comment": "用户角色关联表，用于实现用户与角色的多对多关系",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户角色关系主键ID，唯一标识一条用户与角色的绑定记录",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户ID，关联sys_user.id，表示被授权的用户",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "role_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "角色ID，关联sys_role.id，表示授予用户的角色",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录用户角色关系建立时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录用户角色关系最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_sys_user_role_user_id"
+        },
+        {
+          "field": "role_id",
+          "ref_table": "sys_role",
+          "ref_field": "id",
+          "name": "fk_sys_user_role_role_id"
+        }
+      ]
+    },
+    {
+      "table_name": "book_category",
+      "comment": "图书分类表，维护图书的层级分类信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图书分类主键ID，唯一标识一个分类",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "父级分类ID，关联book_category.id，为空表示一级分类",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "category_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "分类编码，例如TP、I247，用于分类快速检索和业务识别",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "category_name",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "分类名称，例如计算机技术、文学小说",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越小在页面展示越靠前",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "分类状态：0禁用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录分类首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录分类最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "parent_id",
+          "ref_table": "book_category",
+          "ref_field": "id",
+          "name": "fk_book_category_parent_id"
+        }
+      ]
+    },
+    {
+      "table_name": "publisher",
+      "comment": "出版社表，存储图书出版社的基础信息",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "出版社主键ID，唯一标识一个出版社",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "publisher_name",
+          "type": "VARCHAR(150)",
+          "java_type": "String",
+          "comment": "出版社名称，例如人民邮电出版社，用于图书信息展示",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "contact_person",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "出版社联系人姓名，可用于采购或馆藏维护联系",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "出版社联系电话，可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "出版社地址，可用于基础资料记录",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "出版社状态：0停用，1启用",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录出版社资料首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录出版社资料最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "table_name": "book",
+      "comment": "图书书目表，存储图书的标准化书目信息，一条记录表示一种图书",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图书主键ID，唯一标识一种图书书目",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "分类ID，关联book_category.id，表示图书所属分类",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "publisher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "出版社ID，关联publisher.id，表示图书所属出版社",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "isbn",
+          "type": "VARCHAR(20)",
+          "java_type": "String",
+          "comment": "ISBN编号，国际标准书号，同一种图书唯一",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "book_name",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "图书名称，用于检索、展示和借阅记录回显",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "author",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "作者名称，多作者可用顿号或逗号分隔",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "translator",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "译者名称，非译著可为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "publish_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "出版日期，用于展示图书出版时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "图书定价，单位元，用于馆藏资产统计",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "pages",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "图书页数，用于展示图书基本信息",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "language",
+          "type": "VARCHAR(30)",
+          "java_type": "String",
+          "comment": "图书语言，例如中文、英文、日文",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "'中文'"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(1000)",
+          "java_type": "String",
+          "comment": "图书简介，描述图书主要内容",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "cover_url",
+          "type": "VARCHAR(500)",
+          "java_type": "String",
+          "comment": "封面图片地址，存储前端可访问的图片URL或相对路径",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "书目状态：0下架，1上架",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录书目信息首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录书目信息最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "category_id",
+          "ref_table": "book_category",
+          "ref_field": "id",
+          "name": "fk_book_category_id"
+        },
+        {
+          "field": "publisher_id",
+          "ref_table": "publisher",
+          "ref_field": "id",
+          "name": "fk_book_publisher_id"
+        }
+      ]
+    },
+    {
+      "table_name": "book_copy",
+      "comment": "图书副本表，存储每一本实体馆藏图书的状态和位置",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图书副本主键ID，唯一标识馆内一本具体可借阅图书",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "book_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图书ID，关联book.id，表示该副本对应的书目",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "copy_code",
+          "type": "VARCHAR(50)",
+          "java_type": "String",
+          "comment": "馆藏条码号或副本编号，每一本实体书唯一，用于扫码借还",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(100)",
+          "java_type": "String",
+          "comment": "馆藏位置，例如A区-3层-2架，用于读者查找图书",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "acquisition_date",
+          "type": "DATE",
+          "java_type": "LocalDate",
+          "comment": "入馆日期，记录该副本进入馆藏的日期",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "副本状态：1在馆可借，2借出，3维修，4丢失，5下架",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "副本备注，记录破损、调拨等特殊说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录图书副本首次入库时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录图书副本最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "book_id",
+          "ref_table": "book",
+          "ref_field": "id",
+          "name": "fk_book_copy_book_id"
+        }
+      ]
+    },
+    {
+      "table_name": "borrow_record",
+      "comment": "借阅记录表，记录读者借书、续借、归还及逾期等核心业务数据",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "借阅记录主键ID，唯一标识一次借书到还书的业务过程",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "借阅用户ID，关联sys_user.id，表示办理借阅的读者",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "book_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图书ID，关联book.id，冗余保存书目信息便于统计和查询",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "copy_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "图书副本ID，关联book_copy.id，表示被借出的具体实体书",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "borrow_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "借出时间，记录管理员或系统办理借书的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "due_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "应还时间，根据借阅规则计算得到，用于逾期判断",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "return_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "实际归还时间，未归还时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "renew_count",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "续借次数，用于限制读者对同一本书的续借次数",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "借阅状态：1借阅中，2已归还，3已逾期，4丢失",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "operator_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "经办管理员ID，关联sys_user.id，记录办理借阅或归还的管理员",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "借阅备注，记录特殊借阅、损坏说明等信息",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录借阅记录首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录借阅记录最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_borrow_record_user_id"
+        },
+        {
+          "field": "book_id",
+          "ref_table": "book",
+          "ref_field": "id",
+          "name": "fk_borrow_record_book_id"
+        },
+        {
+          "field": "copy_id",
+          "ref_table": "book_copy",
+          "ref_field": "id",
+          "name": "fk_borrow_record_copy_id"
+        },
+        {
+          "field": "operator_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_borrow_record_operator_id"
+        }
+      ]
+    },
+    {
+      "table_name": "reservation",
+      "comment": "图书预约表，记录读者对暂不可借图书的预约和到书通知状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "预约记录主键ID，唯一标识一次图书预约业务",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "预约用户ID，关联sys_user.id，表示发起预约的读者",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "book_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "预约图书ID，关联book.id，表示预约的书目",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "reservation_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "预约时间，记录读者提交预约申请的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "expire_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "预约过期时间，超过该时间未取书则预约失效",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "预约状态：1预约中，2已到书，3已借阅，4已取消，5已过期",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "notify_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "通知时间，到书后系统通知读者取书的时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "预约备注，记录取消原因或管理员处理说明",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录预约记录首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录预约记录最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_reservation_user_id"
+        },
+        {
+          "field": "book_id",
+          "ref_table": "book",
+          "ref_field": "id",
+          "name": "fk_reservation_book_id"
+        }
+      ]
+    },
+    {
+      "table_name": "fine_record",
+      "comment": "罚款记录表，记录逾期、损坏、丢失等产生的费用及缴费状态",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "罚款记录主键ID，唯一标识一条逾期或损坏赔偿记录",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "borrow_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "借阅记录ID，关联borrow_record.id，表示罚款来源的借阅业务",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "用户ID，关联sys_user.id，表示需要缴纳罚款的读者",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "fine_type",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "罚款类型：1逾期罚款，2图书损坏，3图书丢失",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "罚款金额，单位元，应大于等于0",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "paid_amount",
+          "type": "DECIMAL(10,2)",
+          "java_type": "BigDecimal",
+          "comment": "已支付金额，单位元，用于支持部分缴费记录",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0.00"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "缴费状态：1未支付，2部分支付，3已支付，4已免除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "1"
+        },
+        {
+          "name": "generate_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "生成时间，记录罚款产生的时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "pay_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "支付完成时间，未支付或未完成支付时为空",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "java_type": "String",
+          "comment": "罚款备注，记录罚款原因、减免说明或支付流水号",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录罚款记录首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录罚款记录最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "borrow_id",
+          "ref_table": "borrow_record",
+          "ref_field": "id",
+          "name": "fk_fine_record_borrow_id"
+        },
+        {
+          "field": "user_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_fine_record_user_id"
+        }
+      ]
+    },
+    {
+      "table_name": "announcement",
+      "comment": "系统公告表，存储图书馆通知、借阅规则变更和维护公告",
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "公告主键ID，唯一标识一条系统公告",
+          "is_primary": true,
+          "nullable": false,
+          "auto_increment": true,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "java_type": "String",
+          "comment": "公告标题，用于列表展示和读者快速了解公告内容",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "java_type": "String",
+          "comment": "公告正文，存储公告的完整内容",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "publisher_id",
+          "type": "BIGINT UNSIGNED",
+          "java_type": "Long",
+          "comment": "发布人ID，关联sys_user.id，通常为管理员账号",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": null
+        },
+        {
+          "name": "publish_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "发布时间，公告正式对读者可见的时间",
+          "is_primary": false,
+          "nullable": true,
+          "auto_increment": false,
+          "default": "NULL"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "公告状态：0草稿，1已发布，2已下线",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "java_type": "Integer",
+          "comment": "排序值，数值越大越靠前，用于重要公告置顶",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        },
+        {
+          "name": "create_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "创建时间，记录公告首次创建时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "java_type": "LocalDateTime",
+          "comment": "更新时间，记录公告最近一次修改时间",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "is_deleted",
+          "type": "TINYINT",
+          "java_type": "Integer",
+          "comment": "逻辑删除标识：0未删除，1已删除",
+          "is_primary": false,
+          "nullable": false,
+          "auto_increment": false,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "field": "publisher_id",
+          "ref_table": "sys_user",
+          "ref_field": "id",
+          "name": "fk_announcement_publisher_id"
+        }
+      ]
+    }
+  ]
+}

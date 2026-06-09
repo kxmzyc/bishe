@@ -1,0 +1,216 @@
+{
+  "component": "jwt_auth_interceptor",
+  "source": "artifact.md",
+  "classes": [
+    {
+      "type": "java",
+      "filename": "JwtProperties.java",
+      "class_name": "JwtProperties",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\nimport org.springframework.boot.context.properties.ConfigurationProperties;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n@ConfigurationProperties(prefix = \"app.jwt\")\npublic class JwtProperties {\n\n    /**\n     * Base64 编码后的密钥。\n     */\n    private String secret;\n\n    /**\n     * JWT 签发者。\n     */\n    private String issuer = \"spring-boot-app\";\n\n    /**\n     * 请求头名称。\n     */\n    private String headerName = \"Authorization\";\n\n    /**\n     * Token 前缀。\n     */\n    private String tokenPrefix = \"Bearer\";\n\n    /**\n     * Access Token 过期时间，单位：分钟。\n     */\n    private long accessTokenExpireMinutes = 120;\n\n    /**\n     * 可刷新期限，单位：天。\n     */\n    private long refreshTokenExpireDays = 7;\n\n    /**\n     * 鉴权白名单。\n     */\n    private List<String> whitelist = new ArrayList<>();\n\n    public String getSecret() {\n        return secret;\n    }\n\n    public void setSecret(String secret) {\n        this.secret = secret;\n    }\n\n    public String getIssuer() {\n        return issuer;\n    }\n\n    public void setIssuer(String issuer) {\n        this.issuer = issuer;\n    }\n\n    public String getHeaderName() {\n        return headerName;\n    }\n\n    public void setHeaderName(String headerName) {\n        this.headerName = headerName;\n    }\n\n    public String getTokenPrefix() {\n        return tokenPrefix;\n    }\n\n    public void setTokenPrefix(String tokenPrefix) {\n        this.tokenPrefix = tokenPrefix;\n    }\n\n    public long getAccessTokenExpireMinutes() {\n        return accessTokenExpireMinutes;\n    }\n\n    public void setAccessTokenExpireMinutes(long accessTokenExpireMinutes) {\n        this.accessTokenExpireMinutes = accessTokenExpireMinutes;\n    }\n\n    public long getRefreshTokenExpireDays() {\n        return refreshTokenExpireDays;\n    }\n\n    public void setRefreshTokenExpireDays(long refreshTokenExpireDays) {\n        this.refreshTokenExpireDays = refreshTokenExpireDays;\n    }\n\n    public List<String> getWhitelist() {\n        return whitelist;\n    }\n\n    public void setWhitelist(List<String> whitelist) {\n        this.whitelist = whitelist;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "CurrentUser.java",
+      "class_name": "CurrentUser",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\nimport java.io.Serializable;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class CurrentUser implements Serializable {\n\n    private Long userId;\n\n    private String username;\n\n    private List<String> roles = new ArrayList<>();\n\n    public CurrentUser() {\n    }\n\n    public CurrentUser(Long userId, String username, List<String> roles) {\n        this.userId = userId;\n        this.username = username;\n        this.roles = roles == null ? new ArrayList<>() : roles;\n    }\n\n    public Long getUserId() {\n        return userId;\n    }\n\n    public CurrentUser setUserId(Long userId) {\n        this.userId = userId;\n        return this;\n    }\n\n    public String getUsername() {\n        return username;\n    }\n\n    public CurrentUser setUsername(String username) {\n        this.username = username;\n        return this;\n    }\n\n    public List<String> getRoles() {\n        return roles;\n    }\n\n    public CurrentUser setRoles(List<String> roles) {\n        this.roles = roles == null ? new ArrayList<>() : roles;\n        return this;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "UserContext.java",
+      "class_name": "UserContext",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\npublic final class UserContext {\n\n    private static final ThreadLocal<CurrentUser> LOCAL = new ThreadLocal<>();\n\n    private UserContext() {\n    }\n\n    public static void set(CurrentUser currentUser) {\n        LOCAL.set(currentUser);\n    }\n\n    public static CurrentUser get() {\n        return LOCAL.get();\n    }\n\n    public static CurrentUser getRequired() {\n        CurrentUser currentUser = LOCAL.get();\n        if (currentUser == null) {\n            throw new JwtAuthException(\"当前用户未登录\");\n        }\n        return currentUser;\n    }\n\n    public static Long getUserId() {\n        CurrentUser currentUser = getRequired();\n        return currentUser.getUserId();\n    }\n\n    public static String getUsername() {\n        CurrentUser currentUser = getRequired();\n        return currentUser.getUsername();\n    }\n\n    public static void clear() {\n        LOCAL.remove();\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "JwtToken.java",
+      "class_name": "JwtToken",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\nimport java.time.LocalDateTime;\n\npublic class JwtToken {\n\n    private String tokenType = \"Bearer\";\n\n    private String accessToken;\n\n    private LocalDateTime expiresAt;\n\n    private LocalDateTime refreshExpiresAt;\n\n    public JwtToken() {\n    }\n\n    public JwtToken(String tokenType, String accessToken, LocalDateTime expiresAt, LocalDateTime refreshExpiresAt) {\n        this.tokenType = tokenType;\n        this.accessToken = accessToken;\n        this.expiresAt = expiresAt;\n        this.refreshExpiresAt = refreshExpiresAt;\n    }\n\n    public String getTokenType() {\n        return tokenType;\n    }\n\n    public JwtToken setTokenType(String tokenType) {\n        this.tokenType = tokenType;\n        return this;\n    }\n\n    public String getAccessToken() {\n        return accessToken;\n    }\n\n    public JwtToken setAccessToken(String accessToken) {\n        this.accessToken = accessToken;\n        return this;\n    }\n\n    public LocalDateTime getExpiresAt() {\n        return expiresAt;\n    }\n\n    public JwtToken setExpiresAt(LocalDateTime expiresAt) {\n        this.expiresAt = expiresAt;\n        return this;\n    }\n\n    public LocalDateTime getRefreshExpiresAt() {\n        return refreshExpiresAt;\n    }\n\n    public JwtToken setRefreshExpiresAt(LocalDateTime refreshExpiresAt) {\n        this.refreshExpiresAt = refreshExpiresAt;\n        return this;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "JwtAuthException.java",
+      "class_name": "JwtAuthException",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\npublic class JwtAuthException extends RuntimeException {\n\n    public JwtAuthException(String message) {\n        super(message);\n    }\n\n    public JwtAuthException(String message, Throwable cause) {\n        super(message, cause);\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "JwtTokenUtil.java",
+      "class_name": "JwtTokenUtil",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.ExpiredJwtException;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.JwtParser;\nimport io.jsonwebtoken.JwtParserBuilder;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.io.Decoders;\nimport io.jsonwebtoken.security.Keys;\nimport org.springframework.stereotype.Component;\nimport org.springframework.util.StringUtils;\n\nimport javax.crypto.SecretKey;\nimport java.time.Instant;\nimport java.time.LocalDateTime;\nimport java.time.ZoneId;\nimport java.util.ArrayList;\nimport java.util.Date;\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\n@Component\npublic class JwtTokenUtil {\n\n    private static final String CLAIM_USER_ID = \"uid\";\n    private static final String CLAIM_USERNAME = \"username\";\n    private static final String CLAIM_ROLES = \"roles\";\n    private static final String CLAIM_REFRESH_EXPIRES_AT = \"refreshExpiresAt\";\n\n    private final JwtProperties properties;\n    private final SecretKey secretKey;\n\n    public JwtTokenUtil(JwtProperties properties) {\n        this.properties = properties;\n\n        if (!StringUtils.hasText(properties.getSecret())) {\n            throw new IllegalArgumentException(\"app.jwt.secret 不能为空\");\n        }\n\n        byte[] keyBytes = Decoders.BASE64.decode(properties.getSecret());\n        this.secretKey = Keys.hmacShaKeyFor(keyBytes);\n    }\n\n    /**\n     * 生成 Token。\n     */\n    public JwtToken generateToken(CurrentUser currentUser) {\n        if (currentUser == null || currentUser.getUserId() == null) {\n            throw new IllegalArgumentException(\"currentUser 或 userId 不能为空\");\n        }\n\n        Instant now = Instant.now();\n        Instant expiresAt = now.plusSeconds(properties.getAccessTokenExpireMinutes() * 60);\n        Instant refreshExpiresAt = now.plusSeconds(properties.getRefreshTokenExpireDays() * 24 * 60 * 60);\n\n        return buildToken(currentUser, now, expiresAt, refreshExpiresAt);\n    }\n\n    /**\n     * 生成 Token。\n     */\n    public JwtToken generateToken(Long userId, String username, List<String> roles) {\n        return generateToken(new CurrentUser(userId, username, roles));\n    }\n\n    /**\n     * 刷新 Token。\n     *\n     * 允许 Access Token 已过期，但必须满足：\n     * 1. 签名合法\n     * 2. refreshExpiresAt 未过期\n     */\n    public JwtToken refreshToken(String oldToken) {\n        Claims claims = parseClaimsAllowExpired(oldToken);\n\n        Date refreshExpiresAtDate = claims.get(CLAIM_REFRESH_EXPIRES_AT, Date.class);\n        if (refreshExpiresAtDate == null) {\n            throw new JwtAuthException(\"Token 不支持刷新\");\n        }\n\n        Instant refreshExpiresAt = refreshExpiresAtDate.toInstant();\n        if (refreshExpiresAt.isBefore(Instant.now())) {\n            throw new JwtAuthException(\"Token 刷新期限已过期，请重新登录\");\n        }\n\n        CurrentUser currentUser = currentUserFromClaims(claims);\n\n        Instant now = Instant.now();\n        Instant newExpiresAt = now.plusSeconds(properties.getAccessTokenExpireMinutes() * 60);\n\n        // 刷新不延长 refreshExpiresAt，避免无限续期\n        return buildToken(currentUser, now, newExpiresAt, refreshExpiresAt);\n    }\n\n    /**\n     * 解析 Token 并返回当前用户。\n     *\n     * Token 已过期会抛出 JwtAuthException。\n     */\n    public CurrentUser parseToken(String token) {\n        Claims claims = parseClaims(token);\n        return currentUserFromClaims(claims);\n    }\n\n    /**\n     * 校验 Token 是否有效。\n     */\n    public boolean validateToken(String token) {\n        try {\n            parseClaims(token);\n            return true;\n        } catch (JwtAuthException e) {\n            return false;\n        }\n    }\n\n    /**\n     * 判断 Token 是否已过期。\n     */\n    public boolean isTokenExpired(String token) {\n        try {\n            Claims claims = parseClaims(token);\n            Date expiration = claims.getExpiration();\n            return expiration == null || expiration.before(new Date());\n        } catch (JwtAuthException e) {\n            return true;\n        }\n    }\n\n    /**\n     * 获取 Token 过期时间。\n     */\n    public LocalDateTime getExpiration(String token) {\n        Claims claims = parseClaimsAllowExpired(token);\n        Date expiration = claims.getExpiration();\n        if (expiration == null) {\n            return null;\n        }\n        return LocalDateTime.ofInstant(expiration.toInstant(), ZoneId.systemDefault());\n    }\n\n    /**\n     * 解析 Claims。\n     *\n     * Token 过期会抛出 JwtAuthException。\n     */\n    public Claims parseClaims(String token) {\n        if (!StringUtils.hasText(token)) {\n            throw new JwtAuthException(\"Token 不能为空\");\n        }\n\n        try {\n            return buildParser()\n                    .parseSignedClaims(token)\n                    .getPayload();\n        } catch (ExpiredJwtException e) {\n            throw new JwtAuthException(\"Token 已过期\", e);\n        } catch (JwtException | IllegalArgumentException e) {\n            throw new JwtAuthException(\"Token 无效\", e);\n        }\n    }\n\n    /**\n     * 解析 Claims，允许 Token 已过期。\n     *\n     * 主要用于刷新 Token。\n     */\n    public Claims parseClaimsAllowExpired(String token) {\n        if (!StringUtils.hasText(token)) {\n            throw new JwtAuthException(\"Token 不能为空\");\n        }\n\n        try {\n            return buildParser()\n                    .parseSignedClaims(token)\n                    .getPayload();\n        } catch (ExpiredJwtException e) {\n            return e.getClaims();\n        } catch (JwtException | IllegalArgumentException e) {\n            throw new JwtAuthException(\"Token 无效\", e);\n        }\n    }\n\n    private JwtToken buildToken(CurrentUser currentUser, Instant issuedAt, Instant expiresAt, Instant refreshExpiresAt) {\n        Map<String, Object> claims = new LinkedHashMap<>();\n        claims.put(CLAIM_USER_ID, currentUser.getUserId());\n        claims.put(CLAIM_USERNAME, currentUser.getUsername());\n        claims.put(CLAIM_ROLES, currentUser.getRoles() == null ? new ArrayList<>() : currentUser.getRoles());\n        claims.put(CLAIM_REFRESH_EXPIRES_AT, Date.from(refreshExpiresAt));\n\n        String token = Jwts.builder()\n                .claims(claims)\n                .subject(String.valueOf(currentUser.getUserId()))\n                .issuer(properties.getIssuer())\n                .issuedAt(Date.from(issuedAt))\n                .expiration(Date.from(expiresAt))\n                .signWith(secretKey, Jwts.SIG.HS256)\n                .compact();\n\n        return new JwtToken()\n                .setTokenType(properties.getTokenPrefix())\n                .setAccessToken(token)\n                .setExpiresAt(LocalDateTime.ofInstant(expiresAt, ZoneId.systemDefault()))\n                .setRefreshExpiresAt(LocalDateTime.ofInstant(refreshExpiresAt, ZoneId.systemDefault()));\n    }\n\n    private JwtParser buildParser() {\n        JwtParserBuilder builder = Jwts.parser()\n                .verifyWith(secretKey);\n\n        if (StringUtils.hasText(properties.getIssuer())) {\n            builder.requireIssuer(properties.getIssuer());\n        }\n\n        return builder.build();\n    }\n\n    private CurrentUser currentUserFromClaims(Claims claims) {\n        Long userId = getLongValue(claims.get(CLAIM_USER_ID));\n        String username = getStringValue(claims.get(CLAIM_USERNAME));\n        List<String> roles = getStringListValue(claims.get(CLAIM_ROLES));\n\n        if (userId == null) {\n            throw new JwtAuthException(\"Token 中缺少用户ID\");\n        }\n\n        return new CurrentUser(userId, username, roles);\n    }\n\n    private Long getLongValue(Object value) {\n        if (value == null) {\n            return null;\n        }\n\n        if (value instanceof Number number) {\n            return number.longValue();\n        }\n\n        if (value instanceof String str && StringUtils.hasText(str)) {\n            return Long.parseLong(str);\n        }\n\n        return null;\n    }\n\n    private String getStringValue(Object value) {\n        return value == null ? null : String.valueOf(value);\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private List<String> getStringListValue(Object value) {\n        List<String> result = new ArrayList<>();\n\n        if (value == null) {\n            return result;\n        }\n\n        if (value instanceof List<?> list) {\n            for (Object item : list) {\n                if (item != null) {\n                    result.add(String.valueOf(item));\n                }\n            }\n            return result;\n        }\n\n        result.add(String.valueOf(value));\n        return result;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "JwtAuthInterceptor.java",
+      "class_name": "JwtAuthInterceptor",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.springframework.stereotype.Component;\nimport org.springframework.util.StringUtils;\nimport org.springframework.web.servlet.HandlerInterceptor;\n\n@Component\npublic class JwtAuthInterceptor implements HandlerInterceptor {\n\n    private final JwtProperties properties;\n    private final JwtTokenUtil jwtTokenUtil;\n\n    public JwtAuthInterceptor(JwtProperties properties, JwtTokenUtil jwtTokenUtil) {\n        this.properties = properties;\n        this.jwtTokenUtil = jwtTokenUtil;\n    }\n\n    @Override\n    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {\n        // 放行 CORS 预检请求\n        if (\"OPTIONS\".equalsIgnoreCase(request.getMethod())) {\n            return true;\n        }\n\n        String token = resolveToken(request);\n        if (!StringUtils.hasText(token)) {\n            throw new JwtAuthException(\"请先登录\");\n        }\n\n        CurrentUser currentUser = jwtTokenUtil.parseToken(token);\n        UserContext.set(currentUser);\n\n        return true;\n    }\n\n    @Override\n    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {\n        UserContext.clear();\n    }\n\n    private String resolveToken(HttpServletRequest request) {\n        String headerValue = request.getHeader(properties.getHeaderName());\n        if (!StringUtils.hasText(headerValue)) {\n            return null;\n        }\n\n        String prefix = properties.getTokenPrefix();\n        if (!StringUtils.hasText(prefix)) {\n            return headerValue.trim();\n        }\n\n        String expectedPrefix = prefix + \" \";\n        if (!headerValue.regionMatches(true, 0, expectedPrefix, 0, expectedPrefix.length())) {\n            throw new JwtAuthException(\"Token 格式错误，应为：\" + prefix + \" <token>\");\n        }\n\n        return headerValue.substring(expectedPrefix.length()).trim();\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "JwtWebMvcConfigurer.java",
+      "class_name": "JwtWebMvcConfigurer",
+      "package_placeholder": "{{BASE_PACKAGE}}.jwt",
+      "content": "package {{BASE_PACKAGE}}.jwt;\n\nimport org.springframework.boot.context.properties.EnableConfigurationProperties;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.web.servlet.config.annotation.InterceptorRegistry;\nimport org.springframework.web.servlet.config.annotation.WebMvcConfigurer;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n@Configuration\n@EnableConfigurationProperties(JwtProperties.class)\npublic class JwtWebMvcConfigurer implements WebMvcConfigurer {\n\n    private final JwtProperties properties;\n    private final JwtAuthInterceptor jwtAuthInterceptor;\n\n    public JwtWebMvcConfigurer(JwtProperties properties, JwtAuthInterceptor jwtAuthInterceptor) {\n        this.properties = properties;\n        this.jwtAuthInterceptor = jwtAuthInterceptor;\n    }\n\n    @Override\n    public void addInterceptors(InterceptorRegistry registry) {\n        List<String> excludePaths = new ArrayList<>();\n\n        // 配置文件白名单\n        if (properties.getWhitelist() != null) {\n            excludePaths.addAll(properties.getWhitelist());\n        }\n\n        // 常用静态资源\n        excludePaths.add(\"/\");\n        excludePaths.add(\"/error\");\n        excludePaths.add(\"/static/**\");\n        excludePaths.add(\"/public/**\");\n        excludePaths.add(\"/resources/**\");\n\n        registry.addInterceptor(jwtAuthInterceptor)\n                .addPathPatterns(\"/**\")\n                .excludePathPatterns(excludePaths);\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "ApiResult.java",
+      "class_name": "ApiResult",
+      "package_placeholder": "{{BASE_PACKAGE}}.web",
+      "content": "package {{BASE_PACKAGE}}.web;\n\npublic class ApiResult<T> {\n\n    private Integer code;\n\n    private String message;\n\n    private T data;\n\n    public ApiResult() {\n    }\n\n    public ApiResult(Integer code, String message, T data) {\n        this.code = code;\n        this.message = message;\n        this.data = data;\n    }\n\n    public static <T> ApiResult<T> success() {\n        return new ApiResult<>(200, \"success\", null);\n    }\n\n    public static <T> ApiResult<T> success(T data) {\n        return new ApiResult<>(200, \"success\", data);\n    }\n\n    public static <T> ApiResult<T> fail(Integer code, String message) {\n        return new ApiResult<>(code, message, null);\n    }\n\n    public Integer getCode() {\n        return code;\n    }\n\n    public ApiResult<T> setCode(Integer code) {\n        this.code = code;\n        return this;\n    }\n\n    public String getMessage() {\n        return message;\n    }\n\n    public ApiResult<T> setMessage(String message) {\n        this.message = message;\n        return this;\n    }\n\n    public T getData() {\n        return data;\n    }\n\n    public ApiResult<T> setData(T data) {\n        this.data = data;\n        return this;\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "GlobalExceptionHandler.java",
+      "class_name": "GlobalExceptionHandler",
+      "package_placeholder": "{{BASE_PACKAGE}}.web",
+      "content": "package {{BASE_PACKAGE}}.web;\n\nimport com.example.common.jwt.JwtAuthException;\nimport jakarta.servlet.http.HttpServletRequest;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\nimport java.time.LocalDateTime;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    @ExceptionHandler(JwtAuthException.class)\n    public ApiResult<Map<String, Object>> handleJwtAuthException(JwtAuthException e, HttpServletRequest request) {\n        Map<String, Object> detail = new LinkedHashMap<>();\n        detail.put(\"path\", request.getRequestURI());\n        detail.put(\"time\", LocalDateTime.now());\n\n        return ApiResult.fail(HttpStatus.UNAUTHORIZED.value(), e.getMessage())\n                .setData(detail);\n    }\n\n    @ExceptionHandler(Exception.class)\n    public ApiResult<Map<String, Object>> handleException(Exception e, HttpServletRequest request) {\n        Map<String, Object> detail = new LinkedHashMap<>();\n        detail.put(\"path\", request.getRequestURI());\n        detail.put(\"time\", LocalDateTime.now());\n\n        return ApiResult.fail(HttpStatus.INTERNAL_SERVER_ERROR.value(), \"系统异常\")\n                .setData(detail);\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "AuthController.java",
+      "class_name": "AuthController",
+      "package_placeholder": "{{BASE_PACKAGE}}.auth.controller",
+      "content": "package {{BASE_PACKAGE}}.auth.controller;\n\nimport com.example.common.jwt.JwtToken;\nimport com.example.common.jwt.JwtTokenUtil;\nimport com.example.common.web.ApiResult;\nimport org.springframework.web.bind.annotation.*;\n\nimport java.util.List;\n\n@RestController\n@RequestMapping(\"/auth\")\npublic class AuthController {\n\n    private final JwtTokenUtil jwtTokenUtil;\n\n    public AuthController(JwtTokenUtil jwtTokenUtil) {\n        this.jwtTokenUtil = jwtTokenUtil;\n    }\n\n    @PostMapping(\"/login\")\n    public ApiResult<JwtToken> login(@RequestBody LoginRequest request) {\n        /*\n         * 这里写你自己的登录逻辑：\n         * 1. 根据 username 查询数据库\n         * 2. 校验密码\n         * 3. 查询角色权限\n         */\n\n        Long userId = 1L;\n        String username = request.getUsername();\n        List<String> roles = List.of(\"USER\");\n\n        JwtToken token = jwtTokenUtil.generateToken(userId, username, roles);\n        return ApiResult.success(token);\n    }\n\n    @PostMapping(\"/refresh\")\n    public ApiResult<JwtToken> refresh(@RequestHeader(\"Authorization\") String authorization) {\n        String token = authorization.replaceFirst(\"(?i)^Bearer\\\\s+\", \"\");\n        JwtToken newToken = jwtTokenUtil.refreshToken(token);\n        return ApiResult.success(newToken);\n    }\n\n    public static class LoginRequest {\n\n        private String username;\n\n        private String password;\n\n        public String getUsername() {\n            return username;\n        }\n\n        public LoginRequest setUsername(String username) {\n            this.username = username;\n            return this;\n        }\n\n        public String getPassword() {\n            return password;\n        }\n\n        public LoginRequest setPassword(String password) {\n            this.password = password;\n            return this;\n        }\n    }\n}\n"
+    },
+    {
+      "type": "java",
+      "filename": "UserProfileController.java",
+      "class_name": "UserProfileController",
+      "package_placeholder": "{{BASE_PACKAGE}}.user.controller",
+      "content": "package {{BASE_PACKAGE}}.user.controller;\n\nimport com.example.common.jwt.CurrentUser;\nimport com.example.common.jwt.UserContext;\nimport com.example.common.web.ApiResult;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class UserProfileController {\n\n    @GetMapping(\"/user/profile\")\n    public ApiResult<CurrentUser> profile() {\n        CurrentUser currentUser = UserContext.getRequired();\n        return ApiResult.success(currentUser);\n    }\n\n    @GetMapping(\"/user/id\")\n    public ApiResult<Long> userId() {\n        return ApiResult.success(UserContext.getUserId());\n    }\n}\n"
+    }
+  ],
+  "xmls": [
+    {
+      "type": "xml",
+      "filename": "dependencies-2.xml",
+      "language": "xml",
+      "content": "<dependencies>\n    <!-- Spring Boot Web -->\n    <dependency>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-web</artifactId>\n    </dependency>\n\n    <!-- MyBatis-Plus，项目中已有可不重复添加 -->\n    <dependency>\n        <groupId>com.baomidou</groupId>\n        <artifactId>mybatis-plus-spring-boot3-starter</artifactId>\n        <version>3.5.7</version>\n    </dependency>\n\n    <!-- JJWT 0.12.x -->\n    <dependency>\n        <groupId>io.jsonwebtoken</groupId>\n        <artifactId>jjwt-api</artifactId>\n        <version>0.12.6</version>\n    </dependency>\n\n    <dependency>\n        <groupId>io.jsonwebtoken</groupId>\n        <artifactId>jjwt-impl</artifactId>\n        <version>0.12.6</version>\n        <scope>runtime</scope>\n    </dependency>\n\n    <dependency>\n        <groupId>io.jsonwebtoken</groupId>\n        <artifactId>jjwt-jackson</artifactId>\n        <version>0.12.6</version>\n        <scope>runtime</scope>\n    </dependency>\n</dependencies>\n"
+    }
+  ],
+  "yamls": [
+    {
+      "type": "yaml",
+      "filename": "application-4.yml",
+      "language": "yaml",
+      "content": "app:\n  jwt:\n    # 使用 openssl rand -base64 32 生成\n    secret: \"replace-with-your-base64-secret\"\n    issuer: \"spring-boot-demo\"\n    header-name: \"Authorization\"\n    token-prefix: \"Bearer\"\n    access-token-expire-minutes: 120\n    refresh-token-expire-days: 7\n\n    # 白名单路径，不走 JWT 鉴权\n    whitelist:\n      - /auth/login\n      - /auth/register\n      - /doc.html\n      - /swagger-ui/**\n      - /v3/api-docs/**\n      - /favicon.ico\n"
+    },
+    {
+      "type": "yaml",
+      "filename": "application-27.yml",
+      "language": "yaml",
+      "content": "app:\n  jwt:\n    whitelist:\n      - /auth/login\n      - /auth/register\n      - /auth/refresh\n"
+    }
+  ],
+  "snippets": [
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 1,
+      "content": "com.example.common.jwt\ncom.example.common.web\n"
+    },
+    {
+      "type": "snippet",
+      "language": "bash",
+      "index": 3,
+      "content": "openssl rand -base64 32\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 5,
+      "content": "src/main/java/com/example/common/jwt/JwtProperties.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 7,
+      "content": "src/main/java/com/example/common/jwt/CurrentUser.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 9,
+      "content": "src/main/java/com/example/common/jwt/UserContext.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 11,
+      "content": "src/main/java/com/example/common/jwt/JwtToken.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 13,
+      "content": "src/main/java/com/example/common/jwt/JwtAuthException.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 15,
+      "content": "src/main/java/com/example/common/jwt/JwtTokenUtil.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 17,
+      "content": "src/main/java/com/example/common/jwt/JwtAuthInterceptor.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 19,
+      "content": "src/main/java/com/example/common/jwt/JwtWebMvcConfigurer.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 21,
+      "content": "src/main/java/com/example/common/web/ApiResult.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 23,
+      "content": "src/main/java/com/example/common/web/GlobalExceptionHandler.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "text",
+      "index": 25,
+      "content": "src/main/java/com/example/modules/auth/controller/AuthController.java\n"
+    },
+    {
+      "type": "snippet",
+      "language": "http",
+      "index": 29,
+      "content": "POST /auth/login\nContent-Type: application/json\n\n{\n  \"username\": \"admin\",\n  \"password\": \"123456\"\n}\n"
+    },
+    {
+      "type": "snippet",
+      "language": "json",
+      "index": 30,
+      "content": "{\n  \"code\": 200,\n  \"message\": \"success\",\n  \"data\": {\n    \"tokenType\": \"Bearer\",\n    \"accessToken\": \"eyJhbGciOiJIUzI1NiJ9.xxx.xxx\",\n    \"expiresAt\": \"2026-01-01T12:00:00\",\n    \"refreshExpiresAt\": \"2026-01-08T10:00:00\"\n  }\n}\n"
+    },
+    {
+      "type": "snippet",
+      "language": "http",
+      "index": 31,
+      "content": "GET /user/profile\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx\n"
+    },
+    {
+      "type": "snippet",
+      "language": "http",
+      "index": 32,
+      "content": "POST /auth/refresh\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx\n"
+    }
+  ]
+}

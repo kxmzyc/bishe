@@ -1,0 +1,231 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from bishe_factory.asset_engine import ASSET_DIR
+from bishe_factory.backend_scaffold import GENERATED_DIR, slugify_system_name
+from bishe_factory.component_prompts import get_component_specs
+from bishe_factory.config import ROOT_DIR, load_config
+from bishe_factory.engine import OUTPUT_DIR
+from bishe_factory.prompts import CLASSIC_TOPICS
+
+
+def ok(label: str) -> str:
+    return f"[OK] {label}"
+
+
+def warn(label: str) -> str:
+    return f"[WARN] {label}"
+
+
+def fail(label: str) -> str:
+    return f"[FAIL] {label}"
+
+
+def safe_dir_name(name: str) -> str:
+    cleaned = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name).strip()
+    cleaned = re.sub(r"\s+", "", cleaned)
+    return cleaned[:80] or "untitled"
+
+
+def main() -> int:
+    lines: list[str] = []
+    failures = 0
+
+    cfg = load_config()
+    lines.append("# Bishe Factory Audit")
+    lines.append("")
+    lines.append(ok(f"model={cfg.model}, base_url={cfg.base_url}, concurrency={cfg.concurrency}"))
+    lines.append(ok("API_KEY 已配置") if cfg.has_api_key else warn("API_KEY 未配置"))
+    lines.append("")
+
+    required_source = [
+        "app.py",
+        "run_batch.py",
+        "run_assets.py",
+        "run_single_asset.py",
+        "run_parse_schema.py",
+        "run_backend_scaffold.py",
+        "bishe_factory/backend_scaffold.py",
+        "bishe_factory/config.py",
+        "bishe_factory/engine.py",
+        "bishe_factory/asset_engine.py",
+        "bishe_factory/component_extractor.py",
+        "bishe_factory/sql_parser.py",
+        "bishe_factory/prompts.py",
+        "bishe_factory/component_prompts.py",
+        "web/index.html",
+        "web/styles.css",
+        "web/app.js",
+    ]
+    lines.append("## Source")
+    for rel in required_source:
+        path = ROOT_DIR / rel
+        if path.exists() and path.stat().st_size > 0:
+            lines.append(ok(rel))
+        else:
+            failures += 1
+            lines.append(fail(rel))
+    lines.append("")
+
+    lines.append("## Project Outputs")
+    for topic in CLASSIC_TOPICS:
+        topic_dir = OUTPUT_DIR / safe_dir_name(topic)
+        sql_path = topic_dir / "database.sql"
+        backend_path = topic_dir / "backend_core.md"
+        meta_path = topic_dir / "metadata.json"
+        schema_path = topic_dir / "schema.json"
+        if (
+            not sql_path.exists()
+            or not backend_path.exists()
+            or not meta_path.exists()
+            or not schema_path.exists()
+        ):
+            failures += 1
+            lines.append(fail(f"{topic} 缺少核心产物"))
+            continue
+        sql = sql_path.read_text(encoding="utf-8-sig")
+        backend = backend_path.read_text(encoding="utf-8-sig")
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+        schema = json.loads(schema_path.read_text(encoding="utf-8-sig"))
+        table_count = len(re.findall(r"CREATE\s+TABLE", sql, flags=re.IGNORECASE))
+        service_count = backend.count("class ")
+        schema_table_count = len(schema.get("tables", []))
+        schema_field_count = sum(len(table.get("fields", [])) for table in schema.get("tables", []))
+        status = meta.get("status")
+        if (
+            table_count >= 8
+            and service_count >= 2
+            and status == "completed"
+            and schema_table_count == table_count
+            and schema_field_count >= table_count * 4
+        ):
+            lines.append(
+                ok(
+                    f"{topic}: tables={table_count}, schema_tables={schema_table_count}, "
+                    f"fields={schema_field_count}, services={service_count}"
+                )
+            )
+        else:
+            failures += 1
+            lines.append(
+                fail(
+                    f"{topic}: status={status}, tables={table_count}, "
+                    f"schema_tables={schema_table_count}, fields={schema_field_count}, "
+                    f"services={service_count}"
+                )
+            )
+    lines.append("")
+
+    lines.append("## Generated Backend Scaffolds")
+    scaffold_count = 0
+    if not GENERATED_DIR.exists():
+        lines.append(warn("generated_projects 尚未生成"))
+    else:
+        for topic in CLASSIC_TOPICS:
+            schema_path = OUTPUT_DIR / safe_dir_name(topic) / "schema.json"
+            if not schema_path.exists():
+                continue
+            schema = json.loads(schema_path.read_text(encoding="utf-8-sig"))
+            slug = slugify_system_name(str(schema["system_name"]))
+            project_dir = GENERATED_DIR / slug
+            backend_dir = project_dir / "backend"
+            if not backend_dir.exists():
+                continue
+            scaffold_count += 1
+            table_count = len(schema.get("tables", []))
+            entity_count = len(list((backend_dir / "src/main/java").rglob("entity/*.java")))
+            mapper_count = len(list((backend_dir / "src/main/java").rglob("mapper/*Mapper.java")))
+            controller_count = len(list((backend_dir / "src/main/java").rglob("controller/*Controller.java")))
+            build_log_path = project_dir / "build_log.json"
+            build_status = "missing"
+            if build_log_path.exists():
+                build_log = json.loads(build_log_path.read_text(encoding="utf-8-sig"))
+                build_status = build_log.get("backend", {}).get("status", "unknown")
+
+            structure_ok = (
+                (backend_dir / "pom.xml").exists()
+                and (backend_dir / "src/main/resources/application.yml").exists()
+                and entity_count == table_count
+                and mapper_count == table_count
+                and controller_count == table_count
+            )
+            summary = (
+                f"{schema['system_name']}: entities={entity_count}, mappers={mapper_count}, "
+                f"controllers={controller_count}, build={build_status}"
+            )
+            if structure_ok and build_status in {"success", "blocked"}:
+                lines.append(ok(summary) if build_status == "success" else warn(summary))
+            else:
+                failures += 1
+                lines.append(fail(summary))
+        if scaffold_count == 0:
+            lines.append(warn("尚未发现后端脚手架产物"))
+    lines.append("")
+
+    lines.append("## Component Library")
+    specs = get_component_specs()
+    if not ASSET_DIR.exists():
+        lines.append(warn("component_library 尚未生成"))
+    for spec in specs:
+        asset_dir = ASSET_DIR / str(spec["slug"])
+        artifact_path = asset_dir / "artifact.md"
+        meta_path = asset_dir / "metadata.json"
+        code_blocks_path = asset_dir / "code_blocks.json"
+        if not artifact_path.exists() or not meta_path.exists():
+            failures += 1
+            lines.append(fail(f"{spec['name']} 缺少 artifact.md 或 metadata.json"))
+            continue
+
+        artifact = artifact_path.read_text(encoding="utf-8-sig")
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+        missing = [
+            keyword
+            for keyword in spec["requirements"]
+            if str(keyword).lower() not in artifact.lower()
+        ]
+
+        code_block_summary = "code_blocks=missing"
+        code_blocks_ok = False
+        if code_blocks_path.exists():
+            code_blocks = json.loads(code_blocks_path.read_text(encoding="utf-8-sig"))
+            class_count = len(code_blocks.get("classes", []))
+            xml_count = len(code_blocks.get("xmls", []))
+            yaml_count = len(code_blocks.get("yamls", []))
+            snippet_count = len(code_blocks.get("snippets", []))
+            code_block_summary = (
+                f"classes={class_count}, xmls={xml_count}, "
+                f"yamls={yaml_count}, snippets={snippet_count}"
+            )
+            code_blocks_ok = class_count > 0 or str(spec["slug"]) in {
+                "faker_test_data_generator",
+                "thesis_document_pack",
+            }
+
+        if meta.get("status") == "completed" and not missing and code_blocks_ok:
+            lines.append(ok(f"{spec['name']}: size={len(artifact)}, {code_block_summary}"))
+        else:
+            failures += 1
+            lines.append(
+                fail(
+                    f"{spec['name']}: status={meta.get('status')}, "
+                    f"missing={missing}, {code_block_summary}"
+                )
+            )
+    lines.append("")
+
+    if failures:
+        lines.append(f"Result: {failures} issue(s)")
+    else:
+        lines.append("Result: all checks passed")
+
+    report = "\n".join(lines) + "\n"
+    (ROOT_DIR / "AUDIT.md").write_text(report, encoding="utf-8")
+    print(report)
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

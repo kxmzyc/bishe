@@ -1,0 +1,10 @@
+{
+  "slug": "thesis_document_pack",
+  "name": "毕设论文文档生成包",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1780979682222,
+  "status": "completed",
+  "warnings": [],
+  "errors": []
+}

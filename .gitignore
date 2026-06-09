@@ -1,0 +1,51 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and runtime output
+logs/
+*.log
+
+# Java and Maven build output
+generated_projects/**/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node and frontend build output
+node_modules/
+dist/
+build/
+.vite/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local temp files
+tmp/
+temp/
+*.tmp
+*.bak

@@ -1,0 +1,10 @@
+{
+  "slug": "rbac_permission_module",
+  "name": "RBAC 权限模块",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1780979500233,
+  "status": "completed",
+  "warnings": [],
+  "errors": []
+}
