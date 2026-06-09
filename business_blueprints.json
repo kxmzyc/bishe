@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "purpose": "Project-level business differentiation plan. This prevents the pipeline from producing template-only CRUD projects and gives later generators concrete domain features, thesis angles, and acceptance checks.",
+  "projects": {
+    "online_exam_system": {
+      "system_name": "Online Exam System",
+      "differentiation_goal": "Focus on paper composition, exam publishing, answer submission, grading, and score analysis instead of generic question-bank CRUD.",
+      "business_flows": [
+        "Teachers maintain subjects, questions, options, difficulty, score, and paper composition rules.",
+        "Administrators publish exams with time windows, target classes, and eligible students.",
+        "Students take exams, submit answers, and receive score records with answer details."
+      ],
+      "non_crud_features": [
+        "Paper composition validation for duplicate questions, question type quota, total score, and subject consistency.",
+        "Exam lifecycle states: draft, published, active, ended, archived.",
+        "Score dashboard by subject, class, student, average score, highest score, and pass rate."
+      ],
+      "frontend_pages": [
+        "Paper composition workspace",
+        "Exam publishing wizard",
+        "Student answer page",
+        "Score analysis page"
+      ],
+      "api_focus": [
+        "POST /api/exam-paper/compose",
+        "POST /api/exam/publish",
+        "POST /api/exam-record/submit",
+        "GET /api/stat/exam-score"
+      ],
+      "thesis_angles": [
+        "Online exam workflow modeling",
+        "Paper composition rule design",
+        "Answer record and score statistics design"
+      ],
+      "acceptance_checks": [
+        "A paper can be created only when total score and question rules are valid.",
+        "An exam can be published only for valid target students and time windows.",
+        "Submitted answers create score records and score statistics."
+      ]
+    },
+    "takeout_order_system": {
+      "system_name": "Takeout Order System",
+      "differentiation_goal": "Focus on menu publishing, cart merge rules, checkout, payment status, merchant acceptance, and delivery state transitions.",
+      "business_flows": [
+        "Merchants maintain categories, dishes, inventory, price, and shelf status.",
+        "Customers browse menus, add dishes to cart, choose address, and submit orders.",
+        "Merchants accept orders and move them through preparing, delivering, completed, or cancelled states."
+      ],
+      "non_crud_features": [
+        "Cart merge rule that combines identical dishes and blocks checkout when inventory is insufficient.",
+        "Order state machine: pending payment, paid, accepted, delivering, completed, cancelled.",
+        "Merchant dashboard for daily order count, sales amount, and top-selling dishes."
+      ],
+      "frontend_pages": [
+        "Menu ordering page",
+        "Cart checkout page",
+        "Merchant order desk",
+        "Order progress page"
+      ],
+      "api_focus": [
+        "POST /api/cart/items",
+        "POST /api/orders/checkout",
+        "POST /api/orders/{id}/accept",
+        "GET /api/stat/takeout-dashboard"
+      ],
+      "thesis_angles": [
+        "Takeout order state transition design",
+        "Cart and inventory consistency",
+        "Merchant operation statistics"
+      ],
+      "acceptance_checks": [
+        "Checkout is rejected when inventory is insufficient.",
+        "Orders can move through the full business state chain.",
+        "Merchants can view daily operating statistics."
+      ]
+    },
+    "lost_found_platform": {
+      "system_name": "Campus Lost and Found Platform",
+      "differentiation_goal": "Focus on lost/found publishing, rule-based matching, claim review, and campus location management.",
+      "business_flows": [
+        "Users publish lost or found records with item category, place, time, description, and contact method.",
+        "The system recommends possible matches by category, place, keyword, and time range.",
+        "Claimants submit proof, and the publisher or administrator reviews the claim before completion."
+      ],
+      "non_crud_features": [
+        "Lost/found matching based on category, location, time window, and keywords.",
+        "Claim review states: pending, approved, rejected, returned.",
+        "Campus location filters for teaching buildings, dormitories, dining halls, and sports areas."
+      ],
+      "frontend_pages": [
+        "Lost/found publishing page",
+        "Match recommendation page",
+        "Claim review page",
+        "Location filter page"
+      ],
+      "api_focus": [
+        "POST /api/lost-found/publish",
+        "GET /api/lost-found/matches",
+        "POST /api/claim/{id}/review",
+        "GET /api/location/tree"
+      ],
+      "thesis_angles": [
+        "Campus lost-and-found workflow design",
+        "Rule-based match recommendation",
+        "Claim review and privacy protection"
+      ],
+      "acceptance_checks": [
+        "Publishing a record can generate similar candidate matches.",
+        "Claims must pass review before completion.",
+        "Records can be searched by category and campus location."
+      ]
+    },
+    "dormitory_management_system": {
+      "system_name": "Dormitory Management System",
+      "differentiation_goal": "Focus on building-room-bed allocation, room transfer, repair tickets, visitor registration, and hygiene scoring.",
+      "business_flows": [
+        "Administrators maintain buildings, rooms, beds, and student occupancy relations.",
+        "Students submit room transfer or repair requests, and dorm managers review and process them.",
+        "Dorm managers record visitors and hygiene inspections to produce dormitory score records."
+      ],
+      "non_crud_features": [
+        "Bed allocation rule that filters available beds and respects room capacity.",
+        "Repair ticket workflow: pending, processing, completed, evaluated.",
+        "Hygiene score ranking by building, class, and room."
+      ],
+      "frontend_pages": [
+        "Bed allocation page",
+        "Room transfer approval page",
+        "Repair ticket page",
+        "Hygiene score dashboard"
+      ],
+      "api_focus": [
+        "POST /api/dorm/assign-bed",
+        "POST /api/dorm/change-review",
+        "POST /api/repair/{id}/process",
+        "GET /api/stat/dorm-score"
+      ],
+      "thesis_angles": [
+        "Dormitory resource allocation model",
+        "Repair ticket closed-loop management",
+        "Hygiene inspection statistics"
+      ],
+      "acceptance_checks": [
+        "Students cannot be assigned to a full room.",
+        "Repair tickets can move through all workflow states.",
+        "Score rankings can be generated by building."
+      ]
+    },
+    "used_book_trade_system": {
+      "system_name": "Used Book Trading System",
+      "differentiation_goal": "Focus on book listing, bargaining, order confirmation, offline handover, and user credit evaluation.",
+      "business_flows": [
+        "Sellers publish books with condition, price, course usage, and handover location.",
+        "Buyers search books, make bargain offers, or place direct orders.",
+        "Both sides confirm offline handover and submit mutual evaluations."
+      ],
+      "non_crud_features": [
+        "Bargaining workflow: buyer offer, seller accept or reject, final price written to order.",
+        "Book state transitions: on sale, locked, sold, removed.",
+        "User credit score based on completed trades, ratings, and breach count."
+      ],
+      "frontend_pages": [
+        "Used book market page",
+        "Bargaining page",
+        "Order confirmation page",
+        "User credit page"
+      ],
+      "api_focus": [
+        "POST /api/books/{id}/offer",
+        "POST /api/offers/{id}/accept",
+        "POST /api/trade-orders/{id}/confirm",
+        "GET /api/users/{id}/credit"
+      ],
+      "thesis_angles": [
+        "Campus used-book trading workflow",
+        "Bargaining mechanism design",
+        "Trade credit evaluation model"
+      ],
+      "acceptance_checks": [
+        "Accepting an offer creates or updates a trade order.",
+        "Sold books cannot be ordered again.",
+        "Completed trades can create evaluations."
+      ]
+    },
+    "campus_forum_system": {
+      "system_name": "Campus Forum System",
+      "differentiation_goal": "Focus on posts, comments, likes, reports, board governance, and content popularity.",
+      "business_flows": [
+        "Users publish posts in boards with tags, pinned status, and featured status.",
+        "Users comment, like, and collect posts, and the system updates post popularity.",
+        "Administrators review reports and hide, delete, reject, or restore content."
+      ],
+      "non_crud_features": [
+        "Post popularity score based on views, comments, likes, and time decay.",
+        "Report review workflow: pending, hidden, rejected, restored.",
+        "Board governance with moderator permissions, pinned posts, featured posts, and locked posts."
+      ],
+      "frontend_pages": [
+        "Forum feed page",
+        "Post detail page",
+        "Report review desk",
+        "Board management page"
+      ],
+      "api_focus": [
+        "POST /api/posts/{id}/like",
+        "POST /api/posts/{id}/report",
+        "POST /api/reports/{id}/review",
+        "GET /api/posts/hot"
+      ],
+      "thesis_angles": [
+        "Campus forum content governance",
+        "Post popularity calculation",
+        "Report review workflow design"
+      ],
+      "acceptance_checks": [
+        "Likes and comments affect post popularity.",
+        "Reports must be reviewed before final action.",
+        "Administrators can pin and lock posts."
+      ]
+    },
+    "library_borrow_system": {
+      "system_name": "Library Borrowing Management System",
+      "differentiation_goal": "Focus on catalog copies, borrowing, returning, renewing, overdue processing, and reservation queues.",
+      "business_flows": [
+        "Administrators maintain book catalogs, physical copies, readers, and borrowing rules.",
+        "Readers borrow, renew, and return books; the system calculates due dates and overdue status.",
+        "When no copy is available, readers reserve books and the system notifies the reservation queue."
+      ],
+      "non_crud_features": [
+        "Borrowing rule validation for maximum borrow count, loan period, and renewal limit.",
+        "Overdue calculation based on due date, overdue days, and fine amount.",
+        "Reservation queue sorted by reservation time and triggered when a copy is returned."
+      ],
+      "frontend_pages": [
+        "Catalog search page",
+        "Borrow-return desk",
+        "Reservation queue page",
+        "Overdue processing page"
+      ],
+      "api_focus": [
+        "POST /api/borrow/checkout",
+        "POST /api/borrow/{id}/renew",
+        "POST /api/borrow/{id}/return",
+        "GET /api/reservations/queue"
+      ],
+      "thesis_angles": [
+        "Library borrowing rule design",
+        "Reservation queue management",
+        "Overdue processing model"
+      ],
+      "acceptance_checks": [
+        "Borrowing over the reader limit is rejected.",
+        "Returning a book can trigger the reservation queue.",
+        "Overdue records can be calculated and summarized."
+      ]
+    },
+    "student_score_system": {
+      "system_name": "Student Score Management System",
+      "differentiation_goal": "Focus on score entry, review, GPA conversion, ranking, and academic warning.",
+      "business_flows": [
+        "Teachers enter course scores and submit them for review.",
+        "Academic staff review scores; approved scores become visible to students.",
+        "The system summarizes GPA, ranking, and academic warnings by course, class, and term."
+      ],
+      "non_crud_features": [
+        "Score review workflow: draft, pending review, approved, returned.",
+        "GPA conversion based on score range and course credit.",
+        "Academic warning for low score threshold or excessive failed courses."
+      ],
+      "frontend_pages": [
+        "Score entry page",
+        "Score review page",
+        "GPA ranking page",
+        "Academic warning page"
+      ],
+      "api_focus": [
+        "POST /api/scores/import",
+        "POST /api/scores/{id}/review",
+        "GET /api/stat/gpa",
+        "GET /api/stat/score-warning"
+      ],
+      "thesis_angles": [
+        "Score review workflow design",
+        "GPA calculation model",
+        "Academic warning mechanism"
+      ],
+      "acceptance_checks": [
+        "Unapproved scores are hidden from students.",
+        "GPA and class ranking can be calculated.",
+        "Low-score students appear in the warning list."
+      ]
+    },
+    "campus_recruitment_system": {
+      "system_name": "Campus Recruitment Management System",
+      "differentiation_goal": "Focus on companies, jobs, resumes, applications, screening, interviews, and hiring decisions.",
+      "business_flows": [
+        "Companies publish jobs with headcount, requirements, and application deadline.",
+        "Students maintain resumes and apply for jobs; the system records application state.",
+        "Companies screen resumes, schedule interviews, and issue acceptance or rejection results."
+      ],
+      "non_crud_features": [
+        "Application state machine: submitted, screening, interviewing, accepted, rejected.",
+        "Resume match score based on major, skills, target position, and academic record.",
+        "Interview scheduling that rejects duplicate time slots for the same student."
+      ],
+      "frontend_pages": [
+        "Job marketplace page",
+        "Resume application page",
+        "Company screening desk",
+        "Interview scheduling page"
+      ],
+      "api_focus": [
+        "POST /api/applications",
+        "GET /api/jobs/{id}/matches",
+        "POST /api/interviews/schedule",
+        "POST /api/applications/{id}/decision"
+      ],
+      "thesis_angles": [
+        "Campus recruitment application workflow",
+        "Resume matching score",
+        "Interview schedule conflict handling"
+      ],
+      "acceptance_checks": [
+        "Students can apply to active jobs.",
+        "Companies can screen applications and schedule interviews.",
+        "Conflicting interview time slots are rejected."
+      ]
+    },
+    "hospital_appointment_system": {
+      "system_name": "Hospital Appointment Registration System",
+      "differentiation_goal": "Focus on departments, doctor schedules, appointment inventory, booking, cancellation, check-in, and queue state.",
+      "business_flows": [
+        "Administrators maintain departments, doctors, and doctor schedules.",
+        "Patients search available appointment slots by department, doctor, and date.",
+        "Hospital staff process check-in, visit status, no-show, cancellation, and slot release."
+      ],
+      "non_crud_features": [
+        "Appointment inventory control that occupies slots on booking and releases them on cancellation.",
+        "Doctor schedule conflict validation for the same doctor and time range.",
+        "Visit queue ordered by appointment time and check-in status."
+      ],
+      "frontend_pages": [
+        "Doctor schedule page",
+        "Appointment booking page",
+        "Visit queue page",
+        "Slot statistics page"
+      ],
+      "api_focus": [
+        "POST /api/schedules",
+        "GET /api/appointments/available",
+        "POST /api/appointments",
+        "POST /api/appointments/{id}/check-in"
+      ],
+      "thesis_angles": [
+        "Appointment slot inventory model",
+        "Doctor schedule conflict control",
+        "Visit queue design"
+      ],
+      "acceptance_checks": [
+        "Booking is rejected when appointment slots are full.",
+        "Doctor schedules cannot overlap.",
+        "Checked-in appointments enter the visit queue."
+      ]
+    }
+  }
+}

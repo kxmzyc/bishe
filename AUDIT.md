@@ -24,6 +24,8 @@
 [OK] web/index.html
 [OK] web/styles.css
 [OK] web/app.js
+[OK] business_blueprints.json
+[OK] BUSINESS_BLUEPRINTS.md
 
 ## Project Outputs
 [OK] 基于Vue3和Spring Boot的在线考试系统: tables=11, schema_tables=11, fields=131, services=2
@@ -60,6 +62,19 @@
 [WARN] 基于Vue3和Spring Boot的学生成绩管理系统: api_modules=10, views=1, tables=10, stage=skeleton, build=missing, missing=none
 [WARN] 基于Vue3和Spring Boot的外卖点餐系统: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
 [WARN] 基于Vue3和Spring Boot的二手书交易系统: api_modules=11, views=1, tables=11, stage=skeleton, build=missing, missing=none
+
+## Business Differentiation Blueprints
+[OK] project blueprints=10
+[OK] campus_forum_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] campus_recruitment_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] dormitory_management_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] hospital_appointment_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] library_borrow_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] lost_found_platform: flows=3, non_crud=3, pages=4, checks=3
+[OK] online_exam_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] student_score_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] takeout_order_system: flows=3, non_crud=3, pages=4, checks=3
+[OK] used_book_trade_system: flows=3, non_crud=3, pages=4, checks=3
 
 ## Component Library
 [OK] S3/R2 通用文件上传组件: size=33080, classes=15, xmls=1, yamls=2, snippets=5

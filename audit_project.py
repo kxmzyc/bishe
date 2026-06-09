@@ -62,6 +62,8 @@ def main() -> int:
         "web/index.html",
         "web/styles.css",
         "web/app.js",
+        "business_blueprints.json",
+        "BUSINESS_BLUEPRINTS.md",
     ]
     lines.append("## Source")
     for rel in required_source:
@@ -224,6 +226,83 @@ def main() -> int:
                 lines.append(fail(summary))
         if frontend_count == 0:
             lines.append(warn("尚未发现前端脚手架产物"))
+    lines.append("")
+
+    lines.append("## Business Differentiation Blueprints")
+    blueprint_path = ROOT_DIR / "business_blueprints.json"
+    if not blueprint_path.exists():
+        failures += 1
+        lines.append(fail("business_blueprints.json missing"))
+    else:
+        blueprints = json.loads(blueprint_path.read_text(encoding="utf-8-sig"))
+        projects = blueprints.get("projects", {})
+        manifest_slugs = {
+            manifest_path.parent.name
+            for manifest_path in sorted(GENERATED_DIR.glob("*/manifest.json"))
+        }
+        expected_slugs = {
+            "online_exam_system",
+            "takeout_order_system",
+            "lost_found_platform",
+            "dormitory_management_system",
+            "used_book_trade_system",
+            "campus_forum_system",
+            "library_borrow_system",
+            "student_score_system",
+            "campus_recruitment_system",
+            "hospital_appointment_system",
+        }
+        missing_slugs = sorted(expected_slugs - set(projects))
+        extra_slugs = sorted(set(projects) - expected_slugs)
+        manifest_missing = sorted(manifest_slugs - set(projects))
+        if missing_slugs or extra_slugs or manifest_missing:
+            failures += 1
+            lines.append(
+                fail(
+                    "blueprint slug mismatch: "
+                    f"missing={missing_slugs or 'none'}, extra={extra_slugs or 'none'}, "
+                    f"manifest_missing={manifest_missing or 'none'}"
+                )
+            )
+        else:
+            lines.append(ok(f"project blueprints={len(projects)}"))
+
+        required_list_fields = [
+            "business_flows",
+            "non_crud_features",
+            "frontend_pages",
+            "api_focus",
+            "thesis_angles",
+            "acceptance_checks",
+        ]
+        for slug in sorted(projects):
+            item = projects[slug]
+            missing_fields = [
+                field
+                for field in ["system_name", "differentiation_goal", *required_list_fields]
+                if not item.get(field)
+            ]
+            short_lists = [
+                field
+                for field in required_list_fields
+                if not isinstance(item.get(field), list) or len(item.get(field, [])) < 3
+            ]
+            if missing_fields or short_lists:
+                failures += 1
+                lines.append(
+                    fail(
+                        f"{slug}: missing_fields={missing_fields or 'none'}, "
+                        f"short_lists={short_lists or 'none'}"
+                    )
+                )
+            else:
+                lines.append(
+                    ok(
+                        f"{slug}: flows={len(item['business_flows'])}, "
+                        f"non_crud={len(item['non_crud_features'])}, "
+                        f"pages={len(item['frontend_pages'])}, checks={len(item['acceptance_checks'])}"
+                    )
+                )
     lines.append("")
 
     lines.append("## Component Library")

@@ -1184,3 +1184,40 @@ python audit_project.py
 ```
 
 不要提交 `.env`、`node_modules/`、`dist/`、`target/`、`__pycache__/`。
+
+## 14. 2026-06-09 差异化业务蓝图阶段
+
+为降低后续批量生成项目的同质化风险，当前已经新增一层项目级业务蓝图。这个蓝图不是为了规避检测，而是为了让每个毕设项目在 CRUD 底座之上拥有真实的业务差异、流程差异、论文差异和验收依据。
+
+新增文件：
+
+```text
+business_blueprints.json
+BUSINESS_BLUEPRINTS.md
+```
+
+其中 `business_blueprints.json` 是后续生成器应优先读取的机器可读输入，覆盖 10 个项目，每个项目包含：
+
+- `differentiation_goal`
+- `business_flows`
+- `non_crud_features`
+- `frontend_pages`
+- `api_focus`
+- `thesis_angles`
+- `acceptance_checks`
+
+`BUSINESS_BLUEPRINTS.md` 是人读版说明，解释为什么不能只做模板 CRUD，以及后续实现顺序。
+
+`audit_project.py` 已经把业务蓝图纳入审计：
+
+- 检查两个蓝图文件是否存在。
+- 检查 10 个项目 slug 是否完整。
+- 检查每个项目是否至少有业务流程、非 CRUD 功能、页面、接口、论文点和验收点。
+
+后续生成差异化功能时，不建议同时铺开 10 个项目。建议继续以 `online_exam_system` 作为样板，先做：
+
+1. Paper composition validation
+2. Exam publishing lifecycle
+3. Score statistics dashboard
+
+这三个功能跑通后，再把相同方法迁移到其他项目的第一个差异化功能。
