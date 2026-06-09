@@ -5,5 +5,15 @@
   "backend_dir": "generated_projects\\online_exam_system\\backend",
   "base_package": "com.bishefactory.generated.backend",
   "tables": 11,
-  "generated_at": 1780983342102
+  "generated_at": 1780984590748,
+  "frontend_dir": "generated_projects\\online_exam_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765025
 }

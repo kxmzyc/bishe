@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.ShopMapper">
+    <sql id="Base_Column_List">
+        id, owner_user_id, shop_name, shop_logo, shop_notice, contact_phone, province, city, district, detail_address, longitude, latitude, business_start_time, business_end_time, minimum_order_amount, delivery_fee, average_score, monthly_sales, shop_status, create_time, update_time, is_deleted
+    </sql>
+</mapper>

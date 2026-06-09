@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的图书借阅管理系统",
+  "system_name": "基于Vue3和Spring Boot的图书借阅管理系统",
+  "slug": "library_borrow_system",
+  "backend_dir": "generated_projects\\library_borrow_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780984586759,
+  "frontend_dir": "generated_projects\\library_borrow_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765010
+}

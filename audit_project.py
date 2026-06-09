@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from bishe_factory.asset_engine import ASSET_DIR
-from bishe_factory.backend_scaffold import GENERATED_DIR, slugify_system_name
+from bishe_factory.backend_scaffold import GENERATED_DIR
 from bishe_factory.component_prompts import get_component_specs
 from bishe_factory.config import ROOT_DIR, load_config
 from bishe_factory.engine import OUTPUT_DIR
@@ -48,7 +48,10 @@ def main() -> int:
         "run_single_asset.py",
         "run_parse_schema.py",
         "run_backend_scaffold.py",
+        "run_backend_scaffold_all.py",
+        "run_frontend_scaffold.py",
         "bishe_factory/backend_scaffold.py",
+        "bishe_factory/frontend_scaffold.py",
         "bishe_factory/config.py",
         "bishe_factory/engine.py",
         "bishe_factory/asset_engine.py",
@@ -124,18 +127,15 @@ def main() -> int:
     if not GENERATED_DIR.exists():
         lines.append(warn("generated_projects 尚未生成"))
     else:
-        for topic in CLASSIC_TOPICS:
-            schema_path = OUTPUT_DIR / safe_dir_name(topic) / "schema.json"
-            if not schema_path.exists():
-                continue
-            schema = json.loads(schema_path.read_text(encoding="utf-8-sig"))
-            slug = slugify_system_name(str(schema["system_name"]))
-            project_dir = GENERATED_DIR / slug
+        manifest_paths = sorted(GENERATED_DIR.glob("*/manifest.json"))
+        for manifest_path in manifest_paths:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+            project_dir = manifest_path.parent
             backend_dir = project_dir / "backend"
             if not backend_dir.exists():
                 continue
             scaffold_count += 1
-            table_count = len(schema.get("tables", []))
+            table_count = int(manifest.get("tables", 0))
             entity_count = len(list((backend_dir / "src/main/java").rglob("entity/*.java")))
             mapper_count = len(list((backend_dir / "src/main/java").rglob("mapper/*Mapper.java")))
             controller_count = len(list((backend_dir / "src/main/java").rglob("controller/*Controller.java")))
@@ -153,7 +153,7 @@ def main() -> int:
                 and controller_count == table_count
             )
             summary = (
-                f"{schema['system_name']}: entities={entity_count}, mappers={mapper_count}, "
+                f"{manifest.get('system_name', project_dir.name)}: entities={entity_count}, mappers={mapper_count}, "
                 f"controllers={controller_count}, build={build_status}"
             )
             if structure_ok and build_status in {"success", "blocked"}:

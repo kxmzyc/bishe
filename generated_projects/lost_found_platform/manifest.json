@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的高校失物招领平台",
+  "system_name": "基于Vue3和Spring Boot的高校失物招领平台",
+  "slug": "lost_found_platform",
+  "backend_dir": "generated_projects\\lost_found_platform\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780984609910,
+  "frontend_dir": "generated_projects\\lost_found_platform\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765113
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.PrescriptionItemMapper">
+    <sql id="Base_Column_List">
+        id, prescription_id, medicine_id, medicine_name, specification, dosage, frequency, usage_method, days, quantity, unit_price, amount, remark, create_time, update_time, is_deleted
+    </sql>
+</mapper>

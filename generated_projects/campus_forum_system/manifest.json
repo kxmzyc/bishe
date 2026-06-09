@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的校园论坛系统",
+  "system_name": "基于Vue3和Spring Boot的校园论坛系统",
+  "slug": "campus_forum_system",
+  "backend_dir": "generated_projects\\campus_forum_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 10,
+  "generated_at": 1780984606724,
+  "frontend_dir": "generated_projects\\campus_forum_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765099
+}

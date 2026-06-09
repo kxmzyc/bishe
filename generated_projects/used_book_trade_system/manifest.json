@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的二手书交易系统",
+  "system_name": "基于Vue3和Spring Boot的二手书交易系统",
+  "slug": "used_book_trade_system",
+  "backend_dir": "generated_projects\\used_book_trade_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780984580462,
+  "frontend_dir": "generated_projects\\used_book_trade_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984764983
+}

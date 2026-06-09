@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.JobPositionMapper">
+    <sql id="Base_Column_List">
+        id, enterprise_id, recruiter_id, job_name, job_type, work_city, work_address, recruit_count, min_salary, max_salary, education_requirement, major_requirement, job_description, job_requirement, publish_status, publish_time, deadline_date, view_count, create_time, update_time, is_deleted
+    </sql>
+</mapper>

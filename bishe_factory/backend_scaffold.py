@@ -586,7 +586,7 @@ def compile_backend(slug: str, java_home: str | None = None) -> dict[str, Any]:
     started_at = int(time.time() * 1000)
     log: dict[str, Any] = {
         "target": str(backend_dir.relative_to(ROOT_DIR)),
-        "command": f"{mvn_command} compile -q",
+        "command": f"{mvn_command} clean compile -q",
         "java_home": env.get("JAVA_HOME", ""),
         "started_at": started_at,
         "finished_at": None,
@@ -598,7 +598,7 @@ def compile_backend(slug: str, java_home: str | None = None) -> dict[str, Any]:
 
     try:
         completed = subprocess.run(
-            [mvn_command, "compile", "-q"],
+            [mvn_command, "clean", "compile", "-q"],
             cwd=backend_dir,
             text=True,
             capture_output=True,
@@ -611,7 +611,13 @@ def compile_backend(slug: str, java_home: str | None = None) -> dict[str, Any]:
         output = f"{completed.stdout}\n{completed.stderr}"
         if completed.returncode == 0:
             log["status"] = "success"
-        elif "JAVA_HOME" in output or "java" in output.lower() and "not recognized" in output.lower():
+        elif (
+            "JAVA_HOME" in output
+            or "java" in output.lower()
+            and "not recognized" in output.lower()
+            or "Could not transfer artifact" in output
+            and "Permission denied" in output
+        ):
             log["status"] = "blocked"
         else:
             log["status"] = "failed"

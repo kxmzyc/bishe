@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.ForumReportMapper">
+    <sql id="Base_Column_List">
+        id, reporter_id, target_type, target_id, reason_type, reason_detail, evidence_url, status, handler_id, handle_time, handle_result, create_time, update_time, is_deleted
+    </sql>
+</mapper>

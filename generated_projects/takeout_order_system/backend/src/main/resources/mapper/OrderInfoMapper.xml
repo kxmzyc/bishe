@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.OrderInfoMapper">
+    <sql id="Base_Column_List">
+        id, order_no, user_id, shop_id, address_id, receiver_name, receiver_phone, receiver_address, order_status, pay_status, delivery_type, remark, dish_amount, packing_amount, delivery_fee, discount_amount, total_amount, paid_amount, cancel_reason, paid_time, completed_time, create_time, update_time, is_deleted
+    </sql>
+</mapper>

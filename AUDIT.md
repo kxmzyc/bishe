@@ -10,7 +10,10 @@
 [OK] run_single_asset.py
 [OK] run_parse_schema.py
 [OK] run_backend_scaffold.py
+[OK] run_backend_scaffold_all.py
+[OK] run_frontend_scaffold.py
 [OK] bishe_factory/backend_scaffold.py
+[OK] bishe_factory/frontend_scaffold.py
 [OK] bishe_factory/config.py
 [OK] bishe_factory/engine.py
 [OK] bishe_factory/asset_engine.py
@@ -35,7 +38,16 @@
 [OK] 基于Vue3和Spring Boot的医院预约挂号系统: tables=11, schema_tables=11, fields=158, services=2
 
 ## Generated Backend Scaffolds
-[OK] 基于Vue3和Spring Boot的在线考试系统: entities=11, mappers=11, controllers=11, build=success
+[WARN] 基于Vue3和Spring Boot的校园论坛系统: entities=10, mappers=10, controllers=10, build=blocked
+[WARN] 基于Vue3和Spring Boot的校园招聘管理系统: entities=13, mappers=13, controllers=13, build=blocked
+[WARN] 基于Vue3和Spring Boot的宿舍管理系统: entities=12, mappers=12, controllers=12, build=blocked
+[WARN] 基于Vue3和Spring Boot的医院预约挂号系统: entities=11, mappers=11, controllers=11, build=blocked
+[WARN] 基于Vue3和Spring Boot的图书借阅管理系统: entities=11, mappers=11, controllers=11, build=blocked
+[WARN] 基于Vue3和Spring Boot的高校失物招领平台: entities=11, mappers=11, controllers=11, build=blocked
+[WARN] 基于Vue3和Spring Boot的在线考试系统: entities=11, mappers=11, controllers=11, build=blocked
+[WARN] 基于Vue3和Spring Boot的学生成绩管理系统: entities=10, mappers=10, controllers=10, build=blocked
+[WARN] 基于Vue3和Spring Boot的外卖点餐系统: entities=11, mappers=11, controllers=11, build=blocked
+[WARN] 基于Vue3和Spring Boot的二手书交易系统: entities=11, mappers=11, controllers=11, build=blocked
 
 ## Component Library
 [OK] S3/R2 通用文件上传组件: size=33080, classes=15, xmls=1, yamls=2, snippets=5

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.DormRoomMapper">
+    <sql id="Base_Column_List">
+        id, building_id, room_no, floor_no, room_type, capacity, occupied_count, monthly_fee, status, remark, create_time, update_time, is_deleted
+    </sql>
+</mapper>

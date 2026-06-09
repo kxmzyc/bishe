@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的宿舍管理系统",
+  "system_name": "基于Vue3和Spring Boot的宿舍管理系统",
+  "slug": "dormitory_management_system",
+  "backend_dir": "generated_projects\\dormitory_management_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 12,
+  "generated_at": 1780984600030,
+  "frontend_dir": "generated_projects\\dormitory_management_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765068
+}

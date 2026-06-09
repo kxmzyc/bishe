@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.FineRecordMapper">
+    <sql id="Base_Column_List">
+        id, borrow_id, user_id, fine_type, amount, paid_amount, status, generate_time, pay_time, remark, create_time, update_time, is_deleted
+    </sql>
+</mapper>

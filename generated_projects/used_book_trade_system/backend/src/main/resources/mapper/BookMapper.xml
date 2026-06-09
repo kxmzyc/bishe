@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.BookMapper">
+    <sql id="Base_Column_List">
+        id, seller_id, category_id, title, author, publisher, isbn, original_price, sale_price, stock, condition_level, description, campus, view_count, status, audit_remark, create_time, update_time, is_deleted
+    </sql>
+</mapper>

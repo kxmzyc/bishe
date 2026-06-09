@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.RecruiterProfileMapper">
+    <sql id="Base_Column_List">
+        id, user_id, enterprise_id, position_title, contact_name, contact_mobile, contact_email, is_primary_contact, status, create_time, update_time, is_deleted
+    </sql>
+</mapper>

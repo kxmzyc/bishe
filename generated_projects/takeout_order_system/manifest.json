@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的外卖点餐系统",
+  "system_name": "基于Vue3和Spring Boot的外卖点餐系统",
+  "slug": "takeout_order_system",
+  "backend_dir": "generated_projects\\takeout_order_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780984593883,
+  "frontend_dir": "generated_projects\\takeout_order_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765039
+}

@@ -1,0 +1,13 @@
+{
+  "backend": {
+    "target": "generated_projects\\dormitory_management_system\\backend",
+    "command": "mvn.cmd clean compile -q",
+    "java_home": "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
+    "started_at": 1780984600031,
+    "finished_at": 1780984603373,
+    "status": "blocked",
+    "returncode": 1,
+    "stdout": "[ERROR] [ERROR] Some problems were encountered while processing the POMs:\n[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25\n[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-web:jar is missing. @ line 32, column 21\n[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-validation:jar is missing. @ line 36, column 21\n @ \n[ERROR] The build could not read 1 project -> [Help 1]\n[ERROR]   \n[ERROR]   The project com.bishefactory.generated:dormitory_management_system-backend:1.0.0 (G:\\claudeproject\\bishe\\generated_projects\\dormitory_management_system\\backend\\pom.xml) has 3 errors\n[ERROR]     Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:3.2.5 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:3.2.5 from/to central (https://repo.maven.apache.org/maven2): Permission denied: no further information @ line 21, column 25 -> [Help 2]\n[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-web:jar is missing. @ line 32, column 21\n[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-validation:jar is missing. @ line 36, column 21\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException\n[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException\n",
+    "stderr": ""
+  }
+}

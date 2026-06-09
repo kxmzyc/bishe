@@ -1,0 +1,19 @@
+{
+  "topic": "基于Vue3和Spring Boot的校园招聘管理系统",
+  "system_name": "基于Vue3和Spring Boot的校园招聘管理系统",
+  "slug": "campus_recruitment_system",
+  "backend_dir": "generated_projects\\campus_recruitment_system\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 13,
+  "generated_at": 1780984603504,
+  "frontend_dir": "generated_projects\\campus_recruitment_system\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1780984765085
+}
