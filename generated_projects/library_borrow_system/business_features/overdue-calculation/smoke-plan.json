@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "library_borrow_system",
+  "feature_slug": "overdue-calculation",
+  "feature_index": 1,
+  "feature": "Overdue calculation based on due date, overdue days, and fine amount.",
+  "stage": "planned",
+  "api_focus": "POST /api/borrow/{id}/renew",
+  "frontend_page": "Overdue processing page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Returning a book can trigger the reservation queue.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Overdue processing page can call POST /api/borrow/{id}/renew and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/library_borrow_system/docs/overdue-calculation-smoke.json"
+}

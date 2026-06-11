@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "student_score_system",
+  "feature_slug": "gpa-conversion",
+  "feature_index": 1,
+  "feature": "GPA conversion based on score range and course credit.",
+  "stage": "planned",
+  "api_focus": "GET /api/stat/gpa",
+  "frontend_page": "GPA ranking page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "GPA and class ranking can be calculated.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "GPA ranking page can call GET /api/stat/gpa and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/student_score_system/docs/gpa-conversion-smoke.json"
+}

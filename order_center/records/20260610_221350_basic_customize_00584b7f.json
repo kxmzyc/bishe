@@ -1,0 +1,23 @@
+{
+  "order_id": "20260610_221350_basic_customize_00584b7f",
+  "kind": "basic_customize",
+  "title": "Basic Customize 订单中心基础定制系统",
+  "status": "completed",
+  "customer_name": "",
+  "project_name": "订单中心基础定制系统",
+  "source_project_slug": "online_exam_system",
+  "notes": "",
+  "source_dir": "customized_projects\\online_exam_system_basic_20260610_221350_05cb0ae6",
+  "package_name": "online_exam_system_basic_20260610_221350_05cb0ae6",
+  "zip_name": "20260610_221350_basic_customize_00584b7f.zip",
+  "download_url": "/api/orders/20260610_221350_basic_customize_00584b7f/download",
+  "created_at": "2026-06-10T22:13:50+08:00",
+  "updated_at": "2026-06-10T22:13:50+08:00",
+  "metadata": {
+    "customization_id": "online_exam_system_basic_20260610_221350_05cb0ae6",
+    "theme_color": "#0f766e",
+    "text_replacements": 6
+  },
+  "packaged_file_count": 154,
+  "zip_size": 173867
+}

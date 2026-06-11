@@ -34,6 +34,10 @@
           <span>考试试卷</span>
           <small>exam_paper</small>
         </RouterLink>
+        <RouterLink to="/paper-compose">
+          <span>组卷工作台</span>
+          <small>compose</small>
+        </RouterLink>
         <RouterLink to="/exam-paper-question">
           <span>试卷题目关联</span>
           <small>exam_paper_question</small>
@@ -42,6 +46,10 @@
           <span>考试发布</span>
           <small>exam</small>
         </RouterLink>
+        <RouterLink to="/exam-publish">
+          <span>发布向导</span>
+          <small>publish</small>
+        </RouterLink>
         <RouterLink to="/exam-student">
           <span>考试考生</span>
           <small>exam_student</small>
@@ -49,6 +57,10 @@
         <RouterLink to="/exam-record">
           <span>学生考试记录</span>
           <small>exam_record</small>
+        </RouterLink>
+        <RouterLink to="/score-stat">
+          <span>成绩统计</span>
+          <small>score_stat</small>
         </RouterLink>
         <RouterLink to="/answer-record">
           <span>学生答题记录</span>

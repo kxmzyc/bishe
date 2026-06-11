@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "lost_found_platform",
+  "slug": "claim-review-states",
+  "feature_index": 1,
+  "system_name": "Campus Lost and Found Platform",
+  "differentiation_goal": "Focus on lost/found publishing, rule-based matching, claim review, and campus location management.",
+  "feature": "Claim review states: pending, approved, rejected, returned.",
+  "frontend_page": "Claim review page",
+  "api_focus": "POST /api/claim/{id}/review",
+  "acceptance_check": "Claims must pass review before completion.",
+  "business_flows": [
+    "Users publish lost or found records with item category, place, time, description, and contact method.",
+    "The system recommends possible matches by category, place, keyword, and time range.",
+    "Claimants submit proof, and the publisher or administrator reviews the claim before completion."
+  ],
+  "thesis_angles": [
+    "Campus lost-and-found workflow design",
+    "Rule-based match recommendation",
+    "Claim review and privacy protection"
+  ],
+  "related_features": [
+    "Lost/found matching based on category, location, time window, and keywords.",
+    "Claim review states: pending, approved, rejected, returned.",
+    "Campus location filters for teaching buildings, dormitories, dining halls, and sports areas."
+  ],
+  "related_frontend_pages": [
+    "Lost/found publishing page",
+    "Match recommendation page",
+    "Claim review page",
+    "Location filter page"
+  ],
+  "related_api_focus": [
+    "POST /api/lost-found/publish",
+    "GET /api/lost-found/matches",
+    "POST /api/claim/{id}/review",
+    "GET /api/location/tree"
+  ],
+  "related_acceptance_checks": [
+    "Publishing a record can generate similar candidate matches.",
+    "Claims must pass review before completion.",
+    "Records can be searched by category and campus location."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781068949249
+}

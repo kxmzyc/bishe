@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的图书借阅管理系统",
+  "topic": "基于Vue3和SpringBoot的图书借阅管理系统",
   "system_name": "基于Vue3和Spring Boot的图书借阅管理系统",
   "slug": "library_borrow_system",
   "backend_dir": "generated_projects\\library_borrow_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899337
+  "frontend_generated_at": 1781065897820,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781069130290,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "borrowing-rule-validation",
+        "feature": "Borrowing rule validation for maximum borrow count, loan period, and renewal limit.",
+        "frontend_page": "Borrow-return desk",
+        "api_focus": "POST /api/borrow/checkout",
+        "acceptance_check": "Borrowing over the reader limit is rejected.",
+        "plan_dir": "generated_projects\\library_borrow_system\\business_features\\borrowing-rule-validation",
+        "generated_at": 1781069130278
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "overdue-calculation",
+        "feature": "Overdue calculation based on due date, overdue days, and fine amount.",
+        "frontend_page": "Overdue processing page",
+        "api_focus": "POST /api/borrow/{id}/renew",
+        "acceptance_check": "Returning a book can trigger the reservation queue.",
+        "plan_dir": "generated_projects\\library_borrow_system\\business_features\\overdue-calculation",
+        "generated_at": 1781069130284
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "reservation-queue-sorted",
+        "feature": "Reservation queue sorted by reservation time and triggered when a copy is returned.",
+        "frontend_page": "Reservation queue page",
+        "api_focus": "GET /api/reservations/queue",
+        "acceptance_check": "Overdue records can be calculated and summarized.",
+        "plan_dir": "generated_projects\\library_borrow_system\\business_features\\reservation-queue-sorted",
+        "generated_at": 1781069130288
+      }
+    ]
+  }
 }

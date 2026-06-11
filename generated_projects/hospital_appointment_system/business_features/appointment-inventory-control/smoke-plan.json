@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "hospital_appointment_system",
+  "feature_slug": "appointment-inventory-control",
+  "feature_index": 0,
+  "feature": "Appointment inventory control that occupies slots on booking and releases them on cancellation.",
+  "stage": "planned",
+  "api_focus": "POST /api/schedules",
+  "frontend_page": "Appointment booking page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Booking is rejected when appointment slots are full.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Appointment booking page can call POST /api/schedules and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/hospital_appointment_system/docs/appointment-inventory-control-smoke.json"
+}

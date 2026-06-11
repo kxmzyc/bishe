@@ -1,0 +1,52 @@
+{
+  "project_slug": "hospital_appointment_system",
+  "feature": "doctor schedule availability",
+  "generated_at": 1781095464685,
+  "acceptance": {
+    "available_slot_query_passed": true
+  },
+  "calls": {
+    "available_slots": {
+      "status": "success",
+      "started_at": 1781095464342,
+      "finished_at": 1781095464584,
+      "method": "GET",
+      "url": "http://127.0.0.1:18092/api/appointments/available?doctorId=900001&date=2026-06-11",
+      "http_status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"doctor-schedule-conflict-validation\",\"apiFocus\":\"GET /api/appointments/available\",\"acceptanceCheck\":\"Doctor schedules cannot overlap.\",\"handledAt\":\"2026-06-10T20:44:24.40208\",\"data\":{\"availableSlots\":[{\"scheduleId\":900001,\"slotId\":900002,\"doctorId\":900001,\"departmentId\":900001,\"workDate\":\"2026-06-11\",\"slotNo\":2,\"startTime\":\"09:15\",\"endTime\":\"09:30\",\"quota\":1,\"bookedCount\":0,\"availableCount\":1,\"remainingQuota\":19}],\"availableCount\":1},\"errors\":[],\"warnings\":[]}}",
+      "json": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "accepted": true,
+          "projectSlug": "hospital_appointment_system",
+          "featureSlug": "doctor-schedule-conflict-validation",
+          "apiFocus": "GET /api/appointments/available",
+          "acceptanceCheck": "Doctor schedules cannot overlap.",
+          "handledAt": "2026-06-10T20:44:24.40208",
+          "data": {
+            "availableSlots": [
+              {
+                "scheduleId": 900001,
+                "slotId": 900002,
+                "doctorId": 900001,
+                "departmentId": 900001,
+                "workDate": "2026-06-11",
+                "slotNo": 2,
+                "startTime": "09:15",
+                "endTime": "09:30",
+                "quota": 1,
+                "bookedCount": 0,
+                "availableCount": 1,
+                "remainingQuota": 19
+              }
+            ],
+            "availableCount": 1
+          },
+          "errors": [],
+          "warnings": []
+        }
+      }
+    }
+  }
+}

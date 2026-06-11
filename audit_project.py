@@ -50,8 +50,14 @@ def main() -> int:
         "run_backend_scaffold.py",
         "run_backend_scaffold_all.py",
         "run_frontend_scaffold.py",
+        "run_business_feature_scaffold.py",
+        "run_business_feature_code_scaffold.py",
+        "run_full_pipeline_remaining.py",
         "bishe_factory/backend_scaffold.py",
         "bishe_factory/frontend_scaffold.py",
+        "bishe_factory/business_feature_scaffold.py",
+        "bishe_factory/business_feature_code_scaffold.py",
+        "bishe_factory/business_feature_codegen.py",
         "bishe_factory/config.py",
         "bishe_factory/engine.py",
         "bishe_factory/asset_engine.py",
@@ -152,7 +158,7 @@ def main() -> int:
                 and (backend_dir / "src/main/resources/application.yml").exists()
                 and entity_count == table_count
                 and mapper_count == table_count
-                and controller_count == table_count
+                and controller_count >= table_count
             )
             summary = (
                 f"{manifest.get('system_name', project_dir.name)}: entities={entity_count}, mappers={mapper_count}, "
@@ -188,6 +194,15 @@ def main() -> int:
             if build_log_path.exists():
                 build_log = json.loads(build_log_path.read_text(encoding="utf-8-sig"))
                 build_status = build_log.get("frontend", {}).get("status", "missing")
+                if build_status == "missing":
+                    pipeline_status = (
+                        build_log.get("full_pipeline_remaining_v0", {})
+                        .get("steps", {})
+                        .get("frontend_build_after_codegen", {})
+                        .get("status")
+                    )
+                    if pipeline_status:
+                        build_status = pipeline_status
             required_frontend_files = [
                 "package.json",
                 "index.html",
@@ -211,7 +226,7 @@ def main() -> int:
             structure_ok = (
                 not missing_files
                 and manifest_has_frontend
-                and api_module_count == table_count
+                and api_module_count >= table_count
                 and (frontend_stage != "crud" or has_crud_views)
             )
             summary = (
@@ -303,6 +318,397 @@ def main() -> int:
                         f"pages={len(item['frontend_pages'])}, checks={len(item['acceptance_checks'])}"
                     )
                 )
+    lines.append("")
+
+    lines.append("## Business Feature Scaffold Plans")
+    required_plan_files = [
+        "feature-plan.json",
+        "backend-plan.md",
+        "frontend-plan.md",
+        "smoke-plan.json",
+        "audit-plan.md",
+    ]
+    required_feature_plan_fields = [
+        "project_slug",
+        "slug",
+        "api_focus",
+        "frontend_page",
+        "acceptance_check",
+    ]
+    online_exam_dir = GENERATED_DIR / "online_exam_system"
+    feature_root = online_exam_dir / "business_features"
+    manifest_path = online_exam_dir / "manifest.json"
+    if not blueprint_path.exists():
+        failures += 1
+        lines.append(fail("online_exam_system: cannot audit feature plans without business_blueprints.json"))
+    elif not feature_root.exists():
+        failures += 1
+        lines.append(fail("online_exam_system: business_features directory missing"))
+    else:
+        blueprints = json.loads(blueprint_path.read_text(encoding="utf-8-sig"))
+        online_blueprint = blueprints.get("projects", {}).get("online_exam_system", {})
+        expected_feature_count = len(online_blueprint.get("non_crud_features", []))
+        feature_dirs = sorted(path for path in feature_root.iterdir() if path.is_dir())
+        manifest_features: list[dict[str, object]] = []
+        manifest_stage = "missing"
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+            scaffold_state = manifest.get("business_feature_scaffold", {})
+            if isinstance(scaffold_state, dict):
+                manifest_stage = str(scaffold_state.get("stage") or "missing")
+                raw_features = scaffold_state.get("features", [])
+                if isinstance(raw_features, list):
+                    manifest_features = [item for item in raw_features if isinstance(item, dict)]
+        manifest_slugs = {str(item.get("slug")) for item in manifest_features}
+
+        if expected_feature_count and len(feature_dirs) < expected_feature_count:
+            failures += 1
+            lines.append(
+                fail(
+                    "online_exam_system: "
+                    f"planned_features={len(feature_dirs)}, expected={expected_feature_count}"
+                )
+            )
+
+        if manifest_stage != "planned" or len(manifest_features) < len(feature_dirs):
+            failures += 1
+            lines.append(
+                fail(
+                    "online_exam_system manifest business_feature_scaffold: "
+                    f"stage={manifest_stage}, features={len(manifest_features)}"
+                )
+            )
+        else:
+            lines.append(
+                ok(
+                    "online_exam_system manifest business_feature_scaffold: "
+                    f"stage={manifest_stage}, features={len(manifest_features)}"
+                )
+            )
+
+        for feature_dir in feature_dirs:
+            missing_files = [rel for rel in required_plan_files if not (feature_dir / rel).exists()]
+            feature_plan_path = feature_dir / "feature-plan.json"
+            missing_fields: list[str] = []
+            plan_slug = feature_dir.name
+            plan_project = ""
+            if feature_plan_path.exists():
+                feature_plan = json.loads(feature_plan_path.read_text(encoding="utf-8-sig"))
+                missing_fields = [
+                    field
+                    for field in required_feature_plan_fields
+                    if not feature_plan.get(field)
+                ]
+                plan_slug = str(feature_plan.get("slug") or feature_dir.name)
+                plan_project = str(feature_plan.get("project_slug") or "")
+                if plan_project != "online_exam_system":
+                    missing_fields.append("project_slug=online_exam_system")
+                if plan_slug != feature_dir.name:
+                    missing_fields.append("slug matches directory")
+            else:
+                missing_fields = required_feature_plan_fields[:]
+
+            in_manifest = plan_slug in manifest_slugs
+            summary = (
+                f"online_exam_system/{feature_dir.name}: missing={missing_files or 'none'}, "
+                f"missing_fields={missing_fields or 'none'}, manifest={in_manifest}"
+            )
+            if not missing_files and not missing_fields and in_manifest:
+                lines.append(ok(summary))
+            else:
+                failures += 1
+                lines.append(fail(summary))
+    lines.append("")
+
+    lines.append("## Business Feature Code Scaffolds")
+    code_feature_slug = "paper-composition-validation"
+    code_dir = feature_root / code_feature_slug / "code_scaffold"
+    required_code_files = [
+        "code-scaffold.json",
+        "README.md",
+        "backend/PaperCompositionValidationRequest.java",
+        "backend/PaperCompositionValidationResult.java",
+        "backend/PaperCompositionValidationService.java",
+        "backend/PaperCompositionValidationController.java",
+        "frontend/paper_composition_validation.ts",
+        "frontend/PaperCompositionValidationView.vue",
+        "frontend/route-snippet.ts",
+        "smoke/smoke-template.json",
+    ]
+    if not code_dir.exists():
+        failures += 1
+        lines.append(fail(f"online_exam_system/{code_feature_slug}: code_scaffold missing"))
+    else:
+        missing_code_files = [rel for rel in required_code_files if not (code_dir / rel).exists()]
+        summary_path = code_dir / "code-scaffold.json"
+        summary_missing_fields: list[str] = []
+        summary_files_ok = False
+        if summary_path.exists():
+            code_summary = json.loads(summary_path.read_text(encoding="utf-8-sig"))
+            summary_missing_fields = [
+                field
+                for field in [
+                    "project_slug",
+                    "feature_slug",
+                    "api_focus",
+                    "frontend_page",
+                    "acceptance_check",
+                    "files",
+                ]
+                if not code_summary.get(field)
+            ]
+            summary_files = code_summary.get("files", [])
+            summary_files_ok = isinstance(summary_files, list) and all(
+                rel in summary_files for rel in required_code_files
+            )
+            if code_summary.get("stage") != "code_skeleton":
+                summary_missing_fields.append("stage=code_skeleton")
+            if code_summary.get("integration_mode") != "template_only":
+                summary_missing_fields.append("integration_mode=template_only")
+        else:
+            summary_missing_fields = ["code-scaffold.json"]
+
+        manifest_code_features: list[dict[str, object]] = []
+        manifest_code_stage = "missing"
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+            code_state = manifest.get("business_feature_code_scaffold", {})
+            if isinstance(code_state, dict):
+                manifest_code_stage = str(code_state.get("stage") or "missing")
+                raw_code_features = code_state.get("features", [])
+                if isinstance(raw_code_features, list):
+                    manifest_code_features = [
+                        item for item in raw_code_features if isinstance(item, dict)
+                    ]
+        manifest_has_code_feature = any(
+            item.get("slug") == code_feature_slug for item in manifest_code_features
+        )
+        code_summary_text = (
+            f"online_exam_system/{code_feature_slug}: missing={missing_code_files or 'none'}, "
+            f"missing_fields={summary_missing_fields or 'none'}, "
+            f"summary_files={summary_files_ok}, manifest_stage={manifest_code_stage}, "
+            f"manifest={manifest_has_code_feature}"
+        )
+        if (
+            not missing_code_files
+            and not summary_missing_fields
+            and summary_files_ok
+            and manifest_code_stage == "code_skeleton"
+            and manifest_has_code_feature
+        ):
+            lines.append(ok(code_summary_text))
+        else:
+            failures += 1
+            lines.append(fail(code_summary_text))
+    lines.append("")
+
+    lines.append("## Business Feature Samples")
+    online_exam_dir = GENERATED_DIR / "online_exam_system"
+    compose_backend_files = [
+        "backend/src/main/java/com/bishefactory/generated/backend/dto/ComposeExamPaperRequest.java",
+        "backend/src/main/java/com/bishefactory/generated/backend/dto/ComposeExamPaperResult.java",
+    ]
+    compose_frontend_files = [
+        "frontend/src/views/PaperComposeView.vue",
+    ]
+    compose_missing = [
+        rel
+        for rel in [*compose_backend_files, *compose_frontend_files]
+        if not (online_exam_dir / rel).exists()
+    ]
+    compose_controller = online_exam_dir / "backend/src/main/java/com/bishefactory/generated/backend/controller/ExamPaperController.java"
+    compose_service = online_exam_dir / "backend/src/main/java/com/bishefactory/generated/backend/service/impl/ExamPaperServiceImpl.java"
+    compose_router = online_exam_dir / "frontend/src/router/index.ts"
+    compose_api = online_exam_dir / "frontend/src/api/modules/exam_paper.ts"
+    compose_smoke_path = online_exam_dir / "docs/paper-compose-smoke.json"
+    compose_build_log_path = online_exam_dir / "build_log.json"
+    compose_checks = {
+        "controller_endpoint": compose_controller.exists()
+        and "/compose" in compose_controller.read_text(encoding="utf-8-sig"),
+        "service_validation": compose_service.exists()
+        and "duplicateQuestionIds" in compose_service.read_text(encoding="utf-8-sig")
+        and "getTypeQuotas" in compose_service.read_text(encoding="utf-8-sig")
+        and "getExpectedTotalScore" in compose_service.read_text(encoding="utf-8-sig"),
+        "frontend_route": compose_router.exists()
+        and "PaperComposeView" in compose_router.read_text(encoding="utf-8-sig"),
+        "frontend_api": compose_api.exists()
+        and "/compose" in compose_api.read_text(encoding="utf-8-sig"),
+    }
+    if compose_smoke_path.exists():
+        compose_smoke = json.loads(compose_smoke_path.read_text(encoding="utf-8-sig"))
+        compose_acceptance = compose_smoke.get("acceptance", {})
+    else:
+        compose_acceptance = {}
+    if compose_build_log_path.exists():
+        compose_build_log = json.loads(compose_build_log_path.read_text(encoding="utf-8-sig"))
+        compose_status = compose_build_log.get("paper_compose_validation", {}).get("status", "missing")
+    else:
+        compose_status = "missing"
+    compose_ok = (
+        not compose_missing
+        and all(compose_checks.values())
+        and compose_status == "success"
+        and all(
+            compose_acceptance.get(key) is True
+            for key in [
+                "duplicate_question_rejected",
+                "subject_mismatch_rejected",
+                "total_score_mismatch_rejected",
+                "type_quota_mismatch_rejected",
+                "valid_paper_created",
+            ]
+        )
+    )
+    compose_summary = (
+        "online_exam_system Paper composition validation: "
+        f"status={compose_status}, missing={compose_missing or 'none'}, "
+        f"checks={compose_checks}, acceptance={compose_acceptance or 'missing'}"
+    )
+    if compose_ok:
+        lines.append(ok(compose_summary))
+    else:
+        failures += 1
+        lines.append(fail(compose_summary))
+
+    publish_backend_files = [
+        "backend/src/main/java/com/bishefactory/generated/backend/dto/PublishExamRequest.java",
+        "backend/src/main/java/com/bishefactory/generated/backend/dto/PublishExamResult.java",
+    ]
+    publish_frontend_files = [
+        "frontend/src/views/ExamPublishView.vue",
+    ]
+    publish_missing = [
+        rel
+        for rel in [*publish_backend_files, *publish_frontend_files]
+        if not (online_exam_dir / rel).exists()
+    ]
+    publish_controller = online_exam_dir / "backend/src/main/java/com/bishefactory/generated/backend/controller/ExamController.java"
+    publish_service = online_exam_dir / "backend/src/main/java/com/bishefactory/generated/backend/service/impl/ExamServiceImpl.java"
+    publish_router = online_exam_dir / "frontend/src/router/index.ts"
+    publish_api = online_exam_dir / "frontend/src/api/modules/exam.ts"
+    publish_smoke_path = online_exam_dir / "docs/exam-publish-smoke.json"
+    publish_build_log_path = online_exam_dir / "build_log.json"
+    publish_checks = {
+        "controller_endpoint": publish_controller.exists()
+        and "/publish" in publish_controller.read_text(encoding="utf-8-sig"),
+        "service_validation": publish_service.exists()
+        and "getStartTime" in publish_service.read_text(encoding="utf-8-sig")
+        and "getClassIds" in publish_service.read_text(encoding="utf-8-sig")
+        and "findDuplicates" in publish_service.read_text(encoding="utf-8-sig"),
+        "frontend_route": publish_router.exists()
+        and "ExamPublishView" in publish_router.read_text(encoding="utf-8-sig"),
+        "frontend_api": publish_api.exists()
+        and "/publish" in publish_api.read_text(encoding="utf-8-sig"),
+    }
+    if publish_smoke_path.exists():
+        publish_smoke = json.loads(publish_smoke_path.read_text(encoding="utf-8-sig"))
+        publish_acceptance = publish_smoke.get("acceptance", {})
+    else:
+        publish_acceptance = {}
+    if publish_build_log_path.exists():
+        publish_build_log = json.loads(publish_build_log_path.read_text(encoding="utf-8-sig"))
+        publish_status = publish_build_log.get("exam_publish_lifecycle", {}).get("status", "missing")
+    else:
+        publish_status = "missing"
+    publish_ok = (
+        not publish_missing
+        and all(publish_checks.values())
+        and publish_status == "success"
+        and all(
+            publish_acceptance.get(key) is True
+            for key in [
+                "paper_missing_rejected",
+                "disabled_paper_rejected",
+                "invalid_time_window_rejected",
+                "empty_target_rejected",
+                "duplicate_student_rejected",
+                "valid_exam_published",
+            ]
+        )
+    )
+    publish_summary = (
+        "online_exam_system Exam publishing lifecycle: "
+        f"status={publish_status}, missing={publish_missing or 'none'}, "
+        f"checks={publish_checks}, acceptance={publish_acceptance or 'missing'}"
+    )
+    if publish_ok:
+        lines.append(ok(publish_summary))
+    else:
+        failures += 1
+        lines.append(fail(publish_summary))
+
+    score_backend_files = [
+        "backend/src/main/java/com/bishefactory/generated/backend/dto/ExamScoreStatResult.java",
+        "backend/src/main/java/com/bishefactory/generated/backend/service/ScoreStatService.java",
+        "backend/src/main/java/com/bishefactory/generated/backend/service/impl/ScoreStatServiceImpl.java",
+        "backend/src/main/java/com/bishefactory/generated/backend/controller/StatController.java",
+    ]
+    score_frontend_files = [
+        "frontend/src/api/modules/stat.ts",
+        "frontend/src/views/ScoreStatView.vue",
+    ]
+    score_missing = [
+        rel
+        for rel in [*score_backend_files, *score_frontend_files]
+        if not (online_exam_dir / rel).exists()
+    ]
+    score_controller = online_exam_dir / "backend/src/main/java/com/bishefactory/generated/backend/controller/StatController.java"
+    score_service = online_exam_dir / "backend/src/main/java/com/bishefactory/generated/backend/service/impl/ScoreStatServiceImpl.java"
+    score_router = online_exam_dir / "frontend/src/router/index.ts"
+    score_api = online_exam_dir / "frontend/src/api/modules/stat.ts"
+    score_smoke_path = online_exam_dir / "docs/score-stat-smoke.json"
+    score_build_log_path = online_exam_dir / "build_log.json"
+    score_checks = {
+        "controller_endpoint": score_controller.exists()
+        and "/exam-score" in score_controller.read_text(encoding="utf-8-sig"),
+        "service_aggregation": score_service.exists()
+        and "setAssignedStudentCount" in score_service.read_text(encoding="utf-8-sig")
+        and "passRate" in score_service.read_text(encoding="utf-8-sig")
+        and "buildClassItems" in score_service.read_text(encoding="utf-8-sig"),
+        "frontend_route": score_router.exists()
+        and "ScoreStatView" in score_router.read_text(encoding="utf-8-sig"),
+        "frontend_api": score_api.exists()
+        and "/exam-score" in score_api.read_text(encoding="utf-8-sig"),
+    }
+    if score_smoke_path.exists():
+        score_smoke = json.loads(score_smoke_path.read_text(encoding="utf-8-sig"))
+        score_acceptance = score_smoke.get("acceptance", {})
+    else:
+        score_acceptance = {}
+    if score_build_log_path.exists():
+        score_build_log = json.loads(score_build_log_path.read_text(encoding="utf-8-sig"))
+        score_status = score_build_log.get("score_statistics_dashboard", {}).get("status", "missing")
+    else:
+        score_status = "missing"
+    score_ok = (
+        not score_missing
+        and all(score_checks.values())
+        and score_status == "success"
+        and all(
+            score_acceptance.get(key) is True
+            for key in [
+                "overall_stats_returned",
+                "assigned_students_counted",
+                "submitted_students_counted",
+                "average_score_calculated",
+                "highest_score_calculated",
+                "pass_rate_calculated",
+                "exam_filter_works",
+                "class_dimension_returned",
+                "empty_filter_returns_zero",
+            ]
+        )
+    )
+    score_summary = (
+        "online_exam_system Score statistics dashboard: "
+        f"status={score_status}, missing={score_missing or 'none'}, "
+        f"checks={score_checks}, acceptance={score_acceptance or 'missing'}"
+    )
+    if score_ok:
+        lines.append(ok(score_summary))
+    else:
+        failures += 1
+        lines.append(fail(score_summary))
     lines.append("")
 
     lines.append("## Component Library")

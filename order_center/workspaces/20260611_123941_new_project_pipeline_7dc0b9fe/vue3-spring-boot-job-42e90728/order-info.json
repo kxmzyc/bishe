@@ -1,0 +1,22 @@
+{
+  "order_id": "20260611_123941_new_project_pipeline_7dc0b9fe",
+  "kind": "new_project_pipeline",
+  "title": "New Project Pipeline ??Vue3?Spring Boot???Job????",
+  "status": "completed",
+  "customer_name": "",
+  "project_name": "??Vue3?Spring Boot???Job????",
+  "source_project_slug": "online_exam_system",
+  "notes": "",
+  "source_dir": "pipeline_projects\\vue3-spring-boot-job-42e90728",
+  "package_name": "vue3-spring-boot-job-42e90728",
+  "zip_name": "20260611_123941_new_project_pipeline_7dc0b9fe.zip",
+  "download_url": "/api/orders/20260611_123941_new_project_pipeline_7dc0b9fe/download",
+  "created_at": "2026-06-11T12:39:41+08:00",
+  "updated_at": "2026-06-11T12:39:41+08:00",
+  "metadata": {
+    "output_slug": "vue3-spring-boot-job-42e90728",
+    "template_slug": "online_exam_system",
+    "status_count": 9,
+    "backend_compile": "success"
+  }
+}

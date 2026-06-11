@@ -9,5 +9,103 @@
     "returncode": 0,
     "stdout": "",
     "stderr": ""
+  },
+  "full_pipeline_remaining_v0": {
+    "project_slug": "campus_recruitment_system",
+    "status": "success",
+    "started_at": 1781069198047,
+    "steps": {
+      "npm_install": {
+        "command": "npm.cmd install --registry=https://registry.npmmirror.com",
+        "cwd": "generated_projects\\campus_recruitment_system\\frontend",
+        "started_at": 1781069198047,
+        "status": "success",
+        "finished_at": 1781069199378,
+        "returncode": 0,
+        "stdout": "\nup to date in 987ms\n\n16 packages are looking for funding\n  run `npm fund` for details\n",
+        "stderr": ""
+      },
+      "frontend_build_before_codegen": {
+        "command": "npm.cmd run build",
+        "cwd": "generated_projects\\campus_recruitment_system\\frontend",
+        "started_at": 1781069199379,
+        "status": "success",
+        "finished_at": 1781069213769,
+        "returncode": 0,
+        "stdout": "\n> campus_recruitment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1699 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-CddeACcO.js   \u001b[39m\u001b[1m\u001b[33m1,183.42 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 373.71 kB\u001b[22m\n\u001b[32m✓ built in 9.05s\u001b[39m\n",
+        "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+      },
+      "business_feature_plan": {
+        "command": "C:\\Users\\kxm\\AppData\\Local\\Programs\\Python\\Python313\\python.exe run_business_feature_scaffold.py campus_recruitment_system --all",
+        "cwd": ".",
+        "started_at": 1781069213770,
+        "status": "success",
+        "finished_at": 1781069214382,
+        "returncode": 0,
+        "stdout": "[1/3] campus_recruitment_system feature[0] application-state-machine: generated_projects\\campus_recruitment_system\\business_features\\application-state-machine\n[2/3] campus_recruitment_system feature[1] resume-match-score: generated_projects\\campus_recruitment_system\\business_features\\resume-match-score\n[3/3] campus_recruitment_system feature[2] interview-scheduling-that-rejects-duplicate-time-slots: generated_projects\\campus_recruitment_system\\business_features\\interview-scheduling-that-rejects-duplicate-time-slots\n",
+        "stderr": ""
+      },
+      "business_feature_codegen": {
+        "command": "C:\\Users\\kxm\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m bishe_factory.business_feature_codegen campus_recruitment_system",
+        "cwd": ".",
+        "started_at": 1781069214383,
+        "status": "success",
+        "finished_at": 1781069215077,
+        "returncode": 0,
+        "stdout": "{\n  \"generated\": [\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\ApplicationStateMachineRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\ApplicationStateMachineResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\ApplicationStateMachineService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\ApplicationStateMachineServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\ApplicationStateMachineController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\frontend\\\\src\\\\api\\\\modules\\\\application_state_machine.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\frontend\\\\src\\\\views\\\\ApplicationStateMachineView.vue\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\InterviewSchedulingThatRejectsDuplicateTimeSlotsRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\InterviewSchedulingThatRejectsDuplicateTimeSlotsResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\InterviewSchedulingThatRejectsDuplicateTimeSlotsService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\InterviewSchedulingThatRejectsDuplicateTimeSlotsServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\InterviewSchedulingThatRejectsDuplicateTimeSlotsController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\frontend\\\\src\\\\api\\\\modules\\\\interview_scheduling_that_rejects_duplicate_time_slots.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\frontend\\\\src\\\\views\\\\InterviewSchedulingThatRejectsDuplicateTimeSlotsView.vue\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\ResumeMatchScoreRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\ResumeMatchScoreResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\ResumeMatchScoreService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\ResumeMatchScoreServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\ResumeMatchScoreController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\frontend\\\\src\\\\api\\\\modules\\\\resume_match_score.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\campus_recruitment_system\\\\frontend\\\\src\\\\views\\\\ResumeMatchScoreView.vue\"\n  ]\n}\n",
+        "stderr": ""
+      },
+      "backend_compile_after_codegen": {
+        "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd clean compile -q",
+        "cwd": "generated_projects\\campus_recruitment_system\\backend",
+        "started_at": 1781069215078,
+        "status": "success",
+        "finished_at": 1781069221186,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "frontend_build_after_codegen": {
+        "command": "npm.cmd run build",
+        "cwd": "generated_projects\\campus_recruitment_system\\frontend",
+        "started_at": 1781069221187,
+        "status": "success",
+        "finished_at": 1781069240813,
+        "returncode": 0,
+        "stdout": "\n> campus_recruitment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1699 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-CddeACcO.js   \u001b[39m\u001b[1m\u001b[33m1,183.42 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 373.71 kB\u001b[22m\n\u001b[32m✓ built in 12.22s\u001b[39m\n",
+        "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+      }
+    },
+    "updated_at": 1781069240813,
+    "finished_at": 1781069240816
+  },
+  "delivery_hardening": {
+    "project_slug": "campus_recruitment_system",
+    "started_at": 1781092228602,
+    "status": "success",
+    "checks": {
+      "request_ts": {
+        "path": "generated_projects\\campus_recruitment_system\\frontend\\src\\api\\request.ts",
+        "changed": true,
+        "status": "success"
+      },
+      "vite_config": {
+        "path": "generated_projects\\campus_recruitment_system\\frontend\\vite.config.ts",
+        "changed": true,
+        "status": "success"
+      }
+    },
+    "finished_at": 1781092228602
+  },
+  "delivery_frontend_build": {
+    "project_slug": "campus_recruitment_system",
+    "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+    "cwd": "generated_projects\\campus_recruitment_system\\frontend",
+    "started_at": 1781092305645,
+    "status": "success",
+    "finished_at": 1781092320241,
+    "returncode": 0,
+    "stdout": "\n> campus_recruitment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1699 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-DiRGpMz_.js   \u001b[39m\u001b[1m\u001b[33m1,183.71 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 373.80 kB\u001b[22m\n\u001b[32m✓ built in 8.83s\u001b[39m\n",
+    "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
   }
 }

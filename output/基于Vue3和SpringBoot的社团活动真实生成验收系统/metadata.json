@@ -1,0 +1,14 @@
+{
+  "topic": "基于Vue3和Spring Boot的社团活动真实生成验收系统",
+  "dir_name": "基于Vue3和SpringBoot的社团活动真实生成验收系统",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1781102059730,
+  "status": "failed",
+  "database_warnings": [],
+  "backend_warnings": [],
+  "errors": [
+    "database: HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+    "backend: HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}"
+  ]
+}

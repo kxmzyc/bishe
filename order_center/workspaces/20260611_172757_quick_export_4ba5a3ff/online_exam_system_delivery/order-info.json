@@ -1,0 +1,44 @@
+{
+  "order_id": "20260611_172757_quick_export_4ba5a3ff",
+  "kind": "quick_export",
+  "title": "Quick Export online_exam_system",
+  "status": "completed",
+  "customer_name": "交付验收脚本",
+  "project_name": "在线考试管理系统",
+  "source_project_slug": "online_exam_system",
+  "notes": "delivery check acceptance",
+  "source_dir": "delivery_exports\\workspaces\\20260611_172757_online_exam_system_213c04c6\\online_exam_system_delivery",
+  "package_name": "online_exam_system_delivery",
+  "zip_name": "20260611_172757_quick_export_4ba5a3ff.zip",
+  "download_url": "/api/orders/20260611_172757_quick_export_4ba5a3ff/download",
+  "created_at": "2026-06-11T17:27:57+08:00",
+  "updated_at": "2026-06-11T17:27:57+08:00",
+  "delivery_docs": {
+    "status": "written",
+    "runnable": true,
+    "is_failed": false,
+    "critical_missing": [],
+    "generated_files": [
+      "00-先看我-启动说明.md",
+      "README.md",
+      "docs/01-电脑环境准备-Windows.md",
+      "docs/02-导入数据库.md",
+      "docs/03-启动后端.md",
+      "docs/04-启动前端.md",
+      "docs/05-演示账号和功能入口.md",
+      "docs/06-常见问题排查.md",
+      "docs/07-项目结构说明.md",
+      "docs/08-交付验收清单.md",
+      "docs/BUILD_AND_AUDIT_REPORT.md",
+      "docs/ORDER_INFO_READABLE.md",
+      "scripts/check-env.bat",
+      "scripts/start-backend.bat",
+      "scripts/start-frontend.bat"
+    ]
+  },
+  "metadata": {
+    "export_id": "20260611_172757_online_exam_system_213c04c6",
+    "legacy_zip_name": "20260611_172757_online_exam_system_213c04c6.zip",
+    "legacy_download_url": "/api/quick-export/20260611_172757_online_exam_system_213c04c6/download"
+  }
+}

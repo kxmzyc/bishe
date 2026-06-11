@@ -3,31 +3,64 @@
     <aside class="sidebar">
       <div class="brand">
         <strong>基于Vue3和Spring Boot的校园论坛系统</strong>
-        <span>Bishe Factory</span>
+        <span>Vue3 Admin Scaffold</span>
       </div>
       <nav>
-        <RouterLink to="/">工作台</RouterLink>
+        <RouterLink to="/">
+          <span>工作台</span>
+          <small>dashboard</small>
+        </RouterLink>
+        <RouterLink to="/campus-user">
+          <span>校园论坛用户</span>
+          <small>campus_user</small>
+        </RouterLink>
+        <RouterLink to="/forum-category">
+          <span>论坛板块</span>
+          <small>forum_category</small>
+        </RouterLink>
+        <RouterLink to="/forum-post">
+          <span>论坛帖子</span>
+          <small>forum_post</small>
+        </RouterLink>
+        <RouterLink to="/forum-comment">
+          <span>帖子评论</span>
+          <small>forum_comment</small>
+        </RouterLink>
+        <RouterLink to="/post-like">
+          <span>帖子点赞</span>
+          <small>post_like</small>
+        </RouterLink>
+        <RouterLink to="/comment-like">
+          <span>评论点赞</span>
+          <small>comment_like</small>
+        </RouterLink>
+        <RouterLink to="/post-favorite">
+          <span>帖子收藏</span>
+          <small>post_favorite</small>
+        </RouterLink>
+        <RouterLink to="/user-follow">
+          <span>用户关注</span>
+          <small>user_follow</small>
+        </RouterLink>
+        <RouterLink to="/forum-report">
+          <span>内容举报</span>
+          <small>forum_report</small>
+        </RouterLink>
+        <RouterLink to="/forum-notification">
+          <span>用户通知</span>
+          <small>forum_notification</small>
+        </RouterLink>
       </nav>
     </aside>
     <section class="workspace">
       <header class="topbar">
-        <h1>基于Vue3和Spring Boot的校园论坛系统</h1>
-        <el-tag type="success" effect="plain">Vue3 Skeleton</el-tag>
+        <div>
+          <p>Bishe Factory</p>
+          <h1>基于Vue3和Spring Boot的校园论坛系统</h1>
+        </div>
+        <el-tag type="success" effect="plain">CRUD Ready</el-tag>
       </header>
       <RouterView />
-      <section class="schema-preview">
-        <h2>数据模块</h2>
-        <ul>
-        <li>校园论坛用户表，存储学生、教师和管理员账号信息<span>campus_user</span></li>
-        <li>论坛板块表，存储帖子分类和板块层级信息<span>forum_category</span></li>
-        <li>论坛帖子表，存储用户发布的主题帖内容和统计数据<span>forum_post</span></li>
-        <li>帖子评论表，存储帖子一级评论和评论回复数据<span>forum_comment</span></li>
-        <li>帖子点赞表，记录用户对帖子的点赞关系<span>post_like</span></li>
-        <li>评论点赞表，记录用户对评论的点赞关系<span>comment_like</span></li>
-        <li>帖子收藏表，记录用户收藏帖子的关系<span>post_favorite</span></li>
-        <li>用户关注表，记录论坛用户之间的关注关系<span>user_follow</span></li>
-        </ul>
-      </section>
     </section>
   </main>
 </template>

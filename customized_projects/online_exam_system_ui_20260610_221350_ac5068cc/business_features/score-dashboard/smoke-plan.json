@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "online_exam_system",
+  "feature_slug": "score-dashboard",
+  "feature_index": 2,
+  "feature": "Score dashboard by subject, class, student, average score, highest score, and pass rate.",
+  "stage": "planned",
+  "api_focus": "GET /api/stat/exam-score",
+  "frontend_page": "Score analysis page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Submitted answers create score records and score statistics.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Score analysis page can call GET /api/stat/exam-score and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/online_exam_system/docs/score-dashboard-smoke.json"
+}

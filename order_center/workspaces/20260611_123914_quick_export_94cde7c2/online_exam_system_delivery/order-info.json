@@ -1,0 +1,21 @@
+{
+  "order_id": "20260611_123914_quick_export_94cde7c2",
+  "kind": "quick_export",
+  "title": "Quick Export online_exam_system",
+  "status": "completed",
+  "customer_name": "Async Smoke Customer",
+  "project_name": "Async Smoke Online Exam",
+  "source_project_slug": "online_exam_system",
+  "notes": "async job smoke test",
+  "source_dir": "delivery_exports\\workspaces\\20260611_123914_online_exam_system_ee11bac0\\online_exam_system_delivery",
+  "package_name": "online_exam_system_delivery",
+  "zip_name": "20260611_123914_quick_export_94cde7c2.zip",
+  "download_url": "/api/orders/20260611_123914_quick_export_94cde7c2/download",
+  "created_at": "2026-06-11T12:39:14+08:00",
+  "updated_at": "2026-06-11T12:39:14+08:00",
+  "metadata": {
+    "export_id": "20260611_123914_online_exam_system_ee11bac0",
+    "legacy_zip_name": "20260611_123914_online_exam_system_ee11bac0.zip",
+    "legacy_download_url": "/api/quick-export/20260611_123914_online_exam_system_ee11bac0/download"
+  }
+}

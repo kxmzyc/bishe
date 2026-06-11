@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.StudentClassMapper">
+    <sql id="Base_Column_List">
+        id, class_name, grade_year, major_name, college_name, head_teacher_id, remark, create_time, update_time, is_deleted
+    </sql>
+</mapper>

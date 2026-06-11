@@ -1,0 +1,50 @@
+{
+  "project_slug": "hospital_appointment_system",
+  "feature": "visit queue ordered",
+  "generated_at": 1781095464684,
+  "acceptance": {
+    "checkin_entered_queue": true
+  },
+  "calls": {
+    "check_in": {
+      "status": "success",
+      "started_at": 1781095464676,
+      "finished_at": 1781095464683,
+      "method": "POST",
+      "url": "http://127.0.0.1:18092/api/appointments/900001/check-in",
+      "http_status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"visit-queue-ordered\",\"apiFocus\":\"POST /api/appointments/{id}/check-in\",\"acceptanceCheck\":\"Checked-in appointments enter the visit queue.\",\"handledAt\":\"2026-06-10T20:44:24.6783142\",\"data\":{\"appointmentId\":900001,\"queueNo\":1,\"queue\":[{\"appointmentId\":900001,\"appointmentNo\":\"APPT202606100001\",\"patientId\":900001,\"scheduleId\":900001,\"slotId\":900001,\"visitDate\":\"2026-06-11\",\"visitStartTime\":\"09:00\",\"visitEndTime\":\"09:15\",\"queueNo\":1}]},\"errors\":[],\"warnings\":[]}}",
+      "json": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "accepted": true,
+          "projectSlug": "hospital_appointment_system",
+          "featureSlug": "visit-queue-ordered",
+          "apiFocus": "POST /api/appointments/{id}/check-in",
+          "acceptanceCheck": "Checked-in appointments enter the visit queue.",
+          "handledAt": "2026-06-10T20:44:24.6783142",
+          "data": {
+            "appointmentId": 900001,
+            "queueNo": 1,
+            "queue": [
+              {
+                "appointmentId": 900001,
+                "appointmentNo": "APPT202606100001",
+                "patientId": 900001,
+                "scheduleId": 900001,
+                "slotId": 900001,
+                "visitDate": "2026-06-11",
+                "visitStartTime": "09:00",
+                "visitEndTime": "09:15",
+                "queueNo": 1
+              }
+            ]
+          },
+          "errors": [],
+          "warnings": []
+        }
+      }
+    }
+  }
+}

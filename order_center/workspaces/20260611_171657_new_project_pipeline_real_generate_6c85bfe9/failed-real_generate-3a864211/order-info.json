@@ -1,0 +1,223 @@
+{
+  "order_id": "20260611_171657_new_project_pipeline_real_generate_6c85bfe9",
+  "kind": "new_project_pipeline_real_generate",
+  "title": "Failed New Project Pipeline cs2电竞管理系统",
+  "status": "failed",
+  "customer_name": "",
+  "project_name": "cs2电竞管理系统",
+  "source_project_slug": "",
+  "notes": "",
+  "source_dir": "pipeline_projects\\failed-real_generate-3a864211",
+  "package_name": "failed-real_generate-3a864211",
+  "zip_name": "20260611_171657_new_project_pipeline_real_generate_6c85bfe9.zip",
+  "download_url": "/api/orders/20260611_171657_new_project_pipeline_real_generate_6c85bfe9/download",
+  "created_at": "2026-06-11T17:16:57+08:00",
+  "updated_at": "2026-06-11T17:16:57+08:00",
+  "delivery_docs": {
+    "status": "written",
+    "runnable": false,
+    "is_failed": true,
+    "critical_missing": [
+      "backend/ 目录",
+      "backend/src/main/resources/application.yml",
+      "backend/src/main/resources/db/init-db.sql",
+      "frontend/ 目录"
+    ],
+    "generated_files": [
+      "00-先看我-启动说明.md",
+      "README.md",
+      "docs/01-电脑环境准备-Windows.md",
+      "docs/02-导入数据库.md",
+      "docs/03-启动后端.md",
+      "docs/04-启动前端.md",
+      "docs/05-演示账号和功能入口.md",
+      "docs/06-常见问题排查.md",
+      "docs/07-项目结构说明.md",
+      "docs/08-交付验收清单.md",
+      "docs/BUILD_AND_AUDIT_REPORT.md",
+      "docs/ORDER_INFO_READABLE.md",
+      "scripts/check-env.bat",
+      "scripts/start-backend.bat",
+      "scripts/start-frontend.bat"
+    ]
+  },
+  "metadata": {
+    "pipeline_mode": "real_generate",
+    "status_count": 9,
+    "error": "factory output generation failed",
+    "factory_result": {
+      "id": "7b2ac81945e9",
+      "status": "completed",
+      "started_at": 1781169397897,
+      "finished_at": 1781169417374,
+      "config": {
+        "base_url": "https://xunsuan.online",
+        "model": "gpt-5.5",
+        "concurrency": 3,
+        "request_timeout": 300,
+        "max_retries": 4,
+        "port": 8766,
+        "has_api_key": true
+      },
+      "totals": {
+        "topics": 1,
+        "completed": 0,
+        "failed": 1,
+        "running": 0
+      },
+      "tasks": [
+        {
+          "name": "cs2电竞管理系统",
+          "dir_name": "cs2电竞管理系统",
+          "status": "failed",
+          "database_status": "failed",
+          "backend_status": "failed",
+          "database_warnings": [],
+          "backend_warnings": [],
+          "errors": [
+            "backend: HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+            "database: HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}"
+          ],
+          "files": {
+            "prompt": "output\\cs2电竞管理系统\\prompt.txt",
+            "metadata": "output\\cs2电竞管理系统\\metadata.json"
+          }
+        }
+      ],
+      "events": [
+        {
+          "ts": 1781169397897,
+          "level": "info",
+          "message": "批量任务启动，并发数 3，主题数 1。",
+          "topic": null
+        },
+        {
+          "ts": 1781169397902,
+          "level": "info",
+          "message": "开始生成数据库与核心后端。",
+          "topic": "cs2电竞管理系统"
+        },
+        {
+          "ts": 1781169397902,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / database，第 1 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169397903,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / backend，第 1 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169398225,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / database 请求失败，1.7s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169398896,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / backend 请求失败，1.4s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169399966,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / database，第 2 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169400049,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / database 请求失败，2.6s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169400337,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / backend，第 2 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169400428,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / backend 请求失败，2.9s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169402670,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / database，第 3 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169402756,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / database 请求失败，4.8s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169403309,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / backend，第 3 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169403396,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / backend 请求失败，4.7s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169407593,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / database，第 4 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169407677,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / database 请求失败，8.6s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169408150,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / backend，第 4 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169408253,
+          "level": "warn",
+          "message": "cs2电竞管理系统 / backend 请求失败，8.7s 后重试：HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+          "topic": null
+        },
+        {
+          "ts": 1781169416244,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / database，第 5 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169416989,
+          "level": "info",
+          "message": "请求 API：cs2电竞管理系统 / backend，第 5 次。",
+          "topic": null
+        },
+        {
+          "ts": 1781169417373,
+          "level": "error",
+          "message": "生成完成但存在错误：2 个。",
+          "topic": "cs2电竞管理系统"
+        },
+        {
+          "ts": 1781169417374,
+          "level": "info",
+          "message": "批量任务结束：completed。",
+          "topic": null
+        }
+      ]
+    }
+  }
+}

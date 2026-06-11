@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "dormitory_management_system",
+  "feature_slug": "bed-allocation-rule",
+  "feature_index": 0,
+  "feature": "Bed allocation rule that filters available beds and respects room capacity.",
+  "stage": "planned",
+  "api_focus": "POST /api/dorm/assign-bed",
+  "frontend_page": "Bed allocation page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Students cannot be assigned to a full room.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Bed allocation page can call POST /api/dorm/assign-bed and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/dormitory_management_system/docs/bed-allocation-rule-smoke.json"
+}

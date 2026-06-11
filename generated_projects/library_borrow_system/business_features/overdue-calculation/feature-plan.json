@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "library_borrow_system",
+  "slug": "overdue-calculation",
+  "feature_index": 1,
+  "system_name": "Library Borrowing Management System",
+  "differentiation_goal": "Focus on catalog copies, borrowing, returning, renewing, overdue processing, and reservation queues.",
+  "feature": "Overdue calculation based on due date, overdue days, and fine amount.",
+  "frontend_page": "Overdue processing page",
+  "api_focus": "POST /api/borrow/{id}/renew",
+  "acceptance_check": "Returning a book can trigger the reservation queue.",
+  "business_flows": [
+    "Administrators maintain book catalogs, physical copies, readers, and borrowing rules.",
+    "Readers borrow, renew, and return books; the system calculates due dates and overdue status.",
+    "When no copy is available, readers reserve books and the system notifies the reservation queue."
+  ],
+  "thesis_angles": [
+    "Library borrowing rule design",
+    "Reservation queue management",
+    "Overdue processing model"
+  ],
+  "related_features": [
+    "Borrowing rule validation for maximum borrow count, loan period, and renewal limit.",
+    "Overdue calculation based on due date, overdue days, and fine amount.",
+    "Reservation queue sorted by reservation time and triggered when a copy is returned."
+  ],
+  "related_frontend_pages": [
+    "Catalog search page",
+    "Borrow-return desk",
+    "Reservation queue page",
+    "Overdue processing page"
+  ],
+  "related_api_focus": [
+    "POST /api/borrow/checkout",
+    "POST /api/borrow/{id}/renew",
+    "POST /api/borrow/{id}/return",
+    "GET /api/reservations/queue"
+  ],
+  "related_acceptance_checks": [
+    "Borrowing over the reader limit is rejected.",
+    "Returning a book can trigger the reservation queue.",
+    "Overdue records can be calculated and summarized."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781069130284
+}

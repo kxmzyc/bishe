@@ -1,0 +1,188 @@
+{
+  "started_at": 1781092228596,
+  "projects": {
+    "campus_forum_system": {
+      "project_slug": "campus_forum_system",
+      "started_at": 1781092228599,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\campus_forum_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\campus_forum_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228600
+    },
+    "campus_recruitment_system": {
+      "project_slug": "campus_recruitment_system",
+      "started_at": 1781092228602,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\campus_recruitment_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\campus_recruitment_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228602
+    },
+    "dormitory_management_system": {
+      "project_slug": "dormitory_management_system",
+      "started_at": 1781092228604,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\dormitory_management_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\dormitory_management_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228604
+    },
+    "hospital_appointment_system": {
+      "project_slug": "hospital_appointment_system",
+      "started_at": 1781092228605,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\hospital_appointment_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\hospital_appointment_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228606
+    },
+    "library_borrow_system": {
+      "project_slug": "library_borrow_system",
+      "started_at": 1781092228607,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\library_borrow_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\library_borrow_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228608
+    },
+    "lost_found_platform": {
+      "project_slug": "lost_found_platform",
+      "started_at": 1781092228609,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\lost_found_platform\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\lost_found_platform\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228610
+    },
+    "online_exam_system": {
+      "project_slug": "online_exam_system",
+      "started_at": 1781092228611,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\online_exam_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\online_exam_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228612
+    },
+    "student_score_system": {
+      "project_slug": "student_score_system",
+      "started_at": 1781092228613,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\student_score_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\student_score_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228615
+    },
+    "takeout_order_system": {
+      "project_slug": "takeout_order_system",
+      "started_at": 1781092228616,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\takeout_order_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\takeout_order_system\\frontend\\vite.config.ts",
+          "changed": false,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228616
+    },
+    "used_book_trade_system": {
+      "project_slug": "used_book_trade_system",
+      "started_at": 1781092228617,
+      "status": "success",
+      "checks": {
+        "request_ts": {
+          "path": "generated_projects\\used_book_trade_system\\frontend\\src\\api\\request.ts",
+          "changed": true,
+          "status": "success"
+        },
+        "vite_config": {
+          "path": "generated_projects\\used_book_trade_system\\frontend\\vite.config.ts",
+          "changed": true,
+          "status": "success"
+        }
+      },
+      "finished_at": 1781092228618
+    }
+  },
+  "finished_at": 1781092228619,
+  "success": 10,
+  "failed": 0
+}

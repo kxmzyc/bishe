@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的外卖点餐系统",
+  "topic": "基于Vue3和SpringBoot的外卖点餐系统",
   "system_name": "基于Vue3和Spring Boot的外卖点餐系统",
   "slug": "takeout_order_system",
   "backend_dir": "generated_projects\\takeout_order_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899406
+  "frontend_generated_at": 1781065894706,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781068902120,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "cart-merge-rule",
+        "feature": "Cart merge rule that combines identical dishes and blocks checkout when inventory is insufficient.",
+        "frontend_page": "Cart checkout page",
+        "api_focus": "POST /api/cart/items",
+        "acceptance_check": "Checkout is rejected when inventory is insufficient.",
+        "plan_dir": "generated_projects\\takeout_order_system\\business_features\\cart-merge-rule",
+        "generated_at": 1781068902109
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "order-state-machine",
+        "feature": "Order state machine: pending payment, paid, accepted, delivering, completed, cancelled.",
+        "frontend_page": "Merchant order desk",
+        "api_focus": "POST /api/orders/checkout",
+        "acceptance_check": "Orders can move through the full business state chain.",
+        "plan_dir": "generated_projects\\takeout_order_system\\business_features\\order-state-machine",
+        "generated_at": 1781068902113
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "merchant-dashboard",
+        "feature": "Merchant dashboard for daily order count, sales amount, and top-selling dishes.",
+        "frontend_page": "Merchant order desk",
+        "api_focus": "GET /api/stat/takeout-dashboard",
+        "acceptance_check": "Merchants can view daily operating statistics.",
+        "plan_dir": "generated_projects\\takeout_order_system\\business_features\\merchant-dashboard",
+        "generated_at": 1781068902117
+      }
+    ]
+  }
 }

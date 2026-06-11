@@ -1,0 +1,8 @@
+package com.bishefactory.generated.backend.service;
+
+import com.bishefactory.generated.backend.dto.InterviewSchedulingThatRejectsDuplicateTimeSlotsRequest;
+import com.bishefactory.generated.backend.dto.InterviewSchedulingThatRejectsDuplicateTimeSlotsResult;
+
+public interface InterviewSchedulingThatRejectsDuplicateTimeSlotsService {
+    InterviewSchedulingThatRejectsDuplicateTimeSlotsResult execute(InterviewSchedulingThatRejectsDuplicateTimeSlotsRequest request);
+}

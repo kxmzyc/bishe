@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "stage": "code_skeleton",
+  "project_slug": "online_exam_system",
+  "feature_slug": "paper-composition-validation",
+  "feature_index": 0,
+  "feature": "Paper composition validation for duplicate questions, question type quota, total score, and subject consistency.",
+  "api_focus": "POST /api/exam-paper/compose",
+  "frontend_page": "Paper composition workspace",
+  "acceptance_check": "A paper can be created only when total score and question rules are valid.",
+  "integration_mode": "template_only",
+  "generated_at": 1781065411857,
+  "files": [
+    "code-scaffold.json",
+    "README.md",
+    "backend/PaperCompositionValidationRequest.java",
+    "backend/PaperCompositionValidationResult.java",
+    "backend/PaperCompositionValidationService.java",
+    "backend/PaperCompositionValidationController.java",
+    "frontend/paper_composition_validation.ts",
+    "frontend/PaperCompositionValidationView.vue",
+    "frontend/route-snippet.ts",
+    "smoke/smoke-template.json"
+  ]
+}

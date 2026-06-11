@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "used_book_trade_system",
+  "feature_slug": "user-credit-score",
+  "feature_index": 2,
+  "feature": "User credit score based on completed trades, ratings, and breach count.",
+  "stage": "planned",
+  "api_focus": "GET /api/users/{id}/credit",
+  "frontend_page": "User credit page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Completed trades can create evaluations.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "User credit page can call GET /api/users/{id}/credit and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/used_book_trade_system/docs/user-credit-score-smoke.json"
+}

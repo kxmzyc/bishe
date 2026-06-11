@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的二手书交易系统",
+  "topic": "基于Vue3和SpringBoot的二手书交易系统",
   "system_name": "基于Vue3和Spring Boot的二手书交易系统",
   "slug": "used_book_trade_system",
   "backend_dir": "generated_projects\\used_book_trade_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899266
+  "frontend_generated_at": 1781065896496,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781069043626,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "bargaining-workflow",
+        "feature": "Bargaining workflow: buyer offer, seller accept or reject, final price written to order.",
+        "frontend_page": "Bargaining page",
+        "api_focus": "POST /api/books/{id}/offer",
+        "acceptance_check": "Accepting an offer creates or updates a trade order.",
+        "plan_dir": "generated_projects\\used_book_trade_system\\business_features\\bargaining-workflow",
+        "generated_at": 1781069043613
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "book-state-transitions",
+        "feature": "Book state transitions: on sale, locked, sold, removed.",
+        "frontend_page": "Used book market page",
+        "api_focus": "POST /api/offers/{id}/accept",
+        "acceptance_check": "Sold books cannot be ordered again.",
+        "plan_dir": "generated_projects\\used_book_trade_system\\business_features\\book-state-transitions",
+        "generated_at": 1781069043618
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "user-credit-score",
+        "feature": "User credit score based on completed trades, ratings, and breach count.",
+        "frontend_page": "User credit page",
+        "api_focus": "GET /api/users/{id}/credit",
+        "acceptance_check": "Completed trades can create evaluations.",
+        "plan_dir": "generated_projects\\used_book_trade_system\\business_features\\user-credit-score",
+        "generated_at": 1781069043623
+      }
+    ]
+  }
 }

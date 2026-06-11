@@ -3,31 +3,72 @@
     <aside class="sidebar">
       <div class="brand">
         <strong>基于Vue3和Spring Boot的宿舍管理系统</strong>
-        <span>Bishe Factory</span>
+        <span>Vue3 Admin Scaffold</span>
       </div>
       <nav>
-        <RouterLink to="/">工作台</RouterLink>
+        <RouterLink to="/">
+          <span>工作台</span>
+          <small>dashboard</small>
+        </RouterLink>
+        <RouterLink to="/sys-user">
+          <span>系统用户</span>
+          <small>sys_user</small>
+        </RouterLink>
+        <RouterLink to="/sys-role">
+          <span>系统角色</span>
+          <small>sys_role</small>
+        </RouterLink>
+        <RouterLink to="/sys-user-role">
+          <span>用户角色关联</span>
+          <small>sys_user_role</small>
+        </RouterLink>
+        <RouterLink to="/student">
+          <span>学生信息</span>
+          <small>student</small>
+        </RouterLink>
+        <RouterLink to="/dorm-building">
+          <span>宿舍楼</span>
+          <small>dorm_building</small>
+        </RouterLink>
+        <RouterLink to="/dorm-room">
+          <span>宿舍房间</span>
+          <small>dorm_room</small>
+        </RouterLink>
+        <RouterLink to="/dorm-bed">
+          <span>宿舍床位</span>
+          <small>dorm_bed</small>
+        </RouterLink>
+        <RouterLink to="/accommodation-record">
+          <span>住宿记录</span>
+          <small>accommodation_record</small>
+        </RouterLink>
+        <RouterLink to="/repair-order">
+          <span>报修工单</span>
+          <small>repair_order</small>
+        </RouterLink>
+        <RouterLink to="/visitor-record">
+          <span>访客登记</span>
+          <small>visitor_record</small>
+        </RouterLink>
+        <RouterLink to="/fee-bill">
+          <span>费用账单</span>
+          <small>fee_bill</small>
+        </RouterLink>
+        <RouterLink to="/notice">
+          <span>公告通知</span>
+          <small>notice</small>
+        </RouterLink>
       </nav>
     </aside>
     <section class="workspace">
       <header class="topbar">
-        <h1>基于Vue3和Spring Boot的宿舍管理系统</h1>
-        <el-tag type="success" effect="plain">Vue3 Skeleton</el-tag>
+        <div>
+          <p>Bishe Factory</p>
+          <h1>基于Vue3和Spring Boot的宿舍管理系统</h1>
+        </div>
+        <el-tag type="success" effect="plain">CRUD Ready</el-tag>
       </header>
       <RouterView />
-      <section class="schema-preview">
-        <h2>数据模块</h2>
-        <ul>
-        <li>系统用户表，存储管理员、宿管、学生等登录账号信息<span>sys_user</span></li>
-        <li>系统角色表，存储系统登录用户的角色定义<span>sys_role</span></li>
-        <li>用户角色关联表，用于实现一个用户拥有多个角色<span>sys_user_role</span></li>
-        <li>学生信息表，存储住宿学生的基础学籍信息<span>student</span></li>
-        <li>宿舍楼表，存储宿舍楼基础信息和负责宿管<span>dorm_building</span></li>
-        <li>宿舍房间表，存储每栋宿舍楼下的房间信息<span>dorm_room</span></li>
-        <li>宿舍床位表，存储房间内具体床位信息<span>dorm_bed</span></li>
-        <li>住宿记录表，记录学生入住、退宿和调宿历史<span>accommodation_record</span></li>
-        </ul>
-      </section>
     </section>
   </main>
 </template>

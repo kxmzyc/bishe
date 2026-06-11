@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "used_book_trade_system",
+  "feature_slug": "book-state-transitions",
+  "feature_index": 1,
+  "feature": "Book state transitions: on sale, locked, sold, removed.",
+  "stage": "planned",
+  "api_focus": "POST /api/offers/{id}/accept",
+  "frontend_page": "Used book market page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Sold books cannot be ordered again.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Used book market page can call POST /api/offers/{id}/accept and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/used_book_trade_system/docs/book-state-transitions-smoke.json"
+}

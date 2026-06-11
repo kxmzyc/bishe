@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "student_score_system",
+  "feature_slug": "score-review-workflow",
+  "feature_index": 0,
+  "feature": "Score review workflow: draft, pending review, approved, returned.",
+  "stage": "planned",
+  "api_focus": "GET /api/stat/score-warning",
+  "frontend_page": "Score review page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Unapproved scores are hidden from students.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Score review page can call GET /api/stat/score-warning and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/student_score_system/docs/score-review-workflow-smoke.json"
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "project_slug": "online_exam_system",
+  "feature_slug": "paper-composition-validation",
+  "stage": "code_skeleton",
+  "api_focus": "POST /api/exam-paper/compose",
+  "acceptance_check": "A paper can be created only when total score and question rules are valid.",
+  "cases": [
+    {
+      "name": "valid_request",
+      "expected": "accepted result after domain rules are implemented"
+    },
+    {
+      "name": "invalid_request",
+      "expected": "structured validation rejection"
+    },
+    {
+      "name": "frontend_request",
+      "expected": "feature page displays API result"
+    }
+  ]
+}

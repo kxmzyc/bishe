@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的校园招聘管理系统",
+  "topic": "基于Vue3和SpringBoot的校园招聘管理系统",
   "system_name": "基于Vue3和Spring Boot的校园招聘管理系统",
   "slug": "campus_recruitment_system",
   "backend_dir": "generated_projects\\campus_recruitment_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899522
+  "frontend_generated_at": 1781065899180,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781069214342,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "application-state-machine",
+        "feature": "Application state machine: submitted, screening, interviewing, accepted, rejected.",
+        "frontend_page": "Resume application page",
+        "api_focus": "POST /api/applications",
+        "acceptance_check": "Students can apply to active jobs.",
+        "plan_dir": "generated_projects\\campus_recruitment_system\\business_features\\application-state-machine",
+        "generated_at": 1781069214331
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "resume-match-score",
+        "feature": "Resume match score based on major, skills, target position, and academic record.",
+        "frontend_page": "Resume application page",
+        "api_focus": "GET /api/jobs/{id}/matches",
+        "acceptance_check": "Companies can screen applications and schedule interviews.",
+        "plan_dir": "generated_projects\\campus_recruitment_system\\business_features\\resume-match-score",
+        "generated_at": 1781069214336
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "interview-scheduling-that-rejects-duplicate-time-slots",
+        "feature": "Interview scheduling that rejects duplicate time slots for the same student.",
+        "frontend_page": "Interview scheduling page",
+        "api_focus": "POST /api/interviews/schedule",
+        "acceptance_check": "Conflicting interview time slots are rejected.",
+        "plan_dir": "generated_projects\\campus_recruitment_system\\business_features\\interview-scheduling-that-rejects-duplicate-time-slots",
+        "generated_at": 1781069214339
+      }
+    ]
+  }
 }

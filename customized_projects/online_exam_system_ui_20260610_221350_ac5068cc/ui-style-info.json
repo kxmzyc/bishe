@@ -1,0 +1,26 @@
+{
+  "customization_id": "online_exam_system_ui_20260610_221350_ac5068cc",
+  "source_project_slug": "online_exam_system",
+  "source_system_name": "基于Vue3和Spring Boot的在线考试系统",
+  "output_slug": "online_exam_system_ui_20260610_221350_ac5068cc",
+  "output_dir": "customized_projects\\online_exam_system_ui_20260610_221350_ac5068cc",
+  "project_name": "订单中心 UI 定制系统",
+  "theme_color": "#2563eb",
+  "layout_template": "split_workbench",
+  "login_template": "admin_terminal",
+  "layout_template_name": "Split Workbench",
+  "login_template_name": "Admin Terminal",
+  "created_at": "2026-06-10T22:13:50+08:00",
+  "changed_files": [
+    "frontend/src/App.vue",
+    "frontend/src/router/index.ts",
+    "frontend/src/styles/base.css",
+    "frontend/src/views/LoginView.vue",
+    "frontend\\index.html",
+    "frontend\\src\\App.vue",
+    "frontend\\src\\styles\\base.css",
+    "frontend\\src\\views\\DashboardView.vue",
+    "manifest.json"
+  ],
+  "text_replacements": 6
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bishe Factory Console</title>
+    <title>毕设工厂接单控制台</title>
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
@@ -12,53 +12,95 @@
         <div class="brand-block">
           <div class="mark">BF</div>
           <div>
-            <p class="eyebrow">LOCAL PIPELINE</p>
-            <h1>Bishe Factory</h1>
+            <p class="eyebrow">本地流水线</p>
+            <h1>毕设工厂</h1>
           </div>
         </div>
 
         <section class="panel dense">
-          <div class="panel-title">Runtime</div>
+          <div class="panel-title">运行配置</div>
           <dl class="runtime-grid">
             <div>
-              <dt>Model</dt>
+              <dt>模型</dt>
               <dd id="cfg-model">--</dd>
             </div>
             <div>
-              <dt>Base URL</dt>
+              <dt>接口地址</dt>
               <dd id="cfg-base">--</dd>
             </div>
             <div>
-              <dt>Concurrency</dt>
+              <dt>并发数</dt>
               <dd id="cfg-concurrency">--</dd>
             </div>
             <div>
-              <dt>API Key</dt>
+              <dt>密钥</dt>
               <dd id="cfg-key">--</dd>
             </div>
           </dl>
         </section>
 
+        <form id="api-config-form" class="panel api-config-form">
+          <div class="panel-title">API 接入配置</div>
+
+          <label>
+            <span>接口地址</span>
+            <input id="api-base-url" name="base_url" type="url" required placeholder="https://example.com" />
+          </label>
+
+          <label>
+            <span>模型名称</span>
+            <input id="api-model" name="model" type="text" required placeholder="例如：gpt-5.5" />
+          </label>
+
+          <label>
+            <span>API 密钥</span>
+            <input id="api-key" name="api_key" type="password" autocomplete="off" placeholder="留空表示不修改原密钥" />
+            <small id="api-key-hint">未配置</small>
+          </label>
+
+          <div class="api-config-grid">
+            <label>
+              <span>并发</span>
+              <input id="api-concurrency" name="concurrency" type="number" min="1" max="20" required />
+            </label>
+            <label>
+              <span>超时秒</span>
+              <input id="api-timeout" name="request_timeout" type="number" min="30" max="3600" required />
+            </label>
+            <label>
+              <span>重试</span>
+              <input id="api-retries" name="max_retries" type="number" min="0" max="10" required />
+            </label>
+            <label>
+              <span>端口</span>
+              <input id="api-port" name="port" type="number" min="1" max="65535" required />
+            </label>
+          </div>
+
+          <button id="api-config-submit" class="primary-btn alt" type="submit">保存 API 配置</button>
+          <p id="api-config-message" class="config-message">保存后会写入 .env，并刷新当前控制台引擎。</p>
+        </form>
+
         <section class="panel controls">
-          <button id="start-btn" class="primary-btn" type="button">Build Projects</button>
-          <button id="start-assets-btn" class="primary-btn alt" type="button">Build Assets</button>
-          <button id="stop-btn" class="ghost-btn" type="button">Stop Projects</button>
-          <button id="stop-assets-btn" class="ghost-btn" type="button">Stop Assets</button>
+          <button id="start-btn" class="primary-btn" type="button">生成项目</button>
+          <button id="start-assets-btn" class="primary-btn alt" type="button">生成组件</button>
+          <button id="stop-btn" class="ghost-btn" type="button">停止项目</button>
+          <button id="stop-assets-btn" class="ghost-btn" type="button">停止组件</button>
         </section>
 
         <section class="panel dense">
-          <div class="panel-title">Batch</div>
+          <div class="panel-title">批量进度</div>
           <div class="metric-stack">
             <div>
-              <span>Status</span>
+              <span>状态</span>
               <strong id="run-status">idle</strong>
             </div>
             <div>
-              <span>Completed</span>
+              <span>完成</span>
               <strong id="run-completed">0 / 10</strong>
             </div>
             <div>
-              <span>Failed</span>
+              <span>失败</span>
               <strong id="run-failed">0</strong>
             </div>
           </div>
@@ -69,56 +111,311 @@
       </aside>
 
       <main class="workspace">
-        <section class="top-strip">
-          <div>
-            <p class="eyebrow">GENERATION QUEUE</p>
-            <h2 id="queue-title">十题并发生产线</h2>
-          </div>
-          <div class="view-switch">
-            <button id="projects-view-btn" class="mini-btn active" type="button">Projects</button>
-            <button id="assets-view-btn" class="mini-btn" type="button">Assets</button>
-            <div class="status-chip" id="activity-chip">Waiting</div>
-          </div>
+        <section class="console-tabs" aria-label="控制台视图">
+          <button id="generation-tab-btn" class="tab-btn active" type="button">生成控制台</button>
+          <button id="order-export-tab-btn" class="tab-btn" type="button">接单/导出</button>
         </section>
 
-        <section class="topic-grid" id="topic-grid"></section>
-
-        <section class="lower-grid">
-          <div class="panel output-panel">
-            <div class="panel-header">
-              <div>
-                <p class="eyebrow">ARTIFACTS</p>
-                <h3>输出产物</h3>
-              </div>
-              <div class="view-switch compact">
-                <button id="project-output-btn" class="mini-btn active" type="button">Projects</button>
-                <button id="asset-output-btn" class="mini-btn" type="button">Assets</button>
-                <button id="refresh-output-btn" class="mini-btn" type="button">Refresh</button>
-              </div>
-            </div>
-            <div id="output-list" class="output-list"></div>
-          </div>
-
-          <div class="panel preview-panel">
-            <div class="panel-header">
-              <div>
-                <p class="eyebrow">PREVIEW</p>
-                <h3 id="preview-title">文件预览</h3>
-              </div>
-            </div>
-            <pre id="preview-box">选择一个输出文件查看内容。</pre>
-          </div>
-        </section>
-
-        <section class="panel log-panel">
-          <div class="panel-header">
+        <div id="generation-tab" class="tab-pane active">
+          <section class="top-strip">
             <div>
-              <p class="eyebrow">EVENT LOG</p>
-              <h3>运行日志</h3>
+              <p class="eyebrow">生成队列</p>
+              <h2 id="queue-title">十题并发生产线</h2>
             </div>
-          </div>
-          <div id="event-log" class="event-log"></div>
-        </section>
+            <div class="view-switch">
+              <button id="projects-view-btn" class="mini-btn active" type="button">项目</button>
+              <button id="assets-view-btn" class="mini-btn" type="button">组件</button>
+              <div class="status-chip" id="activity-chip">等待中</div>
+            </div>
+          </section>
+
+          <section class="topic-grid" id="topic-grid"></section>
+
+          <section class="lower-grid">
+            <div class="panel output-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">产物</p>
+                  <h3>输出产物</h3>
+                </div>
+                <div class="view-switch compact">
+                  <button id="project-output-btn" class="mini-btn active" type="button">项目</button>
+                  <button id="asset-output-btn" class="mini-btn" type="button">组件</button>
+                  <button id="refresh-output-btn" class="mini-btn" type="button">刷新</button>
+                </div>
+              </div>
+              <div id="output-list" class="output-list"></div>
+            </div>
+
+            <div class="panel preview-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">预览</p>
+                  <h3 id="preview-title">文件预览</h3>
+                </div>
+              </div>
+              <pre id="preview-box">选择一个输出文件查看内容。</pre>
+            </div>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">运行日志</p>
+                <h3>运行日志</h3>
+              </div>
+            </div>
+            <div id="event-log" class="event-log"></div>
+          </section>
+        </div>
+
+        <div id="order-export-tab" class="tab-pane">
+          <section class="top-strip export-hero">
+            <div>
+              <p class="eyebrow">订单交付</p>
+              <h2>接单/导出</h2>
+            </div>
+            <div class="status-chip" id="export-status-chip">待提交</div>
+          </section>
+
+          <section class="export-grid">
+            <form id="quick-export-form" class="panel export-form">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">快速导出</p>
+                  <h3>交付包信息</h3>
+                </div>
+              </div>
+
+              <label>
+                <span>项目</span>
+                <select id="export-project" name="project_slug" required></select>
+              </label>
+
+              <label>
+                <span>客户名称</span>
+                <input id="export-customer" name="customer_name" type="text" required placeholder="例如：张同学" />
+              </label>
+
+              <label>
+                <span>项目名称</span>
+                <input id="export-project-name" name="project_name" type="text" required placeholder="例如：在线考试管理系统" />
+              </label>
+
+              <label>
+                <span>联系方式</span>
+                <input id="export-contact" name="contact" type="text" placeholder="QQ / 微信 / 手机号" />
+              </label>
+
+              <label>
+                <span>交付备注</span>
+                <textarea id="export-notes" name="notes" rows="4" placeholder="运行环境、演示账号、交付范围等"></textarea>
+              </label>
+
+              <button id="quick-export-submit" class="primary-btn" type="submit">创建快速导出</button>
+            </form>
+
+            <section class="panel export-status-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">导出状态</p>
+                  <h3>导出状态</h3>
+                </div>
+              </div>
+              <div id="export-status" class="export-status">
+                <div class="status-row">
+                  <span>状态</span>
+                  <strong>等待提交</strong>
+                </div>
+                <div class="status-row">
+                  <span>产物</span>
+                  <strong>--</strong>
+                </div>
+                <a id="export-download-link" class="download-link hidden" href="#">下载 zip</a>
+              </div>
+            </section>
+          </section>
+
+          <section class="export-grid">
+            <form id="basic-customize-form" class="panel export-form">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">基础定制</p>
+                  <h3>基础信息替换</h3>
+                </div>
+              </div>
+
+              <label>
+                <span>源项目</span>
+                <select id="customize-project" name="project_slug" required></select>
+              </label>
+
+              <label>
+                <span>新项目名称</span>
+                <input id="customize-project-name" name="project_name" type="text" required placeholder="例如：智慧在线考试平台" />
+              </label>
+
+              <label>
+                <span>主题色</span>
+                <input id="customize-theme-color" name="theme_color" type="color" value="#0f766e" required />
+              </label>
+
+              <button id="basic-customize-submit" class="primary-btn alt" type="submit">创建定制目录</button>
+            </form>
+
+            <section class="panel export-status-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">定制结果</p>
+                  <h3>替换结果</h3>
+                </div>
+              </div>
+              <div id="customize-status" class="export-status">
+                <div class="status-row">
+                  <span>状态</span>
+                  <strong>等待提交</strong>
+                </div>
+                <div class="status-row">
+                  <span>目录</span>
+                  <strong>--</strong>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="export-grid">
+            <form id="ui-style-form" class="panel export-form">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">界面风格</p>
+                  <h3>界面风格定制</h3>
+                </div>
+              </div>
+
+              <label>
+                <span>源项目</span>
+                <select id="ui-style-project" name="project_slug" required></select>
+              </label>
+
+              <label>
+                <span>项目名称</span>
+                <input id="ui-style-project-name" name="project_name" type="text" placeholder="留空则使用源项目名称" />
+              </label>
+
+              <label>
+                <span>主题色</span>
+                <input id="ui-style-theme-color" name="theme_color" type="color" value="#2563eb" required />
+              </label>
+
+              <label>
+                <span>布局模板</span>
+                <select id="ui-layout-template" name="layout_template" required>
+                  <option value="sidebar_dense">左侧紧凑布局</option>
+                  <option value="top_nav">顶部导航布局</option>
+                  <option value="split_workbench">分栏工作台布局</option>
+                </select>
+              </label>
+
+              <label>
+                <span>登录页模板</span>
+                <select id="ui-login-template" name="login_template" required>
+                  <option value="clean_card">简洁卡片登录</option>
+                  <option value="split_brand">品牌分栏登录</option>
+                  <option value="admin_terminal">管理终端登录</option>
+                </select>
+              </label>
+
+              <button id="ui-style-submit" class="primary-btn" type="submit">创建界面定制目录</button>
+            </form>
+
+            <section class="panel export-status-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">风格结果</p>
+                  <h3>风格结果</h3>
+                </div>
+              </div>
+              <div id="ui-style-status" class="export-status">
+                <div class="status-row">
+                  <span>状态</span>
+                  <strong>等待提交</strong>
+                </div>
+                <div class="status-row">
+                  <span>目录</span>
+                  <strong>--</strong>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="panel pipeline-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">新项目流水线</p>
+                <h3>全新项目流水线</h3>
+              </div>
+            </div>
+
+            <form id="new-project-form" class="pipeline-form">
+              <section class="pipeline-step">
+                <strong>1</strong>
+                <label>
+                  <span>输入题目</span>
+                  <input id="pipeline-topic" name="topic" type="text" required placeholder="例如：基于Vue3和Spring Boot的社团活动管理系统" />
+                </label>
+              </section>
+
+              <section class="pipeline-step">
+                <strong>2</strong>
+                <label>
+                  <span>模板项目</span>
+                  <select id="pipeline-template" name="template_slug" required></select>
+                </label>
+              </section>
+
+              <section class="pipeline-step">
+                <strong>3</strong>
+                <label>
+                  <span>流水线模式</span>
+                  <select id="pipeline-mode" name="pipeline_mode" required>
+                    <option value="template_copy">模板快交付</option>
+                    <option value="real_generate">真实生成</option>
+                  </select>
+                </label>
+              </section>
+
+              <section class="pipeline-step action-step">
+                <strong>4</strong>
+                <button id="new-project-submit" class="primary-btn" type="submit">运行流水线</button>
+              </section>
+            </form>
+
+            <div id="pipeline-status-list" class="pipeline-status-list"></div>
+            <div id="pipeline-result" class="export-status pipeline-result"></div>
+          </section>
+
+          <section class="panel job-history-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">异步任务</p>
+                <h3>异步任务</h3>
+              </div>
+              <button id="refresh-jobs-btn" class="mini-btn" type="button">刷新</button>
+            </div>
+            <div id="job-list" class="job-list"></div>
+          </section>
+
+          <section class="panel order-history-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">交付验收</p>
+                <h3>订单历史与交付检查</h3>
+              </div>
+              <button id="refresh-orders-btn" class="mini-btn" type="button">刷新</button>
+            </div>
+            <div id="order-list" class="order-list"></div>
+          </section>
+        </div>
       </main>
     </div>
 

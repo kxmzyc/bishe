@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishefactory.generated.backend.mapper.ExamMapper">
+    <sql id="Base_Column_List">
+        id, exam_name, paper_id, subject_id, creator_id, start_time, end_time, duration_minutes, allow_submit_times, status, remark, create_time, update_time, is_deleted
+    </sql>
+</mapper>

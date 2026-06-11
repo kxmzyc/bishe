@@ -86,7 +86,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8080',
+        target: process.env.VITE_API_TARGET || 'http://127.0.0.1:8080',
         changeOrigin: true,
       },
     },
@@ -457,6 +457,7 @@ export default router
 
 def render_request_ts() -> str:
     return """import axios from 'axios'
+import { ElMessage } from 'element-plus'
 
 export const request = axios.create({
   baseURL: '/api',
@@ -465,7 +466,15 @@ export const request = axios.create({
 
 request.interceptors.response.use(
   response => response.data,
-  error => Promise.reject(error),
+  error => {
+    const message =
+      error?.response?.data?.message ||
+      error?.response?.data?.error ||
+      error?.message ||
+      'Request failed; check required fields or backend service.'
+    ElMessage.error(message)
+    return Promise.reject(error)
+  },
 )
 """
 
@@ -1051,7 +1060,7 @@ export const {const_name}Api = {{
 
 def scaffold_frontend(topic: str) -> dict[str, Any]:
     schema = load_schema(topic)
-    slug = slugify_system_name(str(schema["system_name"]))
+    slug = slugify_system_name(topic)
     project_dir = GENERATED_DIR / slug
     frontend_dir = project_dir / "frontend"
     if frontend_dir.exists():

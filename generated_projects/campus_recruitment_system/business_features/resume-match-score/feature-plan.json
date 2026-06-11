@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "campus_recruitment_system",
+  "slug": "resume-match-score",
+  "feature_index": 1,
+  "system_name": "Campus Recruitment Management System",
+  "differentiation_goal": "Focus on companies, jobs, resumes, applications, screening, interviews, and hiring decisions.",
+  "feature": "Resume match score based on major, skills, target position, and academic record.",
+  "frontend_page": "Resume application page",
+  "api_focus": "GET /api/jobs/{id}/matches",
+  "acceptance_check": "Companies can screen applications and schedule interviews.",
+  "business_flows": [
+    "Companies publish jobs with headcount, requirements, and application deadline.",
+    "Students maintain resumes and apply for jobs; the system records application state.",
+    "Companies screen resumes, schedule interviews, and issue acceptance or rejection results."
+  ],
+  "thesis_angles": [
+    "Campus recruitment application workflow",
+    "Resume matching score",
+    "Interview schedule conflict handling"
+  ],
+  "related_features": [
+    "Application state machine: submitted, screening, interviewing, accepted, rejected.",
+    "Resume match score based on major, skills, target position, and academic record.",
+    "Interview scheduling that rejects duplicate time slots for the same student."
+  ],
+  "related_frontend_pages": [
+    "Job marketplace page",
+    "Resume application page",
+    "Company screening desk",
+    "Interview scheduling page"
+  ],
+  "related_api_focus": [
+    "POST /api/applications",
+    "GET /api/jobs/{id}/matches",
+    "POST /api/interviews/schedule",
+    "POST /api/applications/{id}/decision"
+  ],
+  "related_acceptance_checks": [
+    "Students can apply to active jobs.",
+    "Companies can screen applications and schedule interviews.",
+    "Conflicting interview time slots are rejected."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781069214336
+}

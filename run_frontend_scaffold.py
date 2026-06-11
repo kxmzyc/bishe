@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 
 from bishe_factory.config import ROOT_DIR
 from bishe_factory.engine import OUTPUT_DIR
@@ -11,8 +10,7 @@ from bishe_factory.frontend_scaffold import scaffold_frontend
 def load_topics() -> list[str]:
     topics: list[str] = []
     for schema_path in sorted(OUTPUT_DIR.glob("*/schema.json")):
-        schema = json.loads(schema_path.read_text(encoding="utf-8-sig"))
-        topics.append(str(schema.get("system_name") or schema_path.parent.name))
+        topics.append(schema_path.parent.name)
     return topics
 
 

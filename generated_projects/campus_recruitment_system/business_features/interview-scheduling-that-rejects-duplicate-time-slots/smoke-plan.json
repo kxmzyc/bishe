@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "campus_recruitment_system",
+  "feature_slug": "interview-scheduling-that-rejects-duplicate-time-slots",
+  "feature_index": 2,
+  "feature": "Interview scheduling that rejects duplicate time slots for the same student.",
+  "stage": "planned",
+  "api_focus": "POST /api/interviews/schedule",
+  "frontend_page": "Interview scheduling page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Conflicting interview time slots are rejected.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Interview scheduling page can call POST /api/interviews/schedule and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/campus_recruitment_system/docs/interview-scheduling-that-rejects-duplicate-time-slots-smoke.json"
+}

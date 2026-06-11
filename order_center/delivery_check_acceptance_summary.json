@@ -1,0 +1,89 @@
+{
+  "status": "success",
+  "normal": {
+    "export_id": "20260611_172757_online_exam_system_213c04c6",
+    "order_id": "20260611_172757_quick_export_4ba5a3ff",
+    "zip_name": "20260611_172757_quick_export_4ba5a3ff.zip",
+    "check": {
+      "order_id": "20260611_172757_quick_export_4ba5a3ff",
+      "package_name": "online_exam_system_delivery",
+      "checked_from": "workspace",
+      "runnable": true,
+      "docs_complete": true,
+      "source_complete": true,
+      "status": "passed",
+      "status_label": "可交付",
+      "failure_reason": "",
+      "missing_docs": [],
+      "present_docs_count": 15,
+      "expected_docs_count": 15,
+      "missing_runtime": [],
+      "seed_files": [
+        "backend/src/main/resources/db/seed-data.sql"
+      ],
+      "build_status": {
+        "backend": "success",
+        "frontend": "success"
+      },
+      "key_files": {
+        "manifest": true,
+        "build_log": true,
+        "application_yml": true,
+        "init_sql": true,
+        "frontend_package": true
+      },
+      "download_url": "/api/orders/20260611_172757_quick_export_4ba5a3ff/download",
+      "zip_size": 181072,
+      "updated_at": "2026-06-11T17:27:57+08:00",
+      "order_status": "completed",
+      "kind": "quick_export",
+      "title": "Quick Export online_exam_system",
+      "project_name": "在线考试管理系统",
+      "customer_name": "交付验收脚本"
+    }
+  },
+  "failed": {
+    "order_id": "20260611_172757_delivery_check_failed_acceptance_9cd252c5",
+    "zip_name": "20260611_172757_delivery_check_failed_acceptance_9cd252c5.zip",
+    "check": {
+      "order_id": "20260611_172757_delivery_check_failed_acceptance_9cd252c5",
+      "package_name": "failed-20260611_172757",
+      "checked_from": "workspace",
+      "runnable": false,
+      "docs_complete": true,
+      "source_complete": false,
+      "status": "blocked",
+      "status_label": "需处理",
+      "failure_reason": "订单状态为 failed；backend/ 目录；backend/src/main/resources/application.yml；backend/src/main/resources/db/init-db.sql；frontend/ 目录",
+      "missing_docs": [],
+      "present_docs_count": 15,
+      "expected_docs_count": 15,
+      "missing_runtime": [
+        "backend/pom.xml",
+        "backend/src/main/resources/application.yml",
+        "backend/src/main/resources/db/init-db.sql",
+        "frontend/package.json"
+      ],
+      "seed_files": [],
+      "build_status": {
+        "backend": "missing",
+        "frontend": "missing"
+      },
+      "key_files": {
+        "manifest": false,
+        "build_log": false,
+        "application_yml": false,
+        "init_sql": false,
+        "frontend_package": false
+      },
+      "download_url": "/api/orders/20260611_172757_delivery_check_failed_acceptance_9cd252c5/download",
+      "zip_size": 13902,
+      "updated_at": "2026-06-11T17:27:57+08:00",
+      "order_status": "failed",
+      "kind": "delivery_check_failed_acceptance",
+      "title": "Delivery check failed package acceptance",
+      "project_name": "失败包验收样例",
+      "customer_name": ""
+    }
+  }
+}

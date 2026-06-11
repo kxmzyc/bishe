@@ -1,0 +1,10 @@
+{
+  "customization_id": "online_exam_system_basic_20260610_212538_f22e8bad",
+  "source_project_slug": "online_exam_system",
+  "source_system_name": "基于Vue3和Spring Boot的在线考试系统",
+  "output_slug": "online_exam_system_basic_20260610_212538_f22e8bad",
+  "output_dir": "customized_projects\\online_exam_system_basic_20260610_212538_f22e8bad",
+  "project_name": "智慧在线考试平台",
+  "theme_color": "#0f766e",
+  "created_at": "2026-06-10T21:25:38+08:00"
+}

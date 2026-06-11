@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "campus_recruitment_system",
+  "feature_slug": "application-state-machine",
+  "feature_index": 0,
+  "feature": "Application state machine: submitted, screening, interviewing, accepted, rejected.",
+  "stage": "planned",
+  "api_focus": "POST /api/applications",
+  "frontend_page": "Resume application page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Students can apply to active jobs.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Resume application page can call POST /api/applications and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/campus_recruitment_system/docs/application-state-machine-smoke.json"
+}

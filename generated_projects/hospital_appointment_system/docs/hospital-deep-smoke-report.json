@@ -1,0 +1,280 @@
+{
+  "project_slug": "hospital_appointment_system",
+  "started_at": 1781095457473,
+  "status": "success",
+  "checks": {
+    "database_import": {
+      "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+      "cwd": ".",
+      "started_at": 1781095457475,
+      "finished_at": 1781095457801,
+      "status": "success",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+      "sql_files": [
+        "generated_projects\\hospital_appointment_system\\backend\\src\\main\\resources\\db\\init-db.sql",
+        "generated_projects\\hospital_appointment_system\\backend\\src\\main\\resources\\db\\demo-seed.sql"
+      ]
+    },
+    "backend_start": {
+      "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+      "cwd": "generated_projects\\hospital_appointment_system\\backend",
+      "started_at": 1781095457802,
+      "pid": 52720,
+      "stdout_log": "generated_projects\\hospital_appointment_system\\docs\\hospital-deep-smoke-backend.out.log",
+      "stderr_log": "generated_projects\\hospital_appointment_system\\docs\\hospital-deep-smoke-backend.err.log",
+      "ready": true,
+      "ready_at": 1781095464342,
+      "status": "success"
+    },
+    "http_calls": {
+      "availability": {
+        "status": "success",
+        "started_at": 1781095464342,
+        "finished_at": 1781095464584,
+        "method": "GET",
+        "url": "http://127.0.0.1:18092/api/appointments/available?doctorId=900001&date=2026-06-11",
+        "http_status": 200,
+        "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"doctor-schedule-conflict-validation\",\"apiFocus\":\"GET /api/appointments/available\",\"acceptanceCheck\":\"Doctor schedules cannot overlap.\",\"handledAt\":\"2026-06-10T20:44:24.40208\",\"data\":{\"availableSlots\":[{\"scheduleId\":900001,\"slotId\":900002,\"doctorId\":900001,\"departmentId\":900001,\"workDate\":\"2026-06-11\",\"slotNo\":2,\"startTime\":\"09:15\",\"endTime\":\"09:30\",\"quota\":1,\"bookedCount\":0,\"availableCount\":1,\"remainingQuota\":19}],\"availableCount\":1},\"errors\":[],\"warnings\":[]}}",
+        "json": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "accepted": true,
+            "projectSlug": "hospital_appointment_system",
+            "featureSlug": "doctor-schedule-conflict-validation",
+            "apiFocus": "GET /api/appointments/available",
+            "acceptanceCheck": "Doctor schedules cannot overlap.",
+            "handledAt": "2026-06-10T20:44:24.40208",
+            "data": {
+              "availableSlots": [
+                {
+                  "scheduleId": 900001,
+                  "slotId": 900002,
+                  "doctorId": 900001,
+                  "departmentId": 900001,
+                  "workDate": "2026-06-11",
+                  "slotNo": 2,
+                  "startTime": "09:15",
+                  "endTime": "09:30",
+                  "quota": 1,
+                  "bookedCount": 0,
+                  "availableCount": 1,
+                  "remainingQuota": 19
+                }
+              ],
+              "availableCount": 1
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "full_slot_reject": {
+        "status": "success",
+        "started_at": 1781095464584,
+        "finished_at": 1781095464611,
+        "method": "POST",
+        "url": "http://127.0.0.1:18092/api/schedules",
+        "http_status": 200,
+        "body": "{\"code\":500,\"message\":\"Slot is full or unavailable.\",\"data\":null}",
+        "json": {
+          "code": 500,
+          "message": "Slot is full or unavailable.",
+          "data": null
+        }
+      },
+      "first_booking": {
+        "status": "success",
+        "started_at": 1781095464611,
+        "finished_at": 1781095464637,
+        "method": "POST",
+        "url": "http://127.0.0.1:18092/api/schedules",
+        "http_status": 200,
+        "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-inventory-control\",\"apiFocus\":\"POST /api/schedules\",\"acceptanceCheck\":\"Booking is rejected when appointment slots are full.\",\"handledAt\":\"2026-06-10T20:44:24.6243383\",\"data\":{\"appointmentId\":900002,\"appointmentNo\":\"HOSP20260610204424632\",\"slotBefore\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1},\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":1,\"slotStatus\":2,\"remainingQuota\":18,\"scheduleStatus\":1},\"inventoryOccupied\":true},\"errors\":[],\"warnings\":[]}}",
+        "json": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "accepted": true,
+            "projectSlug": "hospital_appointment_system",
+            "featureSlug": "appointment-inventory-control",
+            "apiFocus": "POST /api/schedules",
+            "acceptanceCheck": "Booking is rejected when appointment slots are full.",
+            "handledAt": "2026-06-10T20:44:24.6243383",
+            "data": {
+              "appointmentId": 900002,
+              "appointmentNo": "HOSP20260610204424632",
+              "slotBefore": {
+                "slotId": 900002,
+                "scheduleId": 900001,
+                "quota": 1,
+                "bookedCount": 0,
+                "slotStatus": 1,
+                "remainingQuota": 19,
+                "scheduleStatus": 1
+              },
+              "slotAfter": {
+                "slotId": 900002,
+                "scheduleId": 900001,
+                "quota": 1,
+                "bookedCount": 1,
+                "slotStatus": 2,
+                "remainingQuota": 18,
+                "scheduleStatus": 1
+              },
+              "inventoryOccupied": true
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "cancel": {
+        "status": "success",
+        "started_at": 1781095464643,
+        "finished_at": 1781095464651,
+        "method": "POST",
+        "url": "http://127.0.0.1:18092/api/appointment/900002/cancel",
+        "http_status": 200,
+        "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-cancel-release\",\"apiFocus\":\"POST /api/appointment/{id}/cancel\",\"acceptanceCheck\":\"Cancelling an active appointment releases slot inventory.\",\"handledAt\":\"2026-06-10T20:44:24.6464005\",\"data\":{\"appointmentId\":900002,\"released\":true,\"reason\":\"deep smoke release verification\",\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1}},\"errors\":[],\"warnings\":[]}}",
+        "json": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "accepted": true,
+            "projectSlug": "hospital_appointment_system",
+            "featureSlug": "appointment-cancel-release",
+            "apiFocus": "POST /api/appointment/{id}/cancel",
+            "acceptanceCheck": "Cancelling an active appointment releases slot inventory.",
+            "handledAt": "2026-06-10T20:44:24.6464005",
+            "data": {
+              "appointmentId": 900002,
+              "released": true,
+              "reason": "deep smoke release verification",
+              "slotAfter": {
+                "slotId": 900002,
+                "scheduleId": 900001,
+                "quota": 1,
+                "bookedCount": 0,
+                "slotStatus": 1,
+                "remainingQuota": 19,
+                "scheduleStatus": 1
+              }
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "second_booking": {
+        "status": "success",
+        "started_at": 1781095464652,
+        "finished_at": 1781095464676,
+        "method": "POST",
+        "url": "http://127.0.0.1:18092/api/schedules",
+        "http_status": 200,
+        "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-inventory-control\",\"apiFocus\":\"POST /api/schedules\",\"acceptanceCheck\":\"Booking is rejected when appointment slots are full.\",\"handledAt\":\"2026-06-10T20:44:24.6700913\",\"data\":{\"appointmentId\":900003,\"appointmentNo\":\"HOSP20260610204424672\",\"slotBefore\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1},\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":1,\"slotStatus\":2,\"remainingQuota\":18,\"scheduleStatus\":1},\"inventoryOccupied\":true},\"errors\":[],\"warnings\":[]}}",
+        "json": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "accepted": true,
+            "projectSlug": "hospital_appointment_system",
+            "featureSlug": "appointment-inventory-control",
+            "apiFocus": "POST /api/schedules",
+            "acceptanceCheck": "Booking is rejected when appointment slots are full.",
+            "handledAt": "2026-06-10T20:44:24.6700913",
+            "data": {
+              "appointmentId": 900003,
+              "appointmentNo": "HOSP20260610204424672",
+              "slotBefore": {
+                "slotId": 900002,
+                "scheduleId": 900001,
+                "quota": 1,
+                "bookedCount": 0,
+                "slotStatus": 1,
+                "remainingQuota": 19,
+                "scheduleStatus": 1
+              },
+              "slotAfter": {
+                "slotId": 900002,
+                "scheduleId": 900001,
+                "quota": 1,
+                "bookedCount": 1,
+                "slotStatus": 2,
+                "remainingQuota": 18,
+                "scheduleStatus": 1
+              },
+              "inventoryOccupied": true
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "check_in": {
+        "status": "success",
+        "started_at": 1781095464676,
+        "finished_at": 1781095464683,
+        "method": "POST",
+        "url": "http://127.0.0.1:18092/api/appointments/900001/check-in",
+        "http_status": 200,
+        "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"visit-queue-ordered\",\"apiFocus\":\"POST /api/appointments/{id}/check-in\",\"acceptanceCheck\":\"Checked-in appointments enter the visit queue.\",\"handledAt\":\"2026-06-10T20:44:24.6783142\",\"data\":{\"appointmentId\":900001,\"queueNo\":1,\"queue\":[{\"appointmentId\":900001,\"appointmentNo\":\"APPT202606100001\",\"patientId\":900001,\"scheduleId\":900001,\"slotId\":900001,\"visitDate\":\"2026-06-11\",\"visitStartTime\":\"09:00\",\"visitEndTime\":\"09:15\",\"queueNo\":1}]},\"errors\":[],\"warnings\":[]}}",
+        "json": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "accepted": true,
+            "projectSlug": "hospital_appointment_system",
+            "featureSlug": "visit-queue-ordered",
+            "apiFocus": "POST /api/appointments/{id}/check-in",
+            "acceptanceCheck": "Checked-in appointments enter the visit queue.",
+            "handledAt": "2026-06-10T20:44:24.6783142",
+            "data": {
+              "appointmentId": 900001,
+              "queueNo": 1,
+              "queue": [
+                {
+                  "appointmentId": 900001,
+                  "appointmentNo": "APPT202606100001",
+                  "patientId": 900001,
+                  "scheduleId": 900001,
+                  "slotId": 900001,
+                  "visitDate": "2026-06-11",
+                  "visitStartTime": "09:00",
+                  "visitEndTime": "09:15",
+                  "queueNo": 1
+                }
+              ]
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      }
+    },
+    "backend_stop": {
+      "stopped_at": 1781095464685,
+      "returncode": 1,
+      "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:44:22.567+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 50036 (G:\\claudeproject\\bishe\\generated_projects\\hospital_appointment_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\hospital_appointment_system\\backend)\n2026-06-10T20:44:22.569+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:44:23.476+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18092 (http)\n2026-06-10T20:44:23.486+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:44:23.486+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:44:23.541+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:44:23.542+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 926 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:44:24.310+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18092 (http) with context path ''\n2026-06-10T20:44:24.317+08:00  INFO 50036 --- [hospital_appointment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.103 seconds (process running for 2.399)\n2026-06-10T20:44:24.378+08:00  INFO 50036 --- [hospital_appointment_system-backend] [io-18092-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:44:24.378+08:00  INFO 50036 --- [hospital_appointment_system-backend] [io-18092-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:44:24.379+08:00  INFO 50036 --- [hospital_appointment_system-backend] [io-18092-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:44:24.407+08:00  INFO 50036 --- [hospital_appointment_system-backend] [io-18092-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:44:24.508+08:00  INFO 50036 --- [hospital_appointment_system-backend] [io-18092-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4b1c9336\n2026-06-10T20:44:24.509+08:00  INFO 50036 --- [hospital_appointment_system-backend] [io-18092-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+      "stderr_tail": ""
+    }
+  },
+  "acceptance": {
+    "available_slot_query_passed": true,
+    "full_slot_rejected": true,
+    "booking_occupied_inventory": true,
+    "cancel_released_inventory": true,
+    "rebook_after_release": true,
+    "checkin_entered_queue": true
+  },
+  "evidence_files": {
+    "appointment_inventory": "generated_projects\\hospital_appointment_system\\docs\\appointment-inventory-smoke.json",
+    "appointment_cancel_release": "generated_projects\\hospital_appointment_system\\docs\\appointment-cancel-release-smoke.json",
+    "visit_queue": "generated_projects\\hospital_appointment_system\\docs\\visit-queue-smoke.json",
+    "doctor_schedule_availability": "generated_projects\\hospital_appointment_system\\docs\\doctor-schedule-availability-smoke.json"
+  },
+  "finished_at": 1781095464860
+}

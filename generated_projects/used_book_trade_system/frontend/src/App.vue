@@ -3,31 +3,68 @@
     <aside class="sidebar">
       <div class="brand">
         <strong>基于Vue3和Spring Boot的二手书交易系统</strong>
-        <span>Bishe Factory</span>
+        <span>Vue3 Admin Scaffold</span>
       </div>
       <nav>
-        <RouterLink to="/">工作台</RouterLink>
+        <RouterLink to="/">
+          <span>工作台</span>
+          <small>dashboard</small>
+        </RouterLink>
+        <RouterLink to="/sys-user">
+          <span>系统用户</span>
+          <small>sys_user</small>
+        </RouterLink>
+        <RouterLink to="/user-address">
+          <span>用户收货地址</span>
+          <small>user_address</small>
+        </RouterLink>
+        <RouterLink to="/book-category">
+          <span>图书分类</span>
+          <small>book_category</small>
+        </RouterLink>
+        <RouterLink to="/book">
+          <span>二手书商品</span>
+          <small>book</small>
+        </RouterLink>
+        <RouterLink to="/book-image">
+          <span>图书图片</span>
+          <small>book_image</small>
+        </RouterLink>
+        <RouterLink to="/favorite">
+          <span>图书收藏</span>
+          <small>favorite</small>
+        </RouterLink>
+        <RouterLink to="/cart-item">
+          <span>购物车明细</span>
+          <small>cart_item</small>
+        </RouterLink>
+        <RouterLink to="/trade-order">
+          <span>交易订单</span>
+          <small>trade_order</small>
+        </RouterLink>
+        <RouterLink to="/order-item">
+          <span>订单明细</span>
+          <small>order_item</small>
+        </RouterLink>
+        <RouterLink to="/payment-record">
+          <span>支付记录</span>
+          <small>payment_record</small>
+        </RouterLink>
+        <RouterLink to="/review">
+          <span>交易评价</span>
+          <small>review</small>
+        </RouterLink>
       </nav>
     </aside>
     <section class="workspace">
       <header class="topbar">
-        <h1>基于Vue3和Spring Boot的二手书交易系统</h1>
-        <el-tag type="success" effect="plain">Vue3 Skeleton</el-tag>
+        <div>
+          <p>Bishe Factory</p>
+          <h1>基于Vue3和Spring Boot的二手书交易系统</h1>
+        </div>
+        <el-tag type="success" effect="plain">CRUD Ready</el-tag>
       </header>
       <RouterView />
-      <section class="schema-preview">
-        <h2>数据模块</h2>
-        <ul>
-        <li>系统用户表，存储买家、卖家和管理员的基础账号信息<span>sys_user</span></li>
-        <li>用户收货地址表，存储用户下单时可选择的配送地址<span>user_address</span></li>
-        <li>图书分类表，支持一级和二级分类，用于二手书检索和发布归类<span>book_category</span></li>
-        <li>二手书商品表，存储用户发布出售的图书基础信息和交易状态<span>book</span></li>
-        <li>图书图片表，存储二手书封面和详情实拍图片<span>book_image</span></li>
-        <li>图书收藏表，记录用户关注或收藏的二手书<span>favorite</span></li>
-        <li>购物车明细表，存储用户临时选择但尚未下单的二手书<span>cart_item</span></li>
-        <li>交易订单表，记录买家向卖家购买二手书形成的订单主信息<span>trade_order</span></li>
-        </ul>
-      </section>
     </section>
   </main>
 </template>

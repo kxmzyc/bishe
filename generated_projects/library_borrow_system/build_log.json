@@ -9,5 +9,103 @@
     "returncode": 0,
     "stdout": "",
     "stderr": ""
+  },
+  "full_pipeline_remaining_v0": {
+    "project_slug": "library_borrow_system",
+    "status": "success",
+    "started_at": 1781069111773,
+    "steps": {
+      "npm_install": {
+        "command": "npm.cmd install --registry=https://registry.npmmirror.com",
+        "cwd": "generated_projects\\library_borrow_system\\frontend",
+        "started_at": 1781069111773,
+        "status": "success",
+        "finished_at": 1781069113152,
+        "returncode": 0,
+        "stdout": "\nup to date in 1s\n\n16 packages are looking for funding\n  run `npm fund` for details\n",
+        "stderr": ""
+      },
+      "frontend_build_before_codegen": {
+        "command": "npm.cmd run build",
+        "cwd": "generated_projects\\library_borrow_system\\frontend",
+        "started_at": 1781069113153,
+        "status": "success",
+        "finished_at": 1781069129674,
+        "returncode": 0,
+        "stdout": "\n> library_borrow_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-BgLP4xVS.js   \u001b[39m\u001b[1m\u001b[33m1,157.76 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 370.00 kB\u001b[22m\n\u001b[32m✓ built in 11.11s\u001b[39m\n",
+        "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+      },
+      "business_feature_plan": {
+        "command": "C:\\Users\\kxm\\AppData\\Local\\Programs\\Python\\Python313\\python.exe run_business_feature_scaffold.py library_borrow_system --all",
+        "cwd": ".",
+        "started_at": 1781069129676,
+        "status": "success",
+        "finished_at": 1781069130340,
+        "returncode": 0,
+        "stdout": "[1/3] library_borrow_system feature[0] borrowing-rule-validation: generated_projects\\library_borrow_system\\business_features\\borrowing-rule-validation\n[2/3] library_borrow_system feature[1] overdue-calculation: generated_projects\\library_borrow_system\\business_features\\overdue-calculation\n[3/3] library_borrow_system feature[2] reservation-queue-sorted: generated_projects\\library_borrow_system\\business_features\\reservation-queue-sorted\n",
+        "stderr": ""
+      },
+      "business_feature_codegen": {
+        "command": "C:\\Users\\kxm\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m bishe_factory.business_feature_codegen library_borrow_system",
+        "cwd": ".",
+        "started_at": 1781069130342,
+        "status": "success",
+        "finished_at": 1781069131191,
+        "returncode": 0,
+        "stdout": "{\n  \"generated\": [\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\BorrowingRuleValidationRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\BorrowingRuleValidationResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\BorrowingRuleValidationService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\BorrowingRuleValidationServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\BorrowingRuleValidationController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\frontend\\\\src\\\\api\\\\modules\\\\borrowing_rule_validation.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\frontend\\\\src\\\\views\\\\BorrowingRuleValidationView.vue\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\OverdueCalculationRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\OverdueCalculationResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\OverdueCalculationService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\OverdueCalculationServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\OverdueCalculationController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\frontend\\\\src\\\\api\\\\modules\\\\overdue_calculation.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\frontend\\\\src\\\\views\\\\OverdueCalculationView.vue\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\ReservationQueueSortedRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\ReservationQueueSortedResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\ReservationQueueSortedService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\ReservationQueueSortedServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\ReservationQueueSortedController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\frontend\\\\src\\\\api\\\\modules\\\\reservation_queue_sorted.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\library_borrow_system\\\\frontend\\\\src\\\\views\\\\ReservationQueueSortedView.vue\"\n  ]\n}\n",
+        "stderr": ""
+      },
+      "backend_compile_after_codegen": {
+        "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd clean compile -q",
+        "cwd": "generated_projects\\library_borrow_system\\backend",
+        "started_at": 1781069131200,
+        "status": "success",
+        "finished_at": 1781069138150,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "frontend_build_after_codegen": {
+        "command": "npm.cmd run build",
+        "cwd": "generated_projects\\library_borrow_system\\frontend",
+        "started_at": 1781069138152,
+        "status": "success",
+        "finished_at": 1781069154526,
+        "returncode": 0,
+        "stdout": "\n> library_borrow_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-BgLP4xVS.js   \u001b[39m\u001b[1m\u001b[33m1,157.76 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 370.00 kB\u001b[22m\n\u001b[32m✓ built in 10.04s\u001b[39m\n",
+        "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+      }
+    },
+    "updated_at": 1781069154526,
+    "finished_at": 1781069154528
+  },
+  "delivery_hardening": {
+    "project_slug": "library_borrow_system",
+    "started_at": 1781092228607,
+    "status": "success",
+    "checks": {
+      "request_ts": {
+        "path": "generated_projects\\library_borrow_system\\frontend\\src\\api\\request.ts",
+        "changed": true,
+        "status": "success"
+      },
+      "vite_config": {
+        "path": "generated_projects\\library_borrow_system\\frontend\\vite.config.ts",
+        "changed": true,
+        "status": "success"
+      }
+    },
+    "finished_at": 1781092228608
+  },
+  "delivery_frontend_build": {
+    "project_slug": "library_borrow_system",
+    "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+    "cwd": "generated_projects\\library_borrow_system\\frontend",
+    "started_at": 1781092349904,
+    "status": "success",
+    "finished_at": 1781092363369,
+    "returncode": 0,
+    "stdout": "\n> library_borrow_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-DiHutgYi.js   \u001b[39m\u001b[1m\u001b[33m1,158.05 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 370.09 kB\u001b[22m\n\u001b[32m✓ built in 8.24s\u001b[39m\n",
+    "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
   }
 }

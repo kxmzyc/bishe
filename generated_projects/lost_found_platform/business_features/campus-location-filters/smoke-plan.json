@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "lost_found_platform",
+  "feature_slug": "campus-location-filters",
+  "feature_index": 2,
+  "feature": "Campus location filters for teaching buildings, dormitories, dining halls, and sports areas.",
+  "stage": "planned",
+  "api_focus": "GET /api/location/tree",
+  "frontend_page": "Location filter page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Records can be searched by category and campus location.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Location filter page can call GET /api/location/tree and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/lost_found_platform/docs/campus-location-filters-smoke.json"
+}

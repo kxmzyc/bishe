@@ -1,0 +1,84 @@
+{
+  "topic": "订单中心基础定制系统",
+  "system_name": "订单中心基础定制系统",
+  "slug": "online_exam_system",
+  "backend_dir": "customized_projects\\online_exam_system_basic_20260610_221350_05cb0ae6\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780997568153,
+  "frontend_dir": "customized_projects\\online_exam_system_basic_20260610_221350_05cb0ae6\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1781002506272,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781016968630,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "paper-composition-validation",
+        "feature": "Paper composition validation for duplicate questions, question type quota, total score, and subject consistency.",
+        "frontend_page": "Paper composition workspace",
+        "api_focus": "POST /api/exam-paper/compose",
+        "acceptance_check": "A paper can be created only when total score and question rules are valid.",
+        "plan_dir": "generated_projects\\online_exam_system\\business_features\\paper-composition-validation",
+        "generated_at": 1781016968618
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "exam-lifecycle-states",
+        "feature": "Exam lifecycle states: draft, published, active, ended, archived.",
+        "frontend_page": "Exam publishing wizard",
+        "api_focus": "POST /api/exam/publish",
+        "acceptance_check": "An exam can be published only for valid target students and time windows.",
+        "plan_dir": "generated_projects\\online_exam_system\\business_features\\exam-lifecycle-states",
+        "generated_at": 1781016968623
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "score-dashboard",
+        "feature": "Score dashboard by subject, class, student, average score, highest score, and pass rate.",
+        "frontend_page": "Score analysis page",
+        "api_focus": "GET /api/stat/exam-score",
+        "acceptance_check": "Submitted answers create score records and score statistics.",
+        "plan_dir": "generated_projects\\online_exam_system\\business_features\\score-dashboard",
+        "generated_at": 1781016968627
+      }
+    ]
+  },
+  "business_feature_code_scaffold": {
+    "stage": "code_skeleton",
+    "source": "business_features/*/feature-plan.json",
+    "generated_at": 1781065411863,
+    "features": [
+      {
+        "stage": "code_skeleton",
+        "feature_index": 0,
+        "slug": "paper-composition-validation",
+        "api_focus": "POST /api/exam-paper/compose",
+        "frontend_page": "Paper composition workspace",
+        "code_dir": "generated_projects\\online_exam_system\\business_features\\paper-composition-validation\\code_scaffold",
+        "generated_at": 1781065411863
+      }
+    ]
+  },
+  "customized_slug": "online_exam_system_basic_20260610_221350_05cb0ae6",
+  "customization": {
+    "customization_id": "online_exam_system_basic_20260610_221350_05cb0ae6",
+    "source_project_slug": "online_exam_system",
+    "project_name": "订单中心基础定制系统",
+    "theme_color": "#0f766e",
+    "created_at": "2026-06-10T22:13:50+08:00"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的学生成绩管理系统",
+  "topic": "基于Vue3和SpringBoot的学生成绩管理系统",
   "system_name": "基于Vue3和Spring Boot的学生成绩管理系统",
   "slug": "student_score_system",
   "backend_dir": "generated_projects\\student_score_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899438
+  "frontend_generated_at": 1781065898498,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781069172960,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "score-review-workflow",
+        "feature": "Score review workflow: draft, pending review, approved, returned.",
+        "frontend_page": "Score review page",
+        "api_focus": "GET /api/stat/score-warning",
+        "acceptance_check": "Unapproved scores are hidden from students.",
+        "plan_dir": "generated_projects\\student_score_system\\business_features\\score-review-workflow",
+        "generated_at": 1781069172938
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "gpa-conversion",
+        "feature": "GPA conversion based on score range and course credit.",
+        "frontend_page": "GPA ranking page",
+        "api_focus": "GET /api/stat/gpa",
+        "acceptance_check": "GPA and class ranking can be calculated.",
+        "plan_dir": "generated_projects\\student_score_system\\business_features\\gpa-conversion",
+        "generated_at": 1781069172946
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "academic-warning",
+        "feature": "Academic warning for low score threshold or excessive failed courses.",
+        "frontend_page": "Academic warning page",
+        "api_focus": "GET /api/stat/score-warning",
+        "acceptance_check": "Low-score students appear in the warning list.",
+        "plan_dir": "generated_projects\\student_score_system\\business_features\\academic-warning",
+        "generated_at": 1781069172953
+      }
+    ]
+  }
 }

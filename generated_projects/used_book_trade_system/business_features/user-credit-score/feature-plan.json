@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "used_book_trade_system",
+  "slug": "user-credit-score",
+  "feature_index": 2,
+  "system_name": "Used Book Trading System",
+  "differentiation_goal": "Focus on book listing, bargaining, order confirmation, offline handover, and user credit evaluation.",
+  "feature": "User credit score based on completed trades, ratings, and breach count.",
+  "frontend_page": "User credit page",
+  "api_focus": "GET /api/users/{id}/credit",
+  "acceptance_check": "Completed trades can create evaluations.",
+  "business_flows": [
+    "Sellers publish books with condition, price, course usage, and handover location.",
+    "Buyers search books, make bargain offers, or place direct orders.",
+    "Both sides confirm offline handover and submit mutual evaluations."
+  ],
+  "thesis_angles": [
+    "Campus used-book trading workflow",
+    "Bargaining mechanism design",
+    "Trade credit evaluation model"
+  ],
+  "related_features": [
+    "Bargaining workflow: buyer offer, seller accept or reject, final price written to order.",
+    "Book state transitions: on sale, locked, sold, removed.",
+    "User credit score based on completed trades, ratings, and breach count."
+  ],
+  "related_frontend_pages": [
+    "Used book market page",
+    "Bargaining page",
+    "Order confirmation page",
+    "User credit page"
+  ],
+  "related_api_focus": [
+    "POST /api/books/{id}/offer",
+    "POST /api/offers/{id}/accept",
+    "POST /api/trade-orders/{id}/confirm",
+    "GET /api/users/{id}/credit"
+  ],
+  "related_acceptance_checks": [
+    "Accepting an offer creates or updates a trade order.",
+    "Sold books cannot be ordered again.",
+    "Completed trades can create evaluations."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781069043623
+}

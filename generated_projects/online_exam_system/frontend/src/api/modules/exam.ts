@@ -18,4 +18,7 @@ export const examApi = {
   remove(id: number | string) {
     return request.delete(`${baseUrl}/${id}`)
   },
+  publish(data: Record<string, unknown>) {
+    return request.post(`${baseUrl}/publish`, data)
+  },
 }

@@ -1,0 +1,141 @@
+{
+  "project_slug": "hospital_appointment_system",
+  "feature": "appointment cancel release",
+  "generated_at": 1781095464684,
+  "acceptance": {
+    "booking_occupied_inventory": true,
+    "cancel_released_inventory": true,
+    "rebook_after_release": true
+  },
+  "calls": {
+    "first_booking": {
+      "status": "success",
+      "started_at": 1781095464611,
+      "finished_at": 1781095464637,
+      "method": "POST",
+      "url": "http://127.0.0.1:18092/api/schedules",
+      "http_status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-inventory-control\",\"apiFocus\":\"POST /api/schedules\",\"acceptanceCheck\":\"Booking is rejected when appointment slots are full.\",\"handledAt\":\"2026-06-10T20:44:24.6243383\",\"data\":{\"appointmentId\":900002,\"appointmentNo\":\"HOSP20260610204424632\",\"slotBefore\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1},\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":1,\"slotStatus\":2,\"remainingQuota\":18,\"scheduleStatus\":1},\"inventoryOccupied\":true},\"errors\":[],\"warnings\":[]}}",
+      "json": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "accepted": true,
+          "projectSlug": "hospital_appointment_system",
+          "featureSlug": "appointment-inventory-control",
+          "apiFocus": "POST /api/schedules",
+          "acceptanceCheck": "Booking is rejected when appointment slots are full.",
+          "handledAt": "2026-06-10T20:44:24.6243383",
+          "data": {
+            "appointmentId": 900002,
+            "appointmentNo": "HOSP20260610204424632",
+            "slotBefore": {
+              "slotId": 900002,
+              "scheduleId": 900001,
+              "quota": 1,
+              "bookedCount": 0,
+              "slotStatus": 1,
+              "remainingQuota": 19,
+              "scheduleStatus": 1
+            },
+            "slotAfter": {
+              "slotId": 900002,
+              "scheduleId": 900001,
+              "quota": 1,
+              "bookedCount": 1,
+              "slotStatus": 2,
+              "remainingQuota": 18,
+              "scheduleStatus": 1
+            },
+            "inventoryOccupied": true
+          },
+          "errors": [],
+          "warnings": []
+        }
+      }
+    },
+    "cancel": {
+      "status": "success",
+      "started_at": 1781095464643,
+      "finished_at": 1781095464651,
+      "method": "POST",
+      "url": "http://127.0.0.1:18092/api/appointment/900002/cancel",
+      "http_status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-cancel-release\",\"apiFocus\":\"POST /api/appointment/{id}/cancel\",\"acceptanceCheck\":\"Cancelling an active appointment releases slot inventory.\",\"handledAt\":\"2026-06-10T20:44:24.6464005\",\"data\":{\"appointmentId\":900002,\"released\":true,\"reason\":\"deep smoke release verification\",\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1}},\"errors\":[],\"warnings\":[]}}",
+      "json": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "accepted": true,
+          "projectSlug": "hospital_appointment_system",
+          "featureSlug": "appointment-cancel-release",
+          "apiFocus": "POST /api/appointment/{id}/cancel",
+          "acceptanceCheck": "Cancelling an active appointment releases slot inventory.",
+          "handledAt": "2026-06-10T20:44:24.6464005",
+          "data": {
+            "appointmentId": 900002,
+            "released": true,
+            "reason": "deep smoke release verification",
+            "slotAfter": {
+              "slotId": 900002,
+              "scheduleId": 900001,
+              "quota": 1,
+              "bookedCount": 0,
+              "slotStatus": 1,
+              "remainingQuota": 19,
+              "scheduleStatus": 1
+            }
+          },
+          "errors": [],
+          "warnings": []
+        }
+      }
+    },
+    "second_booking": {
+      "status": "success",
+      "started_at": 1781095464652,
+      "finished_at": 1781095464676,
+      "method": "POST",
+      "url": "http://127.0.0.1:18092/api/schedules",
+      "http_status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-inventory-control\",\"apiFocus\":\"POST /api/schedules\",\"acceptanceCheck\":\"Booking is rejected when appointment slots are full.\",\"handledAt\":\"2026-06-10T20:44:24.6700913\",\"data\":{\"appointmentId\":900003,\"appointmentNo\":\"HOSP20260610204424672\",\"slotBefore\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1},\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":1,\"slotStatus\":2,\"remainingQuota\":18,\"scheduleStatus\":1},\"inventoryOccupied\":true},\"errors\":[],\"warnings\":[]}}",
+      "json": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "accepted": true,
+          "projectSlug": "hospital_appointment_system",
+          "featureSlug": "appointment-inventory-control",
+          "apiFocus": "POST /api/schedules",
+          "acceptanceCheck": "Booking is rejected when appointment slots are full.",
+          "handledAt": "2026-06-10T20:44:24.6700913",
+          "data": {
+            "appointmentId": 900003,
+            "appointmentNo": "HOSP20260610204424672",
+            "slotBefore": {
+              "slotId": 900002,
+              "scheduleId": 900001,
+              "quota": 1,
+              "bookedCount": 0,
+              "slotStatus": 1,
+              "remainingQuota": 19,
+              "scheduleStatus": 1
+            },
+            "slotAfter": {
+              "slotId": 900002,
+              "scheduleId": 900001,
+              "quota": 1,
+              "bookedCount": 1,
+              "slotStatus": 2,
+              "remainingQuota": 18,
+              "scheduleStatus": 1
+            },
+            "inventoryOccupied": true
+          },
+          "errors": [],
+          "warnings": []
+        }
+      }
+    }
+  }
+}

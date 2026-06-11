@@ -1,0 +1,1142 @@
+{
+  "started_at": 1781095957354,
+  "mode": "all",
+  "samples": {
+    "campus_forum_system": {
+      "project_slug": "campus_forum_system",
+      "started_at": 1781095957354,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781095957356,
+          "finished_at": 1781095957838,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\campus_forum_system\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "board-governance",
+            "path": "generated_projects\\campus_forum_system\\frontend\\src\\views\\BoardGovernanceView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "post-popularity-score",
+            "path": "generated_projects\\campus_forum_system\\frontend\\src\\views\\PostPopularityScoreView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "report-review-workflow",
+            "path": "generated_projects\\campus_forum_system\\frontend\\src\\views\\ReportReviewWorkflowView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "board-governance",
+          "path": "generated_projects\\campus_forum_system\\frontend\\src\\views\\BoardGovernanceView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\campus_forum_system\\backend",
+          "started_at": 1781095957839,
+          "pid": 63120,
+          "ready": true,
+          "ready_at": 1781095964375,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781095964375,
+          "finished_at": 1781095964821,
+          "method": "GET",
+          "url": "http://127.0.0.1:18100/api/campus-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":0,\"records\":[]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781095964821,
+            "finished_at": 1781095964868,
+            "method": "POST",
+            "url": "http://127.0.0.1:18100/api/posts/1/like",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_forum_system\",\"featureSlug\":\"board-governance\",\"apiFocus\":\"POST /api/posts/{id}/like\",\"acceptanceCheck\":\"Administrators can pin and lock posts.\",\"handledAt\":\"2026-06-10T20:52:44.8602446\",\"data\":{\"action\":\"board-governance\",\"pathId\":1,\"payload\":{\"action\":\"board-governance\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "board-governance"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095964868,
+            "finished_at": 1781095964891,
+            "method": "POST",
+            "url": "http://127.0.0.1:18100/api/posts/1/like/post-popularity-score",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_forum_system\",\"featureSlug\":\"post-popularity-score\",\"apiFocus\":\"POST /api/posts/{id}/like\",\"acceptanceCheck\":\"Likes and comments affect post popularity.\",\"handledAt\":\"2026-06-10T20:52:44.8876713\",\"data\":{\"action\":\"post-popularity-score\",\"pathId\":1,\"payload\":{\"action\":\"post-popularity-score\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "post-popularity-score"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095964891,
+            "finished_at": 1781095964923,
+            "method": "POST",
+            "url": "http://127.0.0.1:18100/api/posts/1/report",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_forum_system\",\"featureSlug\":\"report-review-workflow\",\"apiFocus\":\"POST /api/posts/{id}/report\",\"acceptanceCheck\":\"Reports must be reviewed before final action.\",\"handledAt\":\"2026-06-10T20:52:44.9192817\",\"data\":{\"action\":\"report-review-workflow\",\"pathId\":1,\"payload\":{\"action\":\"report-review-workflow\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "report-review-workflow"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781095964821,
+          "finished_at": 1781095964868,
+          "method": "POST",
+          "url": "http://127.0.0.1:18100/api/posts/1/like",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_forum_system\",\"featureSlug\":\"board-governance\",\"apiFocus\":\"POST /api/posts/{id}/like\",\"acceptanceCheck\":\"Administrators can pin and lock posts.\",\"handledAt\":\"2026-06-10T20:52:44.8602446\",\"data\":{\"action\":\"board-governance\",\"pathId\":1,\"payload\":{\"action\":\"board-governance\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "board-governance"
+        },
+        "backend_stop": {
+          "stopped_at": 1781095964923,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:52:41.787+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 50036 (G:\\claudeproject\\bishe\\generated_projects\\campus_forum_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\campus_forum_system\\backend)\n2026-06-10T20:52:41.790+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:52:42.992+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18100 (http)\n2026-06-10T20:52:43.006+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:52:43.006+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:52:43.065+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:52:43.066+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1221 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:52:44.081+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18100 (http) with context path ''\n2026-06-10T20:52:44.093+08:00  INFO 50036 --- [campus_forum_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.757 seconds (process running for 3.141)\n2026-06-10T20:52:44.438+08:00  INFO 50036 --- [campus_forum_system-backend] [io-18100-exec-6] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:52:44.438+08:00  INFO 50036 --- [campus_forum_system-backend] [io-18100-exec-6] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:52:44.441+08:00  INFO 50036 --- [campus_forum_system-backend] [io-18100-exec-6] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms\n2026-06-10T20:52:44.584+08:00  INFO 50036 --- [campus_forum_system-backend] [io-18100-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:52:44.727+08:00  INFO 50036 --- [campus_forum_system-backend] [io-18100-exec-6] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2b4f2146\n2026-06-10T20:52:44.729+08:00  INFO 50036 --- [campus_forum_system-backend] [io-18100-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781095965136
+    },
+    "campus_recruitment_system": {
+      "project_slug": "campus_recruitment_system",
+      "started_at": 1781095965137,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781095965140,
+          "finished_at": 1781095965673,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\campus_recruitment_system\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "application-state-machine",
+            "path": "generated_projects\\campus_recruitment_system\\frontend\\src\\views\\ApplicationStateMachineView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "interview-scheduling-that-rejects-duplicate-time-slots",
+            "path": "generated_projects\\campus_recruitment_system\\frontend\\src\\views\\InterviewSchedulingThatRejectsDuplicateTimeSlotsView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "resume-match-score",
+            "path": "generated_projects\\campus_recruitment_system\\frontend\\src\\views\\ResumeMatchScoreView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "application-state-machine",
+          "path": "generated_projects\\campus_recruitment_system\\frontend\\src\\views\\ApplicationStateMachineView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\campus_recruitment_system\\backend",
+          "started_at": 1781095965675,
+          "pid": 51816,
+          "ready": true,
+          "ready_at": 1781095972220,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781095972220,
+          "finished_at": 1781095972624,
+          "method": "GET",
+          "url": "http://127.0.0.1:18101/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":0,\"records\":[]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781095972624,
+            "finished_at": 1781095972679,
+            "method": "POST",
+            "url": "http://127.0.0.1:18101/api/applications",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_recruitment_system\",\"featureSlug\":\"application-state-machine\",\"apiFocus\":\"POST /api/applications\",\"acceptanceCheck\":\"Students can apply to active jobs.\",\"handledAt\":\"2026-06-10T20:52:52.6641425\",\"data\":{\"action\":\"application-state-machine\",\"pathId\":null,\"payload\":{\"action\":\"application-state-machine\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "application-state-machine"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095972679,
+            "finished_at": 1781095972685,
+            "method": "POST",
+            "url": "http://127.0.0.1:18101/api/interviews/schedule",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_recruitment_system\",\"featureSlug\":\"interview-scheduling-that-rejects-duplicate-time-slots\",\"apiFocus\":\"POST /api/interviews/schedule\",\"acceptanceCheck\":\"Conflicting interview time slots are rejected.\",\"handledAt\":\"2026-06-10T20:52:52.6818598\",\"data\":{\"action\":\"interview-scheduling-that-rejects-duplicate-time-slots\",\"pathId\":null,\"payload\":{\"action\":\"interview-scheduling-that-rejects-duplicate-time-slots\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "interview-scheduling-that-rejects-duplicate-time-slots"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095972685,
+            "finished_at": 1781095972708,
+            "method": "GET",
+            "url": "http://127.0.0.1:18101/api/jobs/1/matches",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_recruitment_system\",\"featureSlug\":\"resume-match-score\",\"apiFocus\":\"GET /api/jobs/{id}/matches\",\"acceptanceCheck\":\"Companies can screen applications and schedule interviews.\",\"handledAt\":\"2026-06-10T20:52:52.7049448\",\"data\":{\"action\":\"resume-match-score\",\"pathId\":1,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "resume-match-score"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781095972624,
+          "finished_at": 1781095972679,
+          "method": "POST",
+          "url": "http://127.0.0.1:18101/api/applications",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"campus_recruitment_system\",\"featureSlug\":\"application-state-machine\",\"apiFocus\":\"POST /api/applications\",\"acceptanceCheck\":\"Students can apply to active jobs.\",\"handledAt\":\"2026-06-10T20:52:52.6641425\",\"data\":{\"action\":\"application-state-machine\",\"pathId\":null,\"payload\":{\"action\":\"application-state-machine\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "application-state-machine"
+        },
+        "backend_stop": {
+          "stopped_at": 1781095972708,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:52:49.661+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 41480 (G:\\claudeproject\\bishe\\generated_projects\\campus_recruitment_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\campus_recruitment_system\\backend)\n2026-06-10T20:52:49.664+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:52:50.824+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18101 (http)\n2026-06-10T20:52:50.837+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:52:50.837+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:52:50.895+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:52:50.896+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1171 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:52:51.911+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18101 (http) with context path ''\n2026-06-10T20:52:51.921+08:00  INFO 41480 --- [campus_recruitment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.74 seconds (process running for 3.133)\n2026-06-10T20:52:52.259+08:00  INFO 41480 --- [campus_recruitment_system-backend] [io-18101-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:52:52.259+08:00  INFO 41480 --- [campus_recruitment_system-backend] [io-18101-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:52:52.261+08:00  INFO 41480 --- [campus_recruitment_system-backend] [io-18101-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms\n2026-06-10T20:52:52.393+08:00  INFO 41480 --- [campus_recruitment_system-backend] [io-18101-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:52:52.525+08:00  INFO 41480 --- [campus_recruitment_system-backend] [io-18101-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3e9ea25c\n2026-06-10T20:52:52.527+08:00  INFO 41480 --- [campus_recruitment_system-backend] [io-18101-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781095973003
+    },
+    "dormitory_management_system": {
+      "project_slug": "dormitory_management_system",
+      "started_at": 1781095973004,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781095973008,
+          "finished_at": 1781095973547,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\dormitory_management_system\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "bed-allocation-rule",
+            "path": "generated_projects\\dormitory_management_system\\frontend\\src\\views\\BedAllocationRuleView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "hygiene-score-ranking",
+            "path": "generated_projects\\dormitory_management_system\\frontend\\src\\views\\HygieneScoreRankingView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "repair-ticket-workflow",
+            "path": "generated_projects\\dormitory_management_system\\frontend\\src\\views\\RepairTicketWorkflowView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "bed-allocation-rule",
+          "path": "generated_projects\\dormitory_management_system\\frontend\\src\\views\\BedAllocationRuleView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\dormitory_management_system\\backend",
+          "started_at": 1781095973548,
+          "pid": 52388,
+          "ready": true,
+          "ready_at": 1781095980085,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781095980085,
+          "finished_at": 1781095980493,
+          "method": "GET",
+          "url": "http://127.0.0.1:18102/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":1,\"records\":[{\"id\":1,\"username\":\"admin\",\"password\":\"$2a$10$7EqJtq98hPqEX7fNZaFWoOhi0x2x4x2x4x2x4x2x4x2x4x2x4x2x4\",\"realName\":\"系统管理员\",\"phone\":\"13800000000\",\"email\":\"admin@example.com\",\"userType\":1,\"relatedStudentId\":null,\"status\":1,\"lastLoginTime\":null,\"createTime\":\"2026-06-10T20:52:53\",\"updateTime\":\"2026-06-10T20:52:53\",\"isDeleted\":0}]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781095980493,
+            "finished_at": 1781095980545,
+            "method": "POST",
+            "url": "http://127.0.0.1:18102/api/dorm/assign-bed",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"dormitory_management_system\",\"featureSlug\":\"bed-allocation-rule\",\"apiFocus\":\"POST /api/dorm/assign-bed\",\"acceptanceCheck\":\"Students cannot be assigned to a full room.\",\"handledAt\":\"2026-06-10T20:53:00.5387358\",\"data\":{\"action\":\"bed-allocation-rule\",\"pathId\":null,\"payload\":{\"action\":\"bed-allocation-rule\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "bed-allocation-rule"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095980545,
+            "finished_at": 1781095980569,
+            "method": "GET",
+            "url": "http://127.0.0.1:18102/api/stat/dorm-score",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"dormitory_management_system\",\"featureSlug\":\"hygiene-score-ranking\",\"apiFocus\":\"GET /api/stat/dorm-score\",\"acceptanceCheck\":\"Score rankings can be generated by building.\",\"handledAt\":\"2026-06-10T20:53:00.5663136\",\"data\":{\"action\":\"hygiene-score-ranking\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "hygiene-score-ranking"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095980569,
+            "finished_at": 1781095980600,
+            "method": "POST",
+            "url": "http://127.0.0.1:18102/api/repair/1/process",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"dormitory_management_system\",\"featureSlug\":\"repair-ticket-workflow\",\"apiFocus\":\"POST /api/repair/{id}/process\",\"acceptanceCheck\":\"Repair tickets can move through all workflow states.\",\"handledAt\":\"2026-06-10T20:53:00.596605\",\"data\":{\"action\":\"repair-ticket-workflow\",\"pathId\":1,\"payload\":{\"action\":\"repair-ticket-workflow\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "repair-ticket-workflow"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781095980493,
+          "finished_at": 1781095980545,
+          "method": "POST",
+          "url": "http://127.0.0.1:18102/api/dorm/assign-bed",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"dormitory_management_system\",\"featureSlug\":\"bed-allocation-rule\",\"apiFocus\":\"POST /api/dorm/assign-bed\",\"acceptanceCheck\":\"Students cannot be assigned to a full room.\",\"handledAt\":\"2026-06-10T20:53:00.5387358\",\"data\":{\"action\":\"bed-allocation-rule\",\"pathId\":null,\"payload\":{\"action\":\"bed-allocation-rule\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "bed-allocation-rule"
+        },
+        "backend_stop": {
+          "stopped_at": 1781095980600,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:52:57.595+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 69084 (G:\\claudeproject\\bishe\\generated_projects\\dormitory_management_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\dormitory_management_system\\backend)\n2026-06-10T20:52:57.598+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:52:58.744+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18102 (http)\n2026-06-10T20:52:58.758+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:52:58.758+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:52:58.817+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:52:58.818+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1166 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:52:59.838+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18102 (http) with context path ''\n2026-06-10T20:52:59.845+08:00  INFO 69084 --- [dormitory_management_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.699 seconds (process running for 3.077)\n2026-06-10T20:53:00.129+08:00  INFO 69084 --- [dormitory_management_system-backend] [io-18102-exec-6] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:00.130+08:00  INFO 69084 --- [dormitory_management_system-backend] [io-18102-exec-6] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:00.131+08:00  INFO 69084 --- [dormitory_management_system-backend] [io-18102-exec-6] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:53:00.261+08:00  INFO 69084 --- [dormitory_management_system-backend] [io-18102-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:00.396+08:00  INFO 69084 --- [dormitory_management_system-backend] [io-18102-exec-6] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7dd9f159\n2026-06-10T20:53:00.398+08:00  INFO 69084 --- [dormitory_management_system-backend] [io-18102-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781095980800
+    },
+    "hospital_appointment_system": {
+      "project_slug": "hospital_appointment_system",
+      "started_at": 1781095980800,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781095980803,
+          "finished_at": 1781095981287,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\hospital_appointment_system\\backend\\src\\main\\resources\\db\\init-db.sql",
+            "generated_projects\\hospital_appointment_system\\backend\\src\\main\\resources\\db\\demo-seed.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "appointment-inventory-control",
+            "path": "generated_projects\\hospital_appointment_system\\frontend\\src\\views\\AppointmentInventoryControlView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "doctor-schedule-conflict-validation",
+            "path": "generated_projects\\hospital_appointment_system\\frontend\\src\\views\\DoctorScheduleConflictValidationView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "visit-queue-ordered",
+            "path": "generated_projects\\hospital_appointment_system\\frontend\\src\\views\\VisitQueueOrderedView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "appointment-inventory-control",
+          "path": "generated_projects\\hospital_appointment_system\\frontend\\src\\views\\AppointmentInventoryControlView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\hospital_appointment_system\\backend",
+          "started_at": 1781095981288,
+          "pid": 45260,
+          "ready": true,
+          "ready_at": 1781095987813,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781095987813,
+          "finished_at": 1781095988275,
+          "method": "GET",
+          "url": "http://127.0.0.1:18103/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":3,\"records\":[{\"id\":900001,\"username\":\"demo_admin\",\"password\":\"demo-password\",\"realName\":\"Demo Admin\",\"phone\":\"13800000001\",\"email\":\"admin@example.com\",\"avatarUrl\":null,\"roleType\":1,\"gender\":0,\"status\":1,\"lastLoginTime\":null,\"createTime\":\"2026-06-10T20:53:01\",\"updateTime\":\"2026-06-10T20:53:01\",\"isDeleted\":0}]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781095988275,
+            "finished_at": 1781095988349,
+            "method": "POST",
+            "url": "http://127.0.0.1:18103/api/schedules",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-inventory-control\",\"apiFocus\":\"POST /api/schedules\",\"acceptanceCheck\":\"Booking is rejected when appointment slots are full.\",\"handledAt\":\"2026-06-10T20:53:08.3179172\",\"data\":{\"appointmentId\":900002,\"appointmentNo\":\"HOSP20260610205308335\",\"slotBefore\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1},\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":1,\"slotStatus\":2,\"remainingQuota\":18,\"scheduleStatus\":1},\"inventoryOccupied\":true},\"errors\":[],\"warnings\":[]}}",
+            "feature_slug": "appointment-inventory-control"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095988349,
+            "finished_at": 1781095988354,
+            "method": "GET",
+            "url": "http://127.0.0.1:18103/api/appointments/available",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"doctor-schedule-conflict-validation\",\"apiFocus\":\"GET /api/appointments/available\",\"acceptanceCheck\":\"Doctor schedules cannot overlap.\",\"handledAt\":\"2026-06-10T20:53:08.3510685\",\"data\":{\"availableSlots\":[],\"availableCount\":0},\"errors\":[],\"warnings\":[]}}",
+            "feature_slug": "doctor-schedule-conflict-validation"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095988355,
+            "finished_at": 1781095988390,
+            "method": "POST",
+            "url": "http://127.0.0.1:18103/api/appointments/1/check-in",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"visit-queue-ordered\",\"apiFocus\":\"POST /api/appointments/{id}/check-in\",\"acceptanceCheck\":\"Checked-in appointments enter the visit queue.\",\"handledAt\":\"2026-06-10T20:53:08.3745649\",\"data\":{\"appointmentId\":900001,\"queueNo\":1,\"queue\":[{\"appointmentId\":900001,\"appointmentNo\":\"APPT202606100001\",\"patientId\":900001,\"scheduleId\":900001,\"slotId\":900001,\"visitDate\":\"2026-06-11\",\"visitStartTime\":\"09:00\",\"visitEndTime\":\"09:15\",\"queueNo\":1}]},\"errors\":[],\"warnings\":[]}}",
+            "feature_slug": "visit-queue-ordered"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781095988275,
+          "finished_at": 1781095988349,
+          "method": "POST",
+          "url": "http://127.0.0.1:18103/api/schedules",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"hospital_appointment_system\",\"featureSlug\":\"appointment-inventory-control\",\"apiFocus\":\"POST /api/schedules\",\"acceptanceCheck\":\"Booking is rejected when appointment slots are full.\",\"handledAt\":\"2026-06-10T20:53:08.3179172\",\"data\":{\"appointmentId\":900002,\"appointmentNo\":\"HOSP20260610205308335\",\"slotBefore\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":0,\"slotStatus\":1,\"remainingQuota\":19,\"scheduleStatus\":1},\"slotAfter\":{\"slotId\":900002,\"scheduleId\":900001,\"quota\":1,\"bookedCount\":1,\"slotStatus\":2,\"remainingQuota\":18,\"scheduleStatus\":1},\"inventoryOccupied\":true},\"errors\":[],\"warnings\":[]}}",
+          "feature_slug": "appointment-inventory-control"
+        },
+        "backend_stop": {
+          "stopped_at": 1781095988390,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:05.163+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 61904 (G:\\claudeproject\\bishe\\generated_projects\\hospital_appointment_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\hospital_appointment_system\\backend)\n2026-06-10T20:53:05.166+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:06.373+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18103 (http)\n2026-06-10T20:53:06.392+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:06.392+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:06.452+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:06.453+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1227 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:07.479+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18103 (http) with context path ''\n2026-06-10T20:53:07.487+08:00  INFO 61904 --- [hospital_appointment_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.785 seconds (process running for 3.151)\n2026-06-10T20:53:07.865+08:00  INFO 61904 --- [hospital_appointment_system-backend] [io-18103-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:07.865+08:00  INFO 61904 --- [hospital_appointment_system-backend] [io-18103-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:07.867+08:00  INFO 61904 --- [hospital_appointment_system-backend] [io-18103-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms\n2026-06-10T20:53:08.027+08:00  INFO 61904 --- [hospital_appointment_system-backend] [io-18103-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:08.173+08:00  INFO 61904 --- [hospital_appointment_system-backend] [io-18103-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@71c4a4ae\n2026-06-10T20:53:08.174+08:00  INFO 61904 --- [hospital_appointment_system-backend] [io-18103-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781095988602
+    },
+    "library_borrow_system": {
+      "project_slug": "library_borrow_system",
+      "started_at": 1781095988602,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781095988605,
+          "finished_at": 1781095989036,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\library_borrow_system\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "borrowing-rule-validation",
+            "path": "generated_projects\\library_borrow_system\\frontend\\src\\views\\BorrowingRuleValidationView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "overdue-calculation",
+            "path": "generated_projects\\library_borrow_system\\frontend\\src\\views\\OverdueCalculationView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "reservation-queue-sorted",
+            "path": "generated_projects\\library_borrow_system\\frontend\\src\\views\\ReservationQueueSortedView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "borrowing-rule-validation",
+          "path": "generated_projects\\library_borrow_system\\frontend\\src\\views\\BorrowingRuleValidationView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\library_borrow_system\\backend",
+          "started_at": 1781095989038,
+          "pid": 40352,
+          "ready": true,
+          "ready_at": 1781095995089,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781095995089,
+          "finished_at": 1781095995536,
+          "method": "GET",
+          "url": "http://127.0.0.1:18104/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":1,\"records\":[{\"id\":1,\"username\":\"admin\",\"password\":\"$2a$10$abcdefghijklmnopqrstuuQK8x3G4e2Qwz7qkG9n9e9gqG9xq9bq9q\",\"realName\":\"系统管理员\",\"studentNo\":null,\"phone\":\"13800000000\",\"email\":\"admin@example.com\",\"gender\":0,\"userType\":2,\"status\":1,\"maxBorrowCount\":20,\"createTime\":\"2026-06-10T20:53:09\",\"updateTime\":\"2026-06-10T20:53:09\",\"isDeleted\":0}]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781095995536,
+            "finished_at": 1781095995574,
+            "method": "POST",
+            "url": "http://127.0.0.1:18104/api/borrow/checkout",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"library_borrow_system\",\"featureSlug\":\"borrowing-rule-validation\",\"apiFocus\":\"POST /api/borrow/checkout\",\"acceptanceCheck\":\"Borrowing over the reader limit is rejected.\",\"handledAt\":\"2026-06-10T20:53:15.5658568\",\"data\":{\"action\":\"borrowing-rule-validation\",\"pathId\":null,\"payload\":{\"action\":\"borrowing-rule-validation\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "borrowing-rule-validation"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095995574,
+            "finished_at": 1781095995581,
+            "method": "POST",
+            "url": "http://127.0.0.1:18104/api/borrow/1/renew",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"library_borrow_system\",\"featureSlug\":\"overdue-calculation\",\"apiFocus\":\"POST /api/borrow/{id}/renew\",\"acceptanceCheck\":\"Returning a book can trigger the reservation queue.\",\"handledAt\":\"2026-06-10T20:53:15.5784635\",\"data\":{\"action\":\"overdue-calculation\",\"pathId\":1,\"payload\":{\"action\":\"overdue-calculation\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "overdue-calculation"
+          },
+          {
+            "status": "success",
+            "started_at": 1781095995581,
+            "finished_at": 1781095995585,
+            "method": "GET",
+            "url": "http://127.0.0.1:18104/api/reservations/queue",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"library_borrow_system\",\"featureSlug\":\"reservation-queue-sorted\",\"apiFocus\":\"GET /api/reservations/queue\",\"acceptanceCheck\":\"Overdue records can be calculated and summarized.\",\"handledAt\":\"2026-06-10T20:53:15.5827794\",\"data\":{\"action\":\"reservation-queue-sorted\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "reservation-queue-sorted"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781095995536,
+          "finished_at": 1781095995574,
+          "method": "POST",
+          "url": "http://127.0.0.1:18104/api/borrow/checkout",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"library_borrow_system\",\"featureSlug\":\"borrowing-rule-validation\",\"apiFocus\":\"POST /api/borrow/checkout\",\"acceptanceCheck\":\"Borrowing over the reader limit is rejected.\",\"handledAt\":\"2026-06-10T20:53:15.5658568\",\"data\":{\"action\":\"borrowing-rule-validation\",\"pathId\":null,\"payload\":{\"action\":\"borrowing-rule-validation\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "borrowing-rule-validation"
+        },
+        "backend_stop": {
+          "stopped_at": 1781095995585,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:12.771+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 46880 (G:\\claudeproject\\bishe\\generated_projects\\library_borrow_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\library_borrow_system\\backend)\n2026-06-10T20:53:12.773+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:13.906+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18104 (http)\n2026-06-10T20:53:13.920+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:13.921+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:13.979+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:13.980+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1152 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:14.974+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18104 (http) with context path ''\n2026-06-10T20:53:14.982+08:00  INFO 46880 --- [library_borrow_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.653 seconds (process running for 3.026)\n2026-06-10T20:53:15.129+08:00  INFO 46880 --- [library_borrow_system-backend] [io-18104-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:15.129+08:00  INFO 46880 --- [library_borrow_system-backend] [io-18104-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:15.131+08:00  INFO 46880 --- [library_borrow_system-backend] [io-18104-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:53:15.280+08:00  INFO 46880 --- [library_borrow_system-backend] [io-18104-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:15.425+08:00  INFO 46880 --- [library_borrow_system-backend] [io-18104-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@267f3bae\n2026-06-10T20:53:15.427+08:00  INFO 46880 --- [library_borrow_system-backend] [io-18104-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781095995792
+    },
+    "lost_found_platform": {
+      "project_slug": "lost_found_platform",
+      "started_at": 1781095995792,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781095995794,
+          "finished_at": 1781095996353,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\lost_found_platform\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "campus-location-filters",
+            "path": "generated_projects\\lost_found_platform\\frontend\\src\\views\\CampusLocationFiltersView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "claim-review-states",
+            "path": "generated_projects\\lost_found_platform\\frontend\\src\\views\\ClaimReviewStatesView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "lost-found-matching",
+            "path": "generated_projects\\lost_found_platform\\frontend\\src\\views\\LostFoundMatchingView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "campus-location-filters",
+          "path": "generated_projects\\lost_found_platform\\frontend\\src\\views\\CampusLocationFiltersView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\lost_found_platform\\backend",
+          "started_at": 1781095996354,
+          "pid": 60032,
+          "ready": true,
+          "ready_at": 1781096002894,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781096002894,
+          "finished_at": 1781096003386,
+          "method": "GET",
+          "url": "http://127.0.0.1:18105/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":0,\"records\":[]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781096003386,
+            "finished_at": 1781096003401,
+            "method": "GET",
+            "url": "http://127.0.0.1:18105/api/location/tree",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"lost_found_platform\",\"featureSlug\":\"campus-location-filters\",\"apiFocus\":\"GET /api/location/tree\",\"acceptanceCheck\":\"Records can be searched by category and campus location.\",\"handledAt\":\"2026-06-10T20:53:23.3880548\",\"data\":{\"action\":\"campus-location-filters\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "campus-location-filters"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096003401,
+            "finished_at": 1781096003431,
+            "method": "POST",
+            "url": "http://127.0.0.1:18105/api/claim/1/review",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"lost_found_platform\",\"featureSlug\":\"claim-review-states\",\"apiFocus\":\"POST /api/claim/{id}/review\",\"acceptanceCheck\":\"Claims must pass review before completion.\",\"handledAt\":\"2026-06-10T20:53:23.4270151\",\"data\":{\"action\":\"claim-review-states\",\"pathId\":1,\"payload\":{\"action\":\"claim-review-states\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "claim-review-states"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096003431,
+            "finished_at": 1781096003456,
+            "method": "POST",
+            "url": "http://127.0.0.1:18105/api/lost-found/publish",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"lost_found_platform\",\"featureSlug\":\"lost-found-matching\",\"apiFocus\":\"POST /api/lost-found/publish\",\"acceptanceCheck\":\"Publishing a record can generate similar candidate matches.\",\"handledAt\":\"2026-06-10T20:53:23.4530373\",\"data\":{\"action\":\"lost-found-matching\",\"pathId\":null,\"payload\":{\"action\":\"lost-found-matching\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "lost-found-matching"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781096003386,
+          "finished_at": 1781096003401,
+          "method": "GET",
+          "url": "http://127.0.0.1:18105/api/location/tree",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"lost_found_platform\",\"featureSlug\":\"campus-location-filters\",\"apiFocus\":\"GET /api/location/tree\",\"acceptanceCheck\":\"Records can be searched by category and campus location.\",\"handledAt\":\"2026-06-10T20:53:23.3880548\",\"data\":{\"action\":\"campus-location-filters\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "campus-location-filters"
+        },
+        "backend_stop": {
+          "stopped_at": 1781096003456,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:20.220+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 36608 (G:\\claudeproject\\bishe\\generated_projects\\lost_found_platform\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\lost_found_platform\\backend)\n2026-06-10T20:53:20.223+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:21.430+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18105 (http)\n2026-06-10T20:53:21.443+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:21.443+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:21.505+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:21.506+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1218 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:22.567+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18105 (http) with context path ''\n2026-06-10T20:53:22.576+08:00  INFO 36608 --- [lost_found_platform-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.828 seconds (process running for 3.218)\n2026-06-10T20:53:22.949+08:00  INFO 36608 --- [lost_found_platform-backend] [io-18105-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:22.949+08:00  INFO 36608 --- [lost_found_platform-backend] [io-18105-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:22.950+08:00  INFO 36608 --- [lost_found_platform-backend] [io-18105-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:53:23.121+08:00  INFO 36608 --- [lost_found_platform-backend] [io-18105-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:23.279+08:00  INFO 36608 --- [lost_found_platform-backend] [io-18105-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3ef688e3\n2026-06-10T20:53:23.281+08:00  INFO 36608 --- [lost_found_platform-backend] [io-18105-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781096003687
+    },
+    "online_exam_system": {
+      "project_slug": "online_exam_system",
+      "started_at": 1781096003687,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781096003690,
+          "finished_at": 1781096004274,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\online_exam_system\\backend\\src\\main\\resources\\db\\init-db.sql",
+            "generated_projects\\online_exam_system\\backend\\src\\main\\resources\\db\\seed-data.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "exam-lifecycle-states",
+            "path": "generated_projects\\online_exam_system\\frontend\\src\\views\\ExamPublishView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "paper-composition-validation",
+            "path": "generated_projects\\online_exam_system\\frontend\\src\\views\\PaperComposeView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "score-dashboard",
+            "path": "generated_projects\\online_exam_system\\frontend\\src\\views\\ScoreStatView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "exam-lifecycle-states",
+          "path": "generated_projects\\online_exam_system\\frontend\\src\\views\\ExamPublishView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\online_exam_system\\backend",
+          "started_at": 1781096004275,
+          "pid": 61764,
+          "ready": true,
+          "ready_at": 1781096010795,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781096010796,
+          "finished_at": 1781096011186,
+          "method": "GET",
+          "url": "http://127.0.0.1:18106/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":4,\"records\":[{\"id\":1,\"username\":\"admin\",\"password\":\"123456\",\"realName\":\"系统管理员\",\"gender\":0,\"phone\":\"13800000001\",\"email\":\"admin@example.com\",\"roleType\":1,\"classId\":null,\"status\":1,\"lastLoginTime\":null,\"createTime\":\"2026-06-10T20:53:24\",\"updateTime\":\"2026-06-10T20:53:24\",\"isDeleted\":0}]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781096011186,
+            "finished_at": 1781096011243,
+            "method": "POST",
+            "url": "http://127.0.0.1:18106/api/exam/publish",
+            "http_status": 200,
+            "body": "{\"code\":500,\"message\":\"Exam name is required.; Paper is required.; Creator is required.; Start time and end time are required.; Duration must be greater than zero.; At least one class or student target is required.; No enabled students can be assigned.\",\"data\":{\"valid\":false,\"examId\":null,\"paperId\":null,\"subjectId\":null,\"assignedStudentCount\":0,\"assignedStudentIds\":[],\"errors\":[\"Exam name is required.\",\"Paper is required.\",\"Creator is required.\",\"Start time and end time are required.\",\"Duration must be greater than zero.\",\"At least one class or student target is required.\",\"No enabled students can be assigned.\"],\"warnings\":[]}}",
+            "feature_slug": "exam-lifecycle-states"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096011243,
+            "finished_at": 1781096011281,
+            "method": "POST",
+            "url": "http://127.0.0.1:18106/api/exam-paper/compose",
+            "http_status": 200,
+            "body": "{\"code\":500,\"message\":\"Paper name is required.; Subject is required.; Expected total score must be greater than zero.; At least one question is required.\",\"data\":{\"valid\":false,\"paperId\":null,\"subjectId\":null,\"actualTotalScore\":0,\"questionCount\":0,\"typeCounts\":{},\"errors\":[\"Paper name is required.\",\"Subject is required.\",\"Expected total score must be greater than zero.\",\"At least one question is required.\"],\"warnings\":[]}}",
+            "feature_slug": "paper-composition-validation"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096011281,
+            "finished_at": 1781096011318,
+            "method": "GET",
+            "url": "http://127.0.0.1:18106/api/stat/exam-score",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"examCount\":2,\"assignedStudentCount\":3,\"submittedStudentCount\":1,\"averageScore\":10.00,\"highestScore\":10.00,\"passRate\":100.00,\"exams\":[{\"examId\":1,\"examName\":\"Java程序设计期中考试\",\"subjectId\":1,\"assignedCount\":2,\"submittedCount\":1,\"averageScore\":10.00,\"highestScore\":10.00,\"passRate\":100.00},{\"examId\":2,\"examName\":\"数据库原理随堂测验\",\"subjectId\":2,\"assignedCount\":1,\"submittedCount\":0,\"averageScore\":0,\"highestScore\":0,\"passRate\":0}],\"classes\":[{\"classId\":1,\"assignedCount\":2,\"submittedCount\":1,\"averageScore\":10.00,\"highestScore\":10.00,\"passRate\":100.00},{\"classId\":2,\"assignedCount\":1,\"submittedCount\":0,\"averageScore\":0,\"highestScore\":0,\"passRate\":0}]}}",
+            "feature_slug": "score-dashboard"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781096011186,
+          "finished_at": 1781096011243,
+          "method": "POST",
+          "url": "http://127.0.0.1:18106/api/exam/publish",
+          "http_status": 200,
+          "body": "{\"code\":500,\"message\":\"Exam name is required.; Paper is required.; Creator is required.; Start time and end time are required.; Duration must be greater than zero.; At least one class or student target is required.; No enabled students can be assigned.\",\"data\":{\"valid\":false,\"examId\":null,\"paperId\":null,\"subjectId\":null,\"assignedStudentCount\":0,\"assignedStudentIds\":[],\"errors\":[\"Exam name is required.\",\"Paper is required.\",\"Creator is required.\",\"Start time and end time are required.\",\"Duration must be greater than zero.\",\"At least one class or student target is required.\",\"No enabled students can be assigned.\"],\"warnings\":[]}}",
+          "feature_slug": "exam-lifecycle-states"
+        },
+        "backend_stop": {
+          "stopped_at": 1781096011318,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:28.065+08:00  INFO 60108 --- [online_exam_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 60108 (G:\\claudeproject\\bishe\\generated_projects\\online_exam_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\online_exam_system\\backend)\n2026-06-10T20:53:28.068+08:00  INFO 60108 --- [online_exam_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:29.240+08:00  INFO 60108 --- [online_exam_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18106 (http)\n2026-06-10T20:53:29.253+08:00  INFO 60108 --- [online_exam_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:29.253+08:00  INFO 60108 --- [online_exam_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:29.312+08:00  INFO 60108 --- [online_exam_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:29.314+08:00  INFO 60108 --- [online_exam_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1187 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:30.309+08:00  INFO 60108 --- [online_exam_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18106 (http) with context path ''\n2026-06-10T20:53:30.318+08:00  INFO 60108 --- [online_exam_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.684 seconds (process running for 3.045)\n2026-06-10T20:53:30.836+08:00  INFO 60108 --- [online_exam_system-backend] [io-18106-exec-5] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:30.836+08:00  INFO 60108 --- [online_exam_system-backend] [io-18106-exec-5] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:30.837+08:00  INFO 60108 --- [online_exam_system-backend] [io-18106-exec-5] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms\n2026-06-10T20:53:30.967+08:00  INFO 60108 --- [online_exam_system-backend] [io-18106-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:31.096+08:00  INFO 60108 --- [online_exam_system-backend] [io-18106-exec-5] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@26aae0ec\n2026-06-10T20:53:31.097+08:00  INFO 60108 --- [online_exam_system-backend] [io-18106-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781096011528
+    },
+    "student_score_system": {
+      "project_slug": "student_score_system",
+      "started_at": 1781096011528,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781096011531,
+          "finished_at": 1781096011907,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\student_score_system\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "academic-warning",
+            "path": "generated_projects\\student_score_system\\frontend\\src\\views\\AcademicWarningView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "gpa-conversion",
+            "path": "generated_projects\\student_score_system\\frontend\\src\\views\\GpaConversionView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "score-review-workflow",
+            "path": "generated_projects\\student_score_system\\frontend\\src\\views\\ScoreReviewWorkflowView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "academic-warning",
+          "path": "generated_projects\\student_score_system\\frontend\\src\\views\\AcademicWarningView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\student_score_system\\backend",
+          "started_at": 1781096011908,
+          "pid": 64132,
+          "ready": true,
+          "ready_at": 1781096018441,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781096018441,
+          "finished_at": 1781096018892,
+          "method": "GET",
+          "url": "http://127.0.0.1:18107/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":0,\"records\":[]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781096018893,
+            "finished_at": 1781096018908,
+            "method": "GET",
+            "url": "http://127.0.0.1:18107/api/stat/score-warning",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"student_score_system\",\"featureSlug\":\"academic-warning\",\"apiFocus\":\"GET /api/stat/score-warning\",\"acceptanceCheck\":\"Low-score students appear in the warning list.\",\"handledAt\":\"2026-06-10T20:53:38.895189\",\"data\":{\"action\":\"academic-warning\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "academic-warning"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096018908,
+            "finished_at": 1781096018924,
+            "method": "GET",
+            "url": "http://127.0.0.1:18107/api/stat/gpa",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"student_score_system\",\"featureSlug\":\"gpa-conversion\",\"apiFocus\":\"GET /api/stat/gpa\",\"acceptanceCheck\":\"GPA and class ranking can be calculated.\",\"handledAt\":\"2026-06-10T20:53:38.9213114\",\"data\":{\"action\":\"gpa-conversion\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "gpa-conversion"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096018924,
+            "finished_at": 1781096018929,
+            "method": "GET",
+            "url": "http://127.0.0.1:18107/api/stat/score-warning/score-review-workflow",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"student_score_system\",\"featureSlug\":\"score-review-workflow\",\"apiFocus\":\"GET /api/stat/score-warning\",\"acceptanceCheck\":\"Unapproved scores are hidden from students.\",\"handledAt\":\"2026-06-10T20:53:38.9257685\",\"data\":{\"action\":\"score-review-workflow\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "score-review-workflow"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781096018893,
+          "finished_at": 1781096018908,
+          "method": "GET",
+          "url": "http://127.0.0.1:18107/api/stat/score-warning",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"student_score_system\",\"featureSlug\":\"academic-warning\",\"apiFocus\":\"GET /api/stat/score-warning\",\"acceptanceCheck\":\"Low-score students appear in the warning list.\",\"handledAt\":\"2026-06-10T20:53:38.895189\",\"data\":{\"action\":\"academic-warning\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "academic-warning"
+        },
+        "backend_stop": {
+          "stopped_at": 1781096018929,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:35.799+08:00  INFO 8076 --- [student_score_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 8076 (G:\\claudeproject\\bishe\\generated_projects\\student_score_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\student_score_system\\backend)\n2026-06-10T20:53:35.802+08:00  INFO 8076 --- [student_score_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:36.957+08:00  INFO 8076 --- [student_score_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18107 (http)\n2026-06-10T20:53:36.969+08:00  INFO 8076 --- [student_score_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:36.969+08:00  INFO 8076 --- [student_score_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:37.025+08:00  INFO 8076 --- [student_score_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:37.025+08:00  INFO 8076 --- [student_score_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1161 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:37.968+08:00  INFO 8076 --- [student_score_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18107 (http) with context path ''\n2026-06-10T20:53:37.977+08:00  INFO 8076 --- [student_score_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.642 seconds (process running for 3.035)\n2026-06-10T20:53:38.491+08:00  INFO 8076 --- [student_score_system-backend] [io-18107-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:38.492+08:00  INFO 8076 --- [student_score_system-backend] [io-18107-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:38.493+08:00  INFO 8076 --- [student_score_system-backend] [io-18107-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:53:38.643+08:00  INFO 8076 --- [student_score_system-backend] [io-18107-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:38.795+08:00  INFO 8076 --- [student_score_system-backend] [io-18107-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@59879e18\n2026-06-10T20:53:38.797+08:00  INFO 8076 --- [student_score_system-backend] [io-18107-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781096019176
+    },
+    "takeout_order_system": {
+      "project_slug": "takeout_order_system",
+      "started_at": 1781096019176,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781096019181,
+          "finished_at": 1781096019741,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\takeout_order_system\\backend\\src\\main\\resources\\db\\init-db.sql",
+            "generated_projects\\takeout_order_system\\backend\\src\\main\\resources\\db\\demo-seed.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "cart-merge-rule",
+            "path": "generated_projects\\takeout_order_system\\frontend\\src\\views\\CartMergeRuleView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "merchant-dashboard",
+            "path": "generated_projects\\takeout_order_system\\frontend\\src\\views\\MerchantDashboardView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "order-state-machine",
+            "path": "generated_projects\\takeout_order_system\\frontend\\src\\views\\OrderStateMachineView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "cart-merge-rule",
+          "path": "generated_projects\\takeout_order_system\\frontend\\src\\views\\CartMergeRuleView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\takeout_order_system\\backend",
+          "started_at": 1781096019743,
+          "pid": 46784,
+          "ready": true,
+          "ready_at": 1781096027780,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781096027780,
+          "finished_at": 1781096028159,
+          "method": "GET",
+          "url": "http://127.0.0.1:18108/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":2,\"records\":[{\"id\":900001,\"username\":\"demo_customer\",\"passwordHash\":\"demo-password-hash\",\"realName\":\"Demo Customer\",\"nickname\":\"Customer\",\"phone\":\"13900000001\",\"email\":\"customer@example.com\",\"avatarUrl\":null,\"gender\":0,\"userRole\":1,\"userStatus\":1,\"lastLoginTime\":null,\"createTime\":\"2026-06-10T20:53:39.713\",\"updateTime\":\"2026-06-10T20:53:39.713\",\"isDeleted\":0}]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781096028159,
+            "finished_at": 1781096028212,
+            "method": "POST",
+            "url": "http://127.0.0.1:18108/api/cart/items",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"takeout_order_system\",\"featureSlug\":\"cart-merge-rule\",\"apiFocus\":\"POST /api/cart/items\",\"acceptanceCheck\":\"Checkout is rejected when inventory is insufficient.\",\"handledAt\":\"2026-06-10T20:53:48.2039609\",\"data\":{\"action\":\"cart-merge-rule\",\"pathId\":null,\"payload\":{\"action\":\"cart-merge-rule\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "cart-merge-rule"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096028212,
+            "finished_at": 1781096028230,
+            "method": "GET",
+            "url": "http://127.0.0.1:18108/api/stat/takeout-dashboard",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"takeout_order_system\",\"featureSlug\":\"merchant-dashboard\",\"apiFocus\":\"GET /api/stat/takeout-dashboard\",\"acceptanceCheck\":\"Merchants can view daily operating statistics.\",\"handledAt\":\"2026-06-10T20:53:48.2270383\",\"data\":{\"action\":\"merchant-dashboard\",\"pathId\":null,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "merchant-dashboard"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096028230,
+            "finished_at": 1781096028235,
+            "method": "POST",
+            "url": "http://127.0.0.1:18108/api/orders/checkout",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"takeout_order_system\",\"featureSlug\":\"order-state-machine\",\"apiFocus\":\"POST /api/orders/checkout\",\"acceptanceCheck\":\"Orders can move through the full business state chain.\",\"handledAt\":\"2026-06-10T20:53:48.2322506\",\"data\":{\"action\":\"order-state-machine\",\"pathId\":null,\"payload\":{\"action\":\"order-state-machine\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "order-state-machine"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781096028159,
+          "finished_at": 1781096028212,
+          "method": "POST",
+          "url": "http://127.0.0.1:18108/api/cart/items",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"takeout_order_system\",\"featureSlug\":\"cart-merge-rule\",\"apiFocus\":\"POST /api/cart/items\",\"acceptanceCheck\":\"Checkout is rejected when inventory is insufficient.\",\"handledAt\":\"2026-06-10T20:53:48.2039609\",\"data\":{\"action\":\"cart-merge-rule\",\"pathId\":null,\"payload\":{\"action\":\"cart-merge-rule\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "cart-merge-rule"
+        },
+        "backend_stop": {
+          "stopped_at": 1781096028235,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:44.232+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 66696 (G:\\claudeproject\\bishe\\generated_projects\\takeout_order_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\takeout_order_system\\backend)\n2026-06-10T20:53:44.235+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:45.337+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18108 (http)\n2026-06-10T20:53:45.351+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:45.351+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:45.407+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:45.409+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1117 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:46.378+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18108 (http) with context path ''\n2026-06-10T20:53:46.387+08:00  INFO 66696 --- [takeout_order_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.598 seconds (process running for 2.981)\n2026-06-10T20:53:47.811+08:00  INFO 66696 --- [takeout_order_system-backend] [io-18108-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:47.811+08:00  INFO 66696 --- [takeout_order_system-backend] [io-18108-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:47.812+08:00  INFO 66696 --- [takeout_order_system-backend] [io-18108-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:53:47.933+08:00  INFO 66696 --- [takeout_order_system-backend] [io-18108-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:48.062+08:00  INFO 66696 --- [takeout_order_system-backend] [io-18108-exec-3] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@32b4ebd6\n2026-06-10T20:53:48.063+08:00  INFO 66696 --- [takeout_order_system-backend] [io-18108-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781096028443
+    },
+    "used_book_trade_system": {
+      "project_slug": "used_book_trade_system",
+      "started_at": 1781096028444,
+      "status": "success",
+      "checks": {
+        "database_import": {
+          "command": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe -uroot -p041029 --default-character-set=utf8",
+          "cwd": ".",
+          "started_at": 1781096028446,
+          "finished_at": 1781096028842,
+          "status": "success",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\n",
+          "sql_files": [
+            "generated_projects\\used_book_trade_system\\backend\\src\\main\\resources\\db\\init-db.sql"
+          ]
+        },
+        "compiled_pipeline": {
+          "backend": "success",
+          "frontend_pipeline": "success"
+        },
+        "frontend_view_files": [
+          {
+            "feature_slug": "bargaining-workflow",
+            "path": "generated_projects\\used_book_trade_system\\frontend\\src\\views\\BargainingWorkflowView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "book-state-transitions",
+            "path": "generated_projects\\used_book_trade_system\\frontend\\src\\views\\BookStateTransitionsView.vue",
+            "exists": true
+          },
+          {
+            "feature_slug": "user-credit-score",
+            "path": "generated_projects\\used_book_trade_system\\frontend\\src\\views\\UserCreditScoreView.vue",
+            "exists": true
+          }
+        ],
+        "frontend_view_file": {
+          "feature_slug": "bargaining-workflow",
+          "path": "generated_projects\\used_book_trade_system\\frontend\\src\\views\\BargainingWorkflowView.vue",
+          "exists": true
+        },
+        "backend_start": {
+          "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd spring-boot:run -q",
+          "cwd": "generated_projects\\used_book_trade_system\\backend",
+          "started_at": 1781096028843,
+          "pid": 54752,
+          "ready": true,
+          "ready_at": 1781096035380,
+          "status": "success"
+        },
+        "crud_api": {
+          "status": "success",
+          "started_at": 1781096035380,
+          "finished_at": 1781096035784,
+          "method": "GET",
+          "url": "http://127.0.0.1:18109/api/sys-user?current=1&size=1",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"current\":1,\"size\":1,\"total\":0,\"records\":[]}}"
+        },
+        "business_apis": [
+          {
+            "status": "success",
+            "started_at": 1781096035784,
+            "finished_at": 1781096035833,
+            "method": "POST",
+            "url": "http://127.0.0.1:18109/api/books/1/offer",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"used_book_trade_system\",\"featureSlug\":\"bargaining-workflow\",\"apiFocus\":\"POST /api/books/{id}/offer\",\"acceptanceCheck\":\"Accepting an offer creates or updates a trade order.\",\"handledAt\":\"2026-06-10T20:53:55.824205\",\"data\":{\"action\":\"bargaining-workflow\",\"pathId\":1,\"payload\":{\"action\":\"bargaining-workflow\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "bargaining-workflow"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096035833,
+            "finished_at": 1781096035838,
+            "method": "POST",
+            "url": "http://127.0.0.1:18109/api/offers/1/accept",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"used_book_trade_system\",\"featureSlug\":\"book-state-transitions\",\"apiFocus\":\"POST /api/offers/{id}/accept\",\"acceptanceCheck\":\"Sold books cannot be ordered again.\",\"handledAt\":\"2026-06-10T20:53:55.8367229\",\"data\":{\"action\":\"book-state-transitions\",\"pathId\":1,\"payload\":{\"action\":\"book-state-transitions\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "book-state-transitions"
+          },
+          {
+            "status": "success",
+            "started_at": 1781096035838,
+            "finished_at": 1781096035868,
+            "method": "GET",
+            "url": "http://127.0.0.1:18109/api/users/1/credit",
+            "http_status": 200,
+            "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"used_book_trade_system\",\"featureSlug\":\"user-credit-score\",\"apiFocus\":\"GET /api/users/{id}/credit\",\"acceptanceCheck\":\"Completed trades can create evaluations.\",\"handledAt\":\"2026-06-10T20:53:55.8653204\",\"data\":{\"action\":\"user-credit-score\",\"pathId\":1,\"payload\":{},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+            "feature_slug": "user-credit-score"
+          }
+        ],
+        "business_api": {
+          "status": "success",
+          "started_at": 1781096035784,
+          "finished_at": 1781096035833,
+          "method": "POST",
+          "url": "http://127.0.0.1:18109/api/books/1/offer",
+          "http_status": 200,
+          "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"accepted\":true,\"projectSlug\":\"used_book_trade_system\",\"featureSlug\":\"bargaining-workflow\",\"apiFocus\":\"POST /api/books/{id}/offer\",\"acceptanceCheck\":\"Accepting an offer creates or updates a trade order.\",\"handledAt\":\"2026-06-10T20:53:55.824205\",\"data\":{\"action\":\"bargaining-workflow\",\"pathId\":1,\"payload\":{\"action\":\"bargaining-workflow\",\"smoke\":true},\"params\":{}},\"errors\":[],\"warnings\":[\"Generated v0 business handler executed. Replace with domain-specific persistence rules when smoke data is finalized.\"]}}",
+          "feature_slug": "bargaining-workflow"
+        },
+        "backend_stop": {
+          "stopped_at": 1781096035868,
+          "returncode": 1,
+          "stdout_tail": "\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n :: Spring Boot ::                (v3.2.5)\n\n2026-06-10T20:53:52.699+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Starting GeneratedBackendApplication using Java 17.0.12 with PID 63092 (G:\\claudeproject\\bishe\\generated_projects\\used_book_trade_system\\backend\\target\\classes started by kxm in G:\\claudeproject\\bishe\\generated_projects\\used_book_trade_system\\backend)\n2026-06-10T20:53:52.704+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : No active profile set, falling back to 1 default profile: \"default\"\n2026-06-10T20:53:54.010+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18109 (http)\n2026-06-10T20:53:54.023+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-06-10T20:53:54.023+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]\n2026-06-10T20:53:54.091+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-06-10T20:53:54.092+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1327 ms\n _ _   |_  _ _|_. ___ _ |    _ \n| | |\\/|_)(_| | |_\\  |_)||_|_\\ \n     /               |         \n                        3.5.6 \n2026-06-10T20:53:55.207+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18109 (http) with context path ''\n2026-06-10T20:53:55.216+08:00  INFO 63092 --- [used_book_trade_system-backend] [           main] c.b.g.b.GeneratedBackendApplication      : Started GeneratedBackendApplication in 2.98 seconds (process running for 3.369)\n2026-06-10T20:53:55.422+08:00  INFO 63092 --- [used_book_trade_system-backend] [io-18109-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-06-10T20:53:55.422+08:00  INFO 63092 --- [used_book_trade_system-backend] [io-18109-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-06-10T20:53:55.423+08:00  INFO 63092 --- [used_book_trade_system-backend] [io-18109-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n2026-06-10T20:53:55.555+08:00  INFO 63092 --- [used_book_trade_system-backend] [io-18109-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\n2026-06-10T20:53:55.692+08:00  INFO 63092 --- [used_book_trade_system-backend] [io-18109-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4a0777fa\n2026-06-10T20:53:55.693+08:00  INFO 63092 --- [used_book_trade_system-backend] [io-18109-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\n",
+          "stderr_tail": ""
+        }
+      },
+      "finished_at": 1781096036097
+    }
+  },
+  "finished_at": 1781096036098,
+  "success": 10,
+  "failed": 0
+}

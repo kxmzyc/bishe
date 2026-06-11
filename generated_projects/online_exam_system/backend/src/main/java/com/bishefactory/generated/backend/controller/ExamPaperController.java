@@ -3,6 +3,8 @@ package com.bishefactory.generated.backend.controller;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.bishefactory.generated.backend.common.PageResult;
 import com.bishefactory.generated.backend.common.Result;
+import com.bishefactory.generated.backend.dto.ComposeExamPaperRequest;
+import com.bishefactory.generated.backend.dto.ComposeExamPaperResult;
 import com.bishefactory.generated.backend.entity.ExamPaper;
 import com.bishefactory.generated.backend.service.ExamPaperService;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -43,6 +45,15 @@ public class ExamPaperController {
     public Result<ExamPaper> create(@RequestBody ExamPaper request) {
         examPaperService.save(request);
         return Result.success(request);
+    }
+
+    @PostMapping("/compose")
+    public Result<ComposeExamPaperResult> compose(@RequestBody ComposeExamPaperRequest request) {
+        ComposeExamPaperResult result = examPaperService.compose(request);
+        if (!result.isValid()) {
+            return Result.fail(String.join("; ", result.getErrors()), result);
+        }
+        return Result.success(result);
     }
 
     @PutMapping("/{id}")

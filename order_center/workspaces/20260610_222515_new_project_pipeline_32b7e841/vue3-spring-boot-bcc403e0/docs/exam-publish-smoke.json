@@ -1,0 +1,136 @@
+﻿{
+    "checked_at":  "2026-06-09T22:18:18",
+    "api":  "POST /api/exam/publish",
+    "paper_missing_case":  {
+                               "code":  500,
+                               "message":  "è¯å·ä¸å­å¨æå·²å é¤",
+                               "data":  {
+                                            "valid":  false,
+                                            "examId":  null,
+                                            "paperId":  999999,
+                                            "subjectId":  null,
+                                            "assignedStudentCount":  1,
+                                            "assignedStudentIds":  [
+                                                                       3
+                                                                   ],
+                                            "errors":  [
+                                                           "è¯å·ä¸å­å¨æå·²å é¤"
+                                                       ],
+                                            "warnings":  [
+
+                                                         ]
+                                        }
+                           },
+    "disabled_paper_case":  {
+                                "code":  500,
+                                "message":  "è¯å·æªå¯ç¨ï¼ä¸è½åå¸èè¯",
+                                "data":  {
+                                             "valid":  false,
+                                             "examId":  null,
+                                             "paperId":  6,
+                                             "subjectId":  null,
+                                             "assignedStudentCount":  1,
+                                             "assignedStudentIds":  [
+                                                                        3
+                                                                    ],
+                                             "errors":  [
+                                                            "è¯å·æªå¯ç¨ï¼ä¸è½åå¸èè¯"
+                                                        ],
+                                             "warnings":  [
+
+                                                          ]
+                                         }
+                            },
+    "invalid_time_case":  {
+                              "code":  500,
+                              "message":  "èè¯å¼å§æ¶é´å¿\u0085é¡»æ©äºç»ææ¶é´",
+                              "data":  {
+                                           "valid":  false,
+                                           "examId":  null,
+                                           "paperId":  1,
+                                           "subjectId":  1,
+                                           "assignedStudentCount":  1,
+                                           "assignedStudentIds":  [
+                                                                      3
+                                                                  ],
+                                           "errors":  [
+                                                          "èè¯å¼å§æ¶é´å¿\u0085é¡»æ©äºç»ææ¶é´"
+                                                      ],
+                                           "warnings":  [
+
+                                                        ]
+                                       }
+                          },
+    "empty_target_case":  {
+                              "code":  500,
+                              "message":  "ç®æ ç­çº§æç®æ å­¦çä¸è½ä¸ºç©ºï¼æ²¡æå¯åé\u0085çå¯ç¨å­¦ç",
+                              "data":  {
+                                           "valid":  false,
+                                           "examId":  null,
+                                           "paperId":  1,
+                                           "subjectId":  1,
+                                           "assignedStudentCount":  0,
+                                           "assignedStudentIds":  [
+
+                                                                  ],
+                                           "errors":  [
+                                                          "ç®æ ç­çº§æç®æ å­¦çä¸è½ä¸ºç©º",
+                                                          "æ²¡æå¯åé\u0085çå¯ç¨å­¦ç"
+                                                      ],
+                                           "warnings":  [
+
+                                                        ]
+                                       }
+                          },
+    "duplicate_student_case":  {
+                                   "code":  500,
+                                   "message":  "å­å¨éå¤å­¦ç ID: [3]",
+                                   "data":  {
+                                                "valid":  false,
+                                                "examId":  null,
+                                                "paperId":  1,
+                                                "subjectId":  1,
+                                                "assignedStudentCount":  1,
+                                                "assignedStudentIds":  [
+                                                                           3
+                                                                       ],
+                                                "errors":  [
+                                                               "å­å¨éå¤å­¦ç ID: [3]"
+                                                           ],
+                                                "warnings":  [
+
+                                                             ]
+                                            }
+                               },
+    "success_case":  {
+                         "code":  0,
+                         "message":  "success",
+                         "data":  {
+                                      "valid":  true,
+                                      "examId":  4,
+                                      "paperId":  1,
+                                      "subjectId":  1,
+                                      "assignedStudentCount":  2,
+                                      "assignedStudentIds":  [
+                                                                 3,
+                                                                 4
+                                                             ],
+                                      "errors":  [
+
+                                                 ],
+                                      "warnings":  [
+                                                       "èè¯åå¸æåï¼å·²åé\u0085 2 åèç"
+                                                   ]
+                                  }
+                     },
+    "created_exam_id":  4,
+    "created_assignment_count":  2,
+    "acceptance":  {
+                       "paper_missing_rejected":  true,
+                       "disabled_paper_rejected":  true,
+                       "invalid_time_window_rejected":  true,
+                       "empty_target_rejected":  true,
+                       "duplicate_student_rejected":  true,
+                       "valid_exam_published":  true
+                   }
+}

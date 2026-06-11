@@ -9,5 +9,183 @@
     "returncode": 0,
     "stdout": "",
     "stderr": ""
+  },
+  "full_pipeline_remaining_v0": {
+    "project_slug": "hospital_appointment_system",
+    "status": "success",
+    "started_at": 1781069240818,
+    "steps": {
+      "npm_install": {
+        "command": "npm.cmd install --registry=https://registry.npmmirror.com",
+        "cwd": "generated_projects\\hospital_appointment_system\\frontend",
+        "started_at": 1781069240818,
+        "status": "success",
+        "finished_at": 1781069242170,
+        "returncode": 0,
+        "stdout": "\nup to date in 1s\n\n16 packages are looking for funding\n  run `npm fund` for details\n",
+        "stderr": ""
+      },
+      "frontend_build_before_codegen": {
+        "command": "npm.cmd run build",
+        "cwd": "generated_projects\\hospital_appointment_system\\frontend",
+        "started_at": 1781069242172,
+        "status": "success",
+        "finished_at": 1781069257999,
+        "returncode": 0,
+        "stdout": "\n> hospital_appointment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-M-1LZ44v.js   \u001b[39m\u001b[1m\u001b[33m1,169.88 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 374.14 kB\u001b[22m\n\u001b[32m✓ built in 9.78s\u001b[39m\n",
+        "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+      },
+      "business_feature_plan": {
+        "command": "C:\\Users\\kxm\\AppData\\Local\\Programs\\Python\\Python313\\python.exe run_business_feature_scaffold.py hospital_appointment_system --all",
+        "cwd": ".",
+        "started_at": 1781069258001,
+        "status": "success",
+        "finished_at": 1781069258556,
+        "returncode": 0,
+        "stdout": "[1/3] hospital_appointment_system feature[0] appointment-inventory-control: generated_projects\\hospital_appointment_system\\business_features\\appointment-inventory-control\n[2/3] hospital_appointment_system feature[1] doctor-schedule-conflict-validation: generated_projects\\hospital_appointment_system\\business_features\\doctor-schedule-conflict-validation\n[3/3] hospital_appointment_system feature[2] visit-queue-ordered: generated_projects\\hospital_appointment_system\\business_features\\visit-queue-ordered\n",
+        "stderr": ""
+      },
+      "business_feature_codegen": {
+        "command": "C:\\Users\\kxm\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m bishe_factory.business_feature_codegen hospital_appointment_system",
+        "cwd": ".",
+        "started_at": 1781069258557,
+        "status": "success",
+        "finished_at": 1781069259228,
+        "returncode": 0,
+        "stdout": "{\n  \"generated\": [\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\AppointmentInventoryControlRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\AppointmentInventoryControlResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\AppointmentInventoryControlService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\AppointmentInventoryControlServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\AppointmentInventoryControlController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\frontend\\\\src\\\\api\\\\modules\\\\appointment_inventory_control.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\frontend\\\\src\\\\views\\\\AppointmentInventoryControlView.vue\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\DoctorScheduleConflictValidationRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\DoctorScheduleConflictValidationResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\DoctorScheduleConflictValidationService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\DoctorScheduleConflictValidationServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\DoctorScheduleConflictValidationController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\frontend\\\\src\\\\api\\\\modules\\\\doctor_schedule_conflict_validation.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\frontend\\\\src\\\\views\\\\DoctorScheduleConflictValidationView.vue\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\VisitQueueOrderedRequest.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\dto\\\\VisitQueueOrderedResult.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\VisitQueueOrderedService.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\service\\\\impl\\\\VisitQueueOrderedServiceImpl.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\backend\\\\src\\\\main\\\\java\\\\com\\\\bishefactory\\\\generated\\\\backend\\\\controller\\\\VisitQueueOrderedController.java\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\frontend\\\\src\\\\api\\\\modules\\\\visit_queue_ordered.ts\",\n    \"G:\\\\claudeproject\\\\bishe\\\\generated_projects\\\\hospital_appointment_system\\\\frontend\\\\src\\\\views\\\\VisitQueueOrderedView.vue\"\n  ]\n}\n",
+        "stderr": ""
+      },
+      "backend_compile_after_codegen": {
+        "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd clean compile -q",
+        "cwd": "generated_projects\\hospital_appointment_system\\backend",
+        "started_at": 1781069259229,
+        "status": "success",
+        "finished_at": 1781069265226,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "frontend_build_after_codegen": {
+        "command": "npm.cmd run build",
+        "cwd": "generated_projects\\hospital_appointment_system\\frontend",
+        "started_at": 1781069265228,
+        "status": "success",
+        "finished_at": 1781069281517,
+        "returncode": 0,
+        "stdout": "\n> hospital_appointment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-M-1LZ44v.js   \u001b[39m\u001b[1m\u001b[33m1,169.88 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 374.14 kB\u001b[22m\n\u001b[32m✓ built in 9.93s\u001b[39m\n",
+        "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+      }
+    },
+    "updated_at": 1781069281517,
+    "finished_at": 1781069281518
+  },
+  "delivery_hardening": {
+    "project_slug": "hospital_appointment_system",
+    "started_at": 1781092228605,
+    "status": "success",
+    "checks": {
+      "request_ts": {
+        "path": "generated_projects\\hospital_appointment_system\\frontend\\src\\api\\request.ts",
+        "changed": true,
+        "status": "success"
+      },
+      "vite_config": {
+        "path": "generated_projects\\hospital_appointment_system\\frontend\\vite.config.ts",
+        "changed": true,
+        "status": "success"
+      }
+    },
+    "finished_at": 1781092228606
+  },
+  "demo_seed_patch": {
+    "project_slug": "hospital_appointment_system",
+    "started_at": 1781092233416,
+    "status": "success",
+    "path": "generated_projects\\hospital_appointment_system\\backend\\src\\main\\resources\\db\\demo-seed.sql",
+    "changed": true,
+    "finished_at": 1781092233417
+  },
+  "delivery_frontend_build": {
+    "project_slug": "hospital_appointment_system",
+    "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+    "cwd": "generated_projects\\hospital_appointment_system\\frontend",
+    "started_at": 1781092334798,
+    "status": "success",
+    "finished_at": 1781092349898,
+    "returncode": 0,
+    "stdout": "\n> hospital_appointment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-99luF0Kr.js   \u001b[39m\u001b[1m\u001b[33m1,170.17 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 374.24 kB\u001b[22m\n\u001b[32m✓ built in 9.08s\u001b[39m\n",
+    "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+  },
+  "hospital_deep_business_smoke": {
+    "project_slug": "hospital_appointment_system",
+    "status": "success",
+    "started_at": 1781095457473,
+    "finished_at": 1781095464860,
+    "command": "python run_hospital_deep_smoke.py",
+    "evidence_files": {
+      "appointment_inventory": "generated_projects\\hospital_appointment_system\\docs\\appointment-inventory-smoke.json",
+      "appointment_cancel_release": "generated_projects\\hospital_appointment_system\\docs\\appointment-cancel-release-smoke.json",
+      "visit_queue": "generated_projects\\hospital_appointment_system\\docs\\visit-queue-smoke.json",
+      "doctor_schedule_availability": "generated_projects\\hospital_appointment_system\\docs\\doctor-schedule-availability-smoke.json"
+    },
+    "acceptance": {
+      "available_slot_query_passed": true,
+      "full_slot_rejected": true,
+      "booking_occupied_inventory": true,
+      "cancel_released_inventory": true,
+      "rebook_after_release": true,
+      "checkin_entered_queue": true
+    },
+    "checks": {
+      "database_import": "success",
+      "backend_start": "success",
+      "availability": true,
+      "full_slot_rejection": true,
+      "booking_occupied_inventory": true,
+      "cancel_released_inventory": true,
+      "rebook_after_release": true,
+      "checkin_entered_queue": true
+    }
+  },
+  "hospital_phase1_verification": {
+    "project_slug": "hospital_appointment_system",
+    "status": "success",
+    "updated_at": 1781096088293,
+    "fixed_issue": "cancel release SQL now avoids BIGINT UNSIGNED underflow when decrementing booked_count",
+    "checks": {
+      "hospital_deep_smoke": "success",
+      "backend_compile": {
+        "status": "success",
+        "command": "F:\\apache-maven-3.9.16-bin\\bin\\mvn.cmd clean compile -q",
+        "cwd": "generated_projects\\hospital_appointment_system\\backend"
+      },
+      "frontend_build": {
+        "status": "success",
+        "command": "npm run build",
+        "cwd": "generated_projects\\hospital_appointment_system\\frontend",
+        "warnings": [
+          "Rollup chunk-size warning remains informational"
+        ]
+      },
+      "acceptance_smoke_all": {
+        "status": "success",
+        "command": "python run_acceptance_smoke.py --all",
+        "report": "generated_projects\\acceptance_smoke_report.json",
+        "success": 10,
+        "failed": 0
+      },
+      "audit_project": {
+        "status": "success",
+        "command": "python audit_project.py",
+        "report": "AUDIT.md"
+      }
+    },
+    "evidence_files": [
+      "generated_projects\\hospital_appointment_system\\docs\\appointment-inventory-smoke.json",
+      "generated_projects\\hospital_appointment_system\\docs\\appointment-cancel-release-smoke.json",
+      "generated_projects\\hospital_appointment_system\\docs\\visit-queue-smoke.json",
+      "generated_projects\\hospital_appointment_system\\docs\\doctor-schedule-availability-smoke.json",
+      "generated_projects\\hospital_appointment_system\\docs\\hospital-deep-smoke-report.json"
+    ]
   }
 }

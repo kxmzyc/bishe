@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "hospital_appointment_system",
+  "slug": "appointment-inventory-control",
+  "feature_index": 0,
+  "system_name": "Hospital Appointment Registration System",
+  "differentiation_goal": "Focus on departments, doctor schedules, appointment inventory, booking, cancellation, check-in, and queue state.",
+  "feature": "Appointment inventory control that occupies slots on booking and releases them on cancellation.",
+  "frontend_page": "Appointment booking page",
+  "api_focus": "POST /api/schedules",
+  "acceptance_check": "Booking is rejected when appointment slots are full.",
+  "business_flows": [
+    "Administrators maintain departments, doctors, and doctor schedules.",
+    "Patients search available appointment slots by department, doctor, and date.",
+    "Hospital staff process check-in, visit status, no-show, cancellation, and slot release."
+  ],
+  "thesis_angles": [
+    "Appointment slot inventory model",
+    "Doctor schedule conflict control",
+    "Visit queue design"
+  ],
+  "related_features": [
+    "Appointment inventory control that occupies slots on booking and releases them on cancellation.",
+    "Doctor schedule conflict validation for the same doctor and time range.",
+    "Visit queue ordered by appointment time and check-in status."
+  ],
+  "related_frontend_pages": [
+    "Doctor schedule page",
+    "Appointment booking page",
+    "Visit queue page",
+    "Slot statistics page"
+  ],
+  "related_api_focus": [
+    "POST /api/schedules",
+    "GET /api/appointments/available",
+    "POST /api/appointments",
+    "POST /api/appointments/{id}/check-in"
+  ],
+  "related_acceptance_checks": [
+    "Booking is rejected when appointment slots are full.",
+    "Doctor schedules cannot overlap.",
+    "Checked-in appointments enter the visit queue."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781069258505
+}

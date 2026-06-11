@@ -3,6 +3,8 @@ package com.bishefactory.generated.backend.controller;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.bishefactory.generated.backend.common.PageResult;
 import com.bishefactory.generated.backend.common.Result;
+import com.bishefactory.generated.backend.dto.PublishExamRequest;
+import com.bishefactory.generated.backend.dto.PublishExamResult;
 import com.bishefactory.generated.backend.entity.Exam;
 import com.bishefactory.generated.backend.service.ExamService;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -43,6 +45,15 @@ public class ExamController {
     public Result<Exam> create(@RequestBody Exam request) {
         examService.save(request);
         return Result.success(request);
+    }
+
+    @PostMapping("/publish")
+    public Result<PublishExamResult> publish(@RequestBody PublishExamRequest request) {
+        PublishExamResult result = examService.publish(request);
+        if (!result.isValid()) {
+            return Result.fail(String.join("; ", result.getErrors()), result);
+        }
+        return Result.success(result);
     }
 
     @PutMapping("/{id}")

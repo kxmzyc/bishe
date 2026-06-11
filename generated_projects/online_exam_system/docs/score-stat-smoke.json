@@ -1,0 +1,137 @@
+﻿{
+    "checked_at":  "2026-06-09T22:33:00",
+    "api":  "GET /api/stat/exam-score",
+    "all_stats_case":  {
+                           "code":  0,
+                           "message":  "success",
+                           "data":  {
+                                        "examCount":  3,
+                                        "assignedStudentCount":  5,
+                                        "submittedStudentCount":  1,
+                                        "averageScore":  10.00,
+                                        "highestScore":  10.00,
+                                        "passRate":  100.00,
+                                        "exams":  [
+                                                      {
+                                                          "examId":  4,
+                                                          "examName":  "Javaç¨åºè®¾è®¡åå¸çå½å¨æçæµ",
+                                                          "subjectId":  1,
+                                                          "assignedCount":  2,
+                                                          "submittedCount":  0,
+                                                          "averageScore":  0,
+                                                          "highestScore":  0,
+                                                          "passRate":  0
+                                                      },
+                                                      {
+                                                          "examId":  1,
+                                                          "examName":  "Javaç¨åºè®¾è®¡æä¸­èè¯",
+                                                          "subjectId":  1,
+                                                          "assignedCount":  2,
+                                                          "submittedCount":  1,
+                                                          "averageScore":  10.00,
+                                                          "highestScore":  10.00,
+                                                          "passRate":  100.00
+                                                      },
+                                                      {
+                                                          "examId":  2,
+                                                          "examName":  "æ°æ®åºåçéå æµéª",
+                                                          "subjectId":  2,
+                                                          "assignedCount":  1,
+                                                          "submittedCount":  0,
+                                                          "averageScore":  0,
+                                                          "highestScore":  0,
+                                                          "passRate":  0
+                                                      }
+                                                  ],
+                                        "classes":  [
+                                                        {
+                                                            "classId":  1,
+                                                            "assignedCount":  3,
+                                                            "submittedCount":  1,
+                                                            "averageScore":  10.00,
+                                                            "highestScore":  10.00,
+                                                            "passRate":  100.00
+                                                        },
+                                                        {
+                                                            "classId":  2,
+                                                            "assignedCount":  2,
+                                                            "submittedCount":  0,
+                                                            "averageScore":  0,
+                                                            "highestScore":  0,
+                                                            "passRate":  0
+                                                        }
+                                                    ]
+                                    }
+                       },
+    "exam_filter_case":  {
+                             "code":  0,
+                             "message":  "success",
+                             "data":  {
+                                          "examCount":  1,
+                                          "assignedStudentCount":  2,
+                                          "submittedStudentCount":  1,
+                                          "averageScore":  10.00,
+                                          "highestScore":  10.00,
+                                          "passRate":  100.00,
+                                          "exams":  [
+                                                        {
+                                                            "examId":  1,
+                                                            "examName":  "Javaç¨åºè®¾è®¡æä¸­èè¯",
+                                                            "subjectId":  1,
+                                                            "assignedCount":  2,
+                                                            "submittedCount":  1,
+                                                            "averageScore":  10.00,
+                                                            "highestScore":  10.00,
+                                                            "passRate":  100.00
+                                                        }
+                                                    ],
+                                          "classes":  [
+                                                          {
+                                                              "classId":  1,
+                                                              "assignedCount":  1,
+                                                              "submittedCount":  1,
+                                                              "averageScore":  10.00,
+                                                              "highestScore":  10.00,
+                                                              "passRate":  100.00
+                                                          },
+                                                          {
+                                                              "classId":  2,
+                                                              "assignedCount":  1,
+                                                              "submittedCount":  0,
+                                                              "averageScore":  0,
+                                                              "highestScore":  0,
+                                                              "passRate":  0
+                                                          }
+                                                      ]
+                                      }
+                         },
+    "empty_filter_case":  {
+                              "code":  0,
+                              "message":  "success",
+                              "data":  {
+                                           "examCount":  0,
+                                           "assignedStudentCount":  0,
+                                           "submittedStudentCount":  0,
+                                           "averageScore":  0,
+                                           "highestScore":  0,
+                                           "passRate":  0,
+                                           "exams":  [
+
+                                                     ],
+                                           "classes":  [
+
+                                                       ]
+                                       }
+                          },
+    "acceptance":  {
+                       "overall_stats_returned":  true,
+                       "assigned_students_counted":  true,
+                       "submitted_students_counted":  true,
+                       "average_score_calculated":  true,
+                       "highest_score_calculated":  true,
+                       "pass_rate_calculated":  true,
+                       "exam_filter_works":  true,
+                       "class_dimension_returned":  true,
+                       "empty_filter_returns_zero":  true
+                   }
+}

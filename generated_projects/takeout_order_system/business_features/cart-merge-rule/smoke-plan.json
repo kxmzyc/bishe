@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "takeout_order_system",
+  "feature_slug": "cart-merge-rule",
+  "feature_index": 0,
+  "feature": "Cart merge rule that combines identical dishes and blocks checkout when inventory is insufficient.",
+  "stage": "planned",
+  "api_focus": "POST /api/cart/items",
+  "frontend_page": "Cart checkout page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Checkout is rejected when inventory is insufficient.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Cart checkout page can call POST /api/cart/items and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/takeout_order_system/docs/cart-merge-rule-smoke.json"
+}

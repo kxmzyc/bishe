@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "takeout_order_system",
+  "slug": "cart-merge-rule",
+  "feature_index": 0,
+  "system_name": "Takeout Order System",
+  "differentiation_goal": "Focus on menu publishing, cart merge rules, checkout, payment status, merchant acceptance, and delivery state transitions.",
+  "feature": "Cart merge rule that combines identical dishes and blocks checkout when inventory is insufficient.",
+  "frontend_page": "Cart checkout page",
+  "api_focus": "POST /api/cart/items",
+  "acceptance_check": "Checkout is rejected when inventory is insufficient.",
+  "business_flows": [
+    "Merchants maintain categories, dishes, inventory, price, and shelf status.",
+    "Customers browse menus, add dishes to cart, choose address, and submit orders.",
+    "Merchants accept orders and move them through preparing, delivering, completed, or cancelled states."
+  ],
+  "thesis_angles": [
+    "Takeout order state transition design",
+    "Cart and inventory consistency",
+    "Merchant operation statistics"
+  ],
+  "related_features": [
+    "Cart merge rule that combines identical dishes and blocks checkout when inventory is insufficient.",
+    "Order state machine: pending payment, paid, accepted, delivering, completed, cancelled.",
+    "Merchant dashboard for daily order count, sales amount, and top-selling dishes."
+  ],
+  "related_frontend_pages": [
+    "Menu ordering page",
+    "Cart checkout page",
+    "Merchant order desk",
+    "Order progress page"
+  ],
+  "related_api_focus": [
+    "POST /api/cart/items",
+    "POST /api/orders/checkout",
+    "POST /api/orders/{id}/accept",
+    "GET /api/stat/takeout-dashboard"
+  ],
+  "related_acceptance_checks": [
+    "Checkout is rejected when inventory is insufficient.",
+    "Orders can move through the full business state chain.",
+    "Merchants can view daily operating statistics."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781068902109
+}

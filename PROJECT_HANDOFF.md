@@ -1221,3 +1221,451 @@ BUSINESS_BLUEPRINTS.md
 3. Score statistics dashboard
 
 这三个功能跑通后，再把相同方法迁移到其他项目的第一个差异化功能。
+
+## 15. 2026-06-09 Paper composition validation 已完成
+
+本节是当前最新进展。`online_exam_system` 的第一个差异化业务功能已经从后端接口、前端页面到烟测证据跑通。
+
+### 15.1 已新增后端能力
+
+新增文件：
+
+```text
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/dto/ComposeExamPaperRequest.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/dto/ComposeExamPaperResult.java
+```
+
+已修改：
+
+```text
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/common/Result.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/controller/ExamPaperController.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/service/ExamPaperService.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/service/impl/ExamPaperServiceImpl.java
+```
+
+新增接口：
+
+```text
+POST /api/exam-paper/compose
+```
+
+接口行为：
+
+- 校验题目是否重复。
+- 校验题目是否属于同一科目。
+- 校验题目分值合计是否等于目标总分。
+- 校验题型数量是否符合 `typeQuotas`。
+- 校验通过后创建 `exam_paper` 和 `exam_paper_question` 记录。
+- 校验失败时返回结构化 `ComposeExamPaperResult`，不创建试卷。
+
+### 15.2 已新增前端页面
+
+新增文件：
+
+```text
+generated_projects/online_exam_system/frontend/src/views/PaperComposeView.vue
+```
+
+已修改：
+
+```text
+generated_projects/online_exam_system/frontend/src/api/modules/exam_paper.ts
+generated_projects/online_exam_system/frontend/src/router/index.ts
+generated_projects/online_exam_system/frontend/src/App.vue
+generated_projects/online_exam_system/frontend/src/styles/base.css
+```
+
+新增页面入口：
+
+```text
+/paper-compose
+```
+
+页面能力：
+
+- 选择科目、教师、目标总分、及格分。
+- 设置题型数量要求。
+- 从题库选择候选题。
+- 调整每道题在试卷中的分值。
+- 提交后展示校验通过或失败原因。
+
+### 15.3 验证结果
+
+已执行：
+
+```powershell
+cd generated_projects\online_exam_system\backend
+mvn.cmd clean compile -q
+
+cd generated_projects\online_exam_system\frontend
+npm run build
+```
+
+结果：
+
+```text
+backend compile=success
+frontend build=success
+```
+
+烟测证据：
+
+```text
+generated_projects/online_exam_system/docs/paper-compose-smoke.json
+generated_projects/online_exam_system/build_log.json
+```
+
+烟测覆盖：
+
+- `duplicate_question_rejected=true`
+- `subject_mismatch_rejected=true`
+- `total_score_mismatch_rejected=true`
+- `type_quota_mismatch_rejected=true`
+- `valid_paper_created=true`
+
+最新审计已纳入 `Business Feature Samples`：
+
+```powershell
+python audit_project.py
+```
+
+结果：
+
+```text
+Result: all checks passed
+```
+
+### 15.4 下一步建议
+
+现在 `online_exam_system` 已经有第一个非 CRUD 差异化功能样板。下一步优先继续同一项目的第二个业务功能：
+
+```text
+Exam publishing lifecycle
+```
+
+建议目标：
+
+- 新增考试发布接口，例如 `POST /api/exam/publish`。
+- 校验试卷必须存在且启用。
+- 校验考试开始/结束时间合法。
+- 校验目标班级或学生不能为空。
+- 写入或更新 `exam` 与 `exam_student`。
+- 前端新增考试发布向导页面。
+- 增加烟测证据并纳入 `audit_project.py`。
+
+暂时仍不建议同时铺开 10 个项目的业务差异化功能。先把 `online_exam_system` 的三段差异化链路跑完整，再迁移方法。
+
+## 16. 2026-06-09 Exam publishing lifecycle 已完成
+
+`online_exam_system` 的第二个差异化业务功能已经完成。当前在线考试样板已经从“组卷校验”继续推进到“考试发布与考生分配”。
+
+### 16.1 已新增后端能力
+
+新增文件：
+
+```text
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/dto/PublishExamRequest.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/dto/PublishExamResult.java
+```
+
+已修改：
+
+```text
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/controller/ExamController.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/service/ExamService.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/service/impl/ExamServiceImpl.java
+```
+
+新增接口：
+
+```text
+POST /api/exam/publish
+```
+
+接口行为：
+
+- 校验试卷是否存在。
+- 校验试卷是否启用。
+- 校验考试名称、开始时间、结束时间和考试时长。
+- 校验目标班级或目标学生不能为空。
+- 校验请求中的重复学生 ID。
+- 支持按班级展开学生，也支持单独指定学生。
+- 发布成功后创建 `exam`，并批量创建 `exam_student` 分配记录。
+
+### 16.2 已新增前端页面
+
+新增文件：
+
+```text
+generated_projects/online_exam_system/frontend/src/views/ExamPublishView.vue
+```
+
+已修改：
+
+```text
+generated_projects/online_exam_system/frontend/src/api/modules/exam.ts
+generated_projects/online_exam_system/frontend/src/router/index.ts
+generated_projects/online_exam_system/frontend/src/App.vue
+generated_projects/online_exam_system/frontend/src/styles/base.css
+```
+
+新增页面入口：
+
+```text
+/exam-publish
+```
+
+页面能力：
+
+- 选择已启用试卷。
+- 设置考试名称、时间窗口、考试时长、提交次数和备注。
+- 按班级分配考生。
+- 按学生补充分配。
+- 展示预计分配人数和发布结果。
+
+### 16.3 验证结果
+
+已执行：
+
+```powershell
+cd generated_projects\online_exam_system\backend
+mvn.cmd clean compile -q
+
+cd generated_projects\online_exam_system\frontend
+npm run build
+```
+
+结果：
+
+```text
+backend compile=success
+frontend build=success
+```
+
+烟测证据：
+
+```text
+generated_projects/online_exam_system/docs/exam-publish-smoke.json
+generated_projects/online_exam_system/build_log.json
+```
+
+烟测覆盖：
+
+- `paper_missing_rejected=true`
+- `disabled_paper_rejected=true`
+- `invalid_time_window_rejected=true`
+- `empty_target_rejected=true`
+- `duplicate_student_rejected=true`
+- `valid_exam_published=true`
+
+最新审计已纳入 `Business Feature Samples`：
+
+```powershell
+python audit_project.py
+```
+
+结果：
+
+```text
+Result: all checks passed
+```
+
+### 16.4 下一步建议
+
+现在 `online_exam_system` 已经完成两段连续业务链路：
+
+```text
+Paper composition validation -> Exam publishing lifecycle
+```
+
+下一步优先做第三个差异化功能：
+
+```text
+Score statistics dashboard
+```
+
+建议目标：
+
+- 新增统计接口，例如 `GET /api/stat/exam-score`。
+- 按考试、科目、班级统计平均分、最高分、及格率、交卷人数。
+- 复用现有 `exam_record` 和 `exam_student` 数据。
+- 前端新增成绩统计页面。
+- 继续新增烟测证据并纳入 `audit_project.py`。
+
+这一步完成后，`online_exam_system` 就拥有三段可讲清楚、可演示、可审计的非 CRUD 业务链路，再考虑迁移方法到其他项目。
+
+## 17. 2026-06-09 Score statistics dashboard 已完成
+
+`online_exam_system` 的第三个差异化业务功能已经完成。当前在线考试样板已经拥有三段连续非 CRUD 业务链路：
+
+```text
+Paper composition validation -> Exam publishing lifecycle -> Score statistics dashboard
+```
+
+### 17.1 已新增后端能力
+
+新增文件：
+
+```text
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/dto/ExamScoreStatResult.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/service/ScoreStatService.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/service/impl/ScoreStatServiceImpl.java
+generated_projects/online_exam_system/backend/src/main/java/com/bishefactory/generated/backend/controller/StatController.java
+```
+
+新增接口：
+
+```text
+GET /api/stat/exam-score
+GET /api/stat/exam-score?examId=1
+```
+
+接口行为：
+
+- 统计考试数量。
+- 统计应考人数。
+- 统计交卷人数。
+- 计算平均分。
+- 计算最高分。
+- 计算及格率。
+- 输出考试维度统计。
+- 输出班级维度统计。
+- 支持按 `examId` 过滤。
+- 空筛选结果返回 0 值和空列表，不报错。
+
+### 17.2 已新增前端页面
+
+新增文件：
+
+```text
+generated_projects/online_exam_system/frontend/src/api/modules/stat.ts
+generated_projects/online_exam_system/frontend/src/views/ScoreStatView.vue
+```
+
+已修改：
+
+```text
+generated_projects/online_exam_system/frontend/src/router/index.ts
+generated_projects/online_exam_system/frontend/src/App.vue
+generated_projects/online_exam_system/frontend/src/styles/base.css
+```
+
+新增页面入口：
+
+```text
+/score-stat
+```
+
+页面能力：
+
+- 展示考试数量、应考人数、交卷人数、平均分、最高分、及格率。
+- 支持按考试筛选。
+- 展示考试维度统计表。
+- 展示班级维度统计表。
+
+### 17.3 验证结果
+
+已执行：
+
+```powershell
+cd generated_projects\online_exam_system\backend
+mvn.cmd clean compile -q
+
+cd generated_projects\online_exam_system\frontend
+npm run build
+```
+
+结果：
+
+```text
+backend compile=success
+frontend build=success
+```
+
+烟测证据：
+
+```text
+generated_projects/online_exam_system/docs/score-stat-smoke.json
+generated_projects/online_exam_system/build_log.json
+```
+
+烟测覆盖：
+
+- `overall_stats_returned=true`
+- `assigned_students_counted=true`
+- `submitted_students_counted=true`
+- `average_score_calculated=true`
+- `highest_score_calculated=true`
+- `pass_rate_calculated=true`
+- `exam_filter_works=true`
+- `class_dimension_returned=true`
+- `empty_filter_returns_zero=true`
+
+最新审计已纳入 `Business Feature Samples`：
+
+```powershell
+python audit_project.py
+```
+
+结果：
+
+```text
+Result: all checks passed
+```
+
+### 17.4 下一步建议
+
+现在不建议继续只给 `online_exam_system` 手写更多功能。当前更重要的下一步是把这三段差异化功能的经验抽象成流水线能力。
+
+建议进入下一阶段：
+
+```text
+business_feature_scaffold.py
+```
+
+目标不是立刻自动生成所有复杂业务，而是先抽象出稳定模式：
+
+- 读取 `business_blueprints.json`。
+- 为指定项目生成业务功能目录或计划。
+- 生成后端 DTO / Service / Controller 的骨架。
+- 生成前端 API / View / Route 的骨架。
+- 生成 smoke 测试脚本或 smoke JSON 模板。
+- 生成 audit 检查项模板。
+
+建议先不要碰 10 个项目全量自动业务生成。先把 `online_exam_system` 的三段功能整理为可复用模板和生成规则，再选一个新项目迁移第一个差异化功能做试点。
+
+## 18. 2026-06-09 Business Feature Scaffold v1 Completed
+
+Current stage has added the first version of the business feature planning scaffold:
+
+```text
+bishe_factory/business_feature_scaffold.py
+run_business_feature_scaffold.py
+```
+
+This generator does not create complex backend or frontend business code yet. It reads `business_blueprints.json` and turns project-level business differentiation into auditable planning artifacts.
+
+Generated structure:
+
+```text
+generated_projects/{slug}/business_features/{feature_slug}/
+├── feature-plan.json
+├── backend-plan.md
+├── frontend-plan.md
+├── smoke-plan.json
+└── audit-plan.md
+```
+
+`feature-plan.json` records `project_slug`, `slug`, `feature_index`, `differentiation_goal`, `feature`, `frontend_page`, `api_focus`, `acceptance_check`, `business_flows`, and `thesis_angles`. The generator also updates the project `manifest.json` with `business_feature_scaffold.stage=planned` and the planned feature list.
+
+Usage:
+
+```powershell
+python run_business_feature_scaffold.py online_exam_system --feature-index 0
+python run_business_feature_scaffold.py online_exam_system --all
+```
+
+Recommended next step: either upgrade these planning artifacts into real code generation templates for DTO, Service, Controller, frontend API, View, Route, and smoke evidence, or run a second project first to verify that the blueprint-to-plan path migrates cleanly.
+
+`audit_project.py` now checks the new source files, the `online_exam_system` business feature plan directories, required plan files, required `feature-plan.json` fields, and the `manifest.json` `business_feature_scaffold` entry.

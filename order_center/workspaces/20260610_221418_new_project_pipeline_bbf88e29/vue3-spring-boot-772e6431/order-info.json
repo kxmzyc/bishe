@@ -1,0 +1,22 @@
+{
+  "order_id": "20260610_221418_new_project_pipeline_bbf88e29",
+  "kind": "new_project_pipeline",
+  "title": "New Project Pipeline 基于Vue3和Spring Boot的社团活动订单验收系统",
+  "status": "failed",
+  "customer_name": "",
+  "project_name": "基于Vue3和Spring Boot的社团活动订单验收系统",
+  "source_project_slug": "online_exam_system",
+  "notes": "",
+  "source_dir": "pipeline_projects\\vue3-spring-boot-772e6431",
+  "package_name": "vue3-spring-boot-772e6431",
+  "zip_name": "20260610_221418_new_project_pipeline_bbf88e29.zip",
+  "download_url": "/api/orders/20260610_221418_new_project_pipeline_bbf88e29/download",
+  "created_at": "2026-06-10T22:14:19+08:00",
+  "updated_at": "2026-06-10T22:14:19+08:00",
+  "metadata": {
+    "output_slug": "vue3-spring-boot-772e6431",
+    "template_slug": "online_exam_system",
+    "status_count": 9,
+    "backend_compile": "failed"
+  }
+}

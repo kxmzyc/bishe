@@ -3,8 +3,11 @@ package com.bishefactory.generated.backend.controller;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.bishefactory.generated.backend.common.PageResult;
 import com.bishefactory.generated.backend.common.Result;
+import com.bishefactory.generated.backend.dto.AppointmentInventoryControlResult;
 import com.bishefactory.generated.backend.entity.Appointment;
 import com.bishefactory.generated.backend.service.AppointmentService;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -56,5 +59,20 @@ public class AppointmentController {
     public Result<Void> remove(@PathVariable Long id) {
         appointmentService.removeById(id);
         return Result.success();
+    }
+
+    @PostMapping("/{id}/cancel")
+    public Result<AppointmentInventoryControlResult> cancel(
+            @PathVariable Long id,
+            @RequestBody(required = false) Map<String, Object> payload
+    ) {
+        AppointmentInventoryControlResult result = appointmentService.cancelAppointment(
+                id,
+                payload == null ? new LinkedHashMap<>() : payload
+        );
+        if (!result.isAccepted()) {
+            return Result.fail(String.join("; ", result.getErrors()));
+        }
+        return Result.success(result);
     }
 }

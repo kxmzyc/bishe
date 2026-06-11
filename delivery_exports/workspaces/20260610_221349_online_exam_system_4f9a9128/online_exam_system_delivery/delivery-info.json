@@ -1,0 +1,11 @@
+{
+  "export_id": "20260610_221349_online_exam_system_4f9a9128",
+  "source_project_slug": "online_exam_system",
+  "source_system_name": "基于Vue3和Spring Boot的在线考试系统",
+  "customer_name": "订单验收客户",
+  "project_name": "订单验收考试系统",
+  "contact": "demo",
+  "notes": "order center smoke",
+  "created_at": "2026-06-10T22:13:49+08:00",
+  "copy_policy": "Excluded node_modules, target, dist, caches, and local IDE files."
+}

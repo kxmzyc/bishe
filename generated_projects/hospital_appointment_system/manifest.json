@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的医院预约挂号系统",
+  "topic": "基于Vue3和SpringBoot的医院预约挂号系统",
   "system_name": "基于Vue3和Spring Boot的医院预约挂号系统",
   "slug": "hospital_appointment_system",
   "backend_dir": "generated_projects\\hospital_appointment_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899303
+  "frontend_generated_at": 1781065899876,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781069258514,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "appointment-inventory-control",
+        "feature": "Appointment inventory control that occupies slots on booking and releases them on cancellation.",
+        "frontend_page": "Appointment booking page",
+        "api_focus": "POST /api/schedules",
+        "acceptance_check": "Booking is rejected when appointment slots are full.",
+        "plan_dir": "generated_projects\\hospital_appointment_system\\business_features\\appointment-inventory-control",
+        "generated_at": 1781069258505
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "doctor-schedule-conflict-validation",
+        "feature": "Doctor schedule conflict validation for the same doctor and time range.",
+        "frontend_page": "Doctor schedule page",
+        "api_focus": "GET /api/appointments/available",
+        "acceptance_check": "Doctor schedules cannot overlap.",
+        "plan_dir": "generated_projects\\hospital_appointment_system\\business_features\\doctor-schedule-conflict-validation",
+        "generated_at": 1781069258508
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "visit-queue-ordered",
+        "feature": "Visit queue ordered by appointment time and check-in status.",
+        "frontend_page": "Visit queue page",
+        "api_focus": "POST /api/appointments/{id}/check-in",
+        "acceptance_check": "Checked-in appointments enter the visit queue.",
+        "plan_dir": "generated_projects\\hospital_appointment_system\\business_features\\visit-queue-ordered",
+        "generated_at": 1781069258511
+      }
+    ]
+  }
 }

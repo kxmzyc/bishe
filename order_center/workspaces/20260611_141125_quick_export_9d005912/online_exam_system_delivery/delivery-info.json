@@ -1,0 +1,34 @@
+{
+  "export_id": "20260611_141124_online_exam_system_98fa5ee2",
+  "source_project_slug": "online_exam_system",
+  "source_system_name": "基于Vue3和Spring Boot的在线考试系统",
+  "customer_name": "delivery-docs-smoke",
+  "project_name": "在线考试管理系统",
+  "contact": "local-smoke",
+  "notes": "delivery docs automation smoke",
+  "created_at": "2026-06-11T14:11:24+08:00",
+  "copy_policy": "Excluded node_modules, target, dist, caches, and local IDE files.",
+  "delivery_docs": {
+    "status": "written",
+    "runnable": true,
+    "is_failed": false,
+    "critical_missing": [],
+    "generated_files": [
+      "00-先看我-启动说明.md",
+      "README.md",
+      "docs/01-电脑环境准备-Windows.md",
+      "docs/02-导入数据库.md",
+      "docs/03-启动后端.md",
+      "docs/04-启动前端.md",
+      "docs/05-演示账号和功能入口.md",
+      "docs/06-常见问题排查.md",
+      "docs/07-项目结构说明.md",
+      "docs/08-交付验收清单.md",
+      "docs/BUILD_AND_AUDIT_REPORT.md",
+      "docs/ORDER_INFO_READABLE.md",
+      "scripts/check-env.bat",
+      "scripts/start-backend.bat",
+      "scripts/start-frontend.bat"
+    ]
+  }
+}

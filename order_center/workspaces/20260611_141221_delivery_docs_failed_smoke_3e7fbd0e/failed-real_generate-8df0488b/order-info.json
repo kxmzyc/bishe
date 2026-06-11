@@ -1,0 +1,47 @@
+{
+  "order_id": "20260611_141221_delivery_docs_failed_smoke_3e7fbd0e",
+  "kind": "delivery_docs_failed_smoke",
+  "title": "Delivery docs failed package smoke",
+  "status": "failed",
+  "customer_name": "",
+  "project_name": "失败包文档验收",
+  "source_project_slug": "",
+  "notes": "delivery docs failed package behavior smoke",
+  "source_dir": "pipeline_projects\\failed-real_generate-8df0488b",
+  "package_name": "failed-real_generate-8df0488b",
+  "zip_name": "20260611_141221_delivery_docs_failed_smoke_3e7fbd0e.zip",
+  "download_url": "/api/orders/20260611_141221_delivery_docs_failed_smoke_3e7fbd0e/download",
+  "created_at": "2026-06-11T14:12:21+08:00",
+  "updated_at": "2026-06-11T14:12:21+08:00",
+  "delivery_docs": {
+    "status": "written",
+    "runnable": false,
+    "is_failed": true,
+    "critical_missing": [
+      "backend/ 目录",
+      "backend/src/main/resources/application.yml",
+      "backend/src/main/resources/db/init-db.sql",
+      "frontend/ 目录"
+    ],
+    "generated_files": [
+      "00-先看我-启动说明.md",
+      "README.md",
+      "docs/01-电脑环境准备-Windows.md",
+      "docs/02-导入数据库.md",
+      "docs/03-启动后端.md",
+      "docs/04-启动前端.md",
+      "docs/05-演示账号和功能入口.md",
+      "docs/06-常见问题排查.md",
+      "docs/07-项目结构说明.md",
+      "docs/08-交付验收清单.md",
+      "docs/BUILD_AND_AUDIT_REPORT.md",
+      "docs/ORDER_INFO_READABLE.md",
+      "scripts/check-env.bat",
+      "scripts/start-backend.bat",
+      "scripts/start-frontend.bat"
+    ]
+  },
+  "metadata": {
+    "source": "delivery_docs_acceptance"
+  }
+}

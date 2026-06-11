@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "student_score_system",
+  "slug": "gpa-conversion",
+  "feature_index": 1,
+  "system_name": "Student Score Management System",
+  "differentiation_goal": "Focus on score entry, review, GPA conversion, ranking, and academic warning.",
+  "feature": "GPA conversion based on score range and course credit.",
+  "frontend_page": "GPA ranking page",
+  "api_focus": "GET /api/stat/gpa",
+  "acceptance_check": "GPA and class ranking can be calculated.",
+  "business_flows": [
+    "Teachers enter course scores and submit them for review.",
+    "Academic staff review scores; approved scores become visible to students.",
+    "The system summarizes GPA, ranking, and academic warnings by course, class, and term."
+  ],
+  "thesis_angles": [
+    "Score review workflow design",
+    "GPA calculation model",
+    "Academic warning mechanism"
+  ],
+  "related_features": [
+    "Score review workflow: draft, pending review, approved, returned.",
+    "GPA conversion based on score range and course credit.",
+    "Academic warning for low score threshold or excessive failed courses."
+  ],
+  "related_frontend_pages": [
+    "Score entry page",
+    "Score review page",
+    "GPA ranking page",
+    "Academic warning page"
+  ],
+  "related_api_focus": [
+    "POST /api/scores/import",
+    "POST /api/scores/{id}/review",
+    "GET /api/stat/gpa",
+    "GET /api/stat/score-warning"
+  ],
+  "related_acceptance_checks": [
+    "Unapproved scores are hidden from students.",
+    "GPA and class ranking can be calculated.",
+    "Low-score students appear in the warning list."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781069172946
+}

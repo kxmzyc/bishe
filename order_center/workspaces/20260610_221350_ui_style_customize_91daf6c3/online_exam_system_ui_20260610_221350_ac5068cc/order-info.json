@@ -1,0 +1,23 @@
+{
+  "order_id": "20260610_221350_ui_style_customize_91daf6c3",
+  "kind": "ui_style_customize",
+  "title": "UI Style Customize 订单中心 UI 定制系统",
+  "status": "completed",
+  "customer_name": "",
+  "project_name": "订单中心 UI 定制系统",
+  "source_project_slug": "online_exam_system",
+  "notes": "",
+  "source_dir": "customized_projects\\online_exam_system_ui_20260610_221350_ac5068cc",
+  "package_name": "online_exam_system_ui_20260610_221350_ac5068cc",
+  "zip_name": "20260610_221350_ui_style_customize_91daf6c3.zip",
+  "download_url": "/api/orders/20260610_221350_ui_style_customize_91daf6c3/download",
+  "created_at": "2026-06-10T22:13:50+08:00",
+  "updated_at": "2026-06-10T22:13:50+08:00",
+  "metadata": {
+    "customization_id": "online_exam_system_ui_20260610_221350_ac5068cc",
+    "theme_color": "#2563eb",
+    "layout_template": "split_workbench",
+    "login_template": "admin_terminal",
+    "text_replacements": 6
+  }
+}

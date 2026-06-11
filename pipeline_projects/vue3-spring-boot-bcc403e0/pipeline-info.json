@@ -1,0 +1,117 @@
+{
+  "topic": "基于Vue3和Spring Boot的社团活动模板模式复验系统",
+  "output_slug": "vue3-spring-boot-bcc403e0",
+  "output_dir": "pipeline_projects\\vue3-spring-boot-bcc403e0",
+  "template_slug": "online_exam_system",
+  "created_at": "2026-06-10T22:25:15+08:00",
+  "statuses": [
+    {
+      "key": "topic_received",
+      "label": "Topic received",
+      "status": "completed",
+      "detail": "基于Vue3和Spring Boot的社团活动模板模式复验系统",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "slug_created",
+      "label": "Project slug created",
+      "status": "completed",
+      "detail": "vue3-spring-boot-bcc403e0",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "template_selected",
+      "label": "Template project selected",
+      "status": "completed",
+      "detail": "online_exam_system",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "project_copied",
+      "label": "Project files copied",
+      "status": "completed",
+      "detail": "pipeline_projects\\vue3-spring-boot-bcc403e0",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "metadata_replaced",
+      "label": "Metadata replaced",
+      "status": "completed",
+      "detail": "6 text replacements",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "backend_prepared",
+      "label": "Backend prepared",
+      "status": "completed",
+      "detail": "pom.xml artifactId updated",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "frontend_prepared",
+      "label": "Frontend prepared",
+      "status": "completed",
+      "detail": "package.json name updated",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:07+08:00"
+    },
+    {
+      "key": "backend_compile",
+      "label": "Backend compile",
+      "status": "success",
+      "detail": "returncode=0",
+      "started_at": "2026-06-10T22:25:07+08:00",
+      "finished_at": "2026-06-10T22:25:15+08:00"
+    },
+    {
+      "key": "delivery_summary",
+      "label": "Delivery summary written",
+      "status": "completed",
+      "detail": "pipeline-info.json written",
+      "started_at": "2026-06-10T22:25:15+08:00",
+      "finished_at": "2026-06-10T22:25:15+08:00"
+    }
+  ],
+  "backend_compile": {
+    "command": "mvn clean compile -q",
+    "started_at": "2026-06-10T22:25:07+08:00",
+    "finished_at": "2026-06-10T22:25:15+08:00",
+    "status": "success",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "status": "completed",
+  "order_id": "20260610_222515_new_project_pipeline_32b7e841",
+  "order_download_url": "/api/orders/20260610_222515_new_project_pipeline_32b7e841/download",
+  "order": {
+    "order_id": "20260610_222515_new_project_pipeline_32b7e841",
+    "kind": "new_project_pipeline",
+    "title": "New Project Pipeline 基于Vue3和Spring Boot的社团活动模板模式复验系统",
+    "status": "completed",
+    "customer_name": "",
+    "project_name": "基于Vue3和Spring Boot的社团活动模板模式复验系统",
+    "source_project_slug": "online_exam_system",
+    "notes": "",
+    "source_dir": "pipeline_projects\\vue3-spring-boot-bcc403e0",
+    "package_name": "vue3-spring-boot-bcc403e0",
+    "zip_name": "20260610_222515_new_project_pipeline_32b7e841.zip",
+    "download_url": "/api/orders/20260610_222515_new_project_pipeline_32b7e841/download",
+    "created_at": "2026-06-10T22:25:16+08:00",
+    "updated_at": "2026-06-10T22:25:16+08:00",
+    "metadata": {
+      "output_slug": "vue3-spring-boot-bcc403e0",
+      "template_slug": "online_exam_system",
+      "status_count": 9,
+      "backend_compile": "success"
+    },
+    "packaged_file_count": 153,
+    "zip_size": 164081
+  }
+}

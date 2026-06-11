@@ -1,0 +1,21 @@
+{
+  "job_id": "20260611_123253_quick_export_338aa2ab",
+  "kind": "quick_export",
+  "status": "failed",
+  "payload": {
+    "project_slug": "online_exam_system",
+    "customer_name": "Async Smoke Customer",
+    "project_name": "Async Smoke Online Exam",
+    "contact": "console-smoke",
+    "notes": "async job smoke test"
+  },
+  "result": null,
+  "error": "interrupted during async smoke test before job_manager write-lock fix",
+  "traceback": "PermissionError while replacing the job JSON on Windows; fixed by guarding job reads and writes with a reentrant lock.",
+  "order_id": "",
+  "order_download_url": "",
+  "created_at": "2026-06-11T12:32:53+08:00",
+  "updated_at": "2026-06-11T12:46:00+08:00",
+  "started_at": "",
+  "finished_at": "2026-06-11T12:46:00+08:00"
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "lost_found_platform",
+  "feature_slug": "lost-found-matching",
+  "feature_index": 0,
+  "feature": "Lost/found matching based on category, location, time window, and keywords.",
+  "stage": "planned",
+  "api_focus": "POST /api/lost-found/publish",
+  "frontend_page": "Lost/found publishing page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Publishing a record can generate similar candidate matches.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Lost/found publishing page can call POST /api/lost-found/publish and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/lost_found_platform/docs/lost-found-matching-smoke.json"
+}

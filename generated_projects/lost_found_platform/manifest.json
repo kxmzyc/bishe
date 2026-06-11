@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的高校失物招领平台",
+  "topic": "基于Vue3和SpringBoot的高校失物招领平台",
   "system_name": "基于Vue3和Spring Boot的高校失物招领平台",
   "slug": "lost_found_platform",
   "backend_dir": "generated_projects\\lost_found_platform\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899588
+  "frontend_generated_at": 1781065895250,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781068949256,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "lost-found-matching",
+        "feature": "Lost/found matching based on category, location, time window, and keywords.",
+        "frontend_page": "Lost/found publishing page",
+        "api_focus": "POST /api/lost-found/publish",
+        "acceptance_check": "Publishing a record can generate similar candidate matches.",
+        "plan_dir": "generated_projects\\lost_found_platform\\business_features\\lost-found-matching",
+        "generated_at": 1781068949244
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "claim-review-states",
+        "feature": "Claim review states: pending, approved, rejected, returned.",
+        "frontend_page": "Claim review page",
+        "api_focus": "POST /api/claim/{id}/review",
+        "acceptance_check": "Claims must pass review before completion.",
+        "plan_dir": "generated_projects\\lost_found_platform\\business_features\\claim-review-states",
+        "generated_at": 1781068949249
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "campus-location-filters",
+        "feature": "Campus location filters for teaching buildings, dormitories, dining halls, and sports areas.",
+        "frontend_page": "Location filter page",
+        "api_focus": "GET /api/location/tree",
+        "acceptance_check": "Records can be searched by category and campus location.",
+        "plan_dir": "generated_projects\\lost_found_platform\\business_features\\campus-location-filters",
+        "generated_at": 1781068949253
+      }
+    ]
+  }
 }

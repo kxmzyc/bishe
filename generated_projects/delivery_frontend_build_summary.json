@@ -1,0 +1,118 @@
+{
+  "started_at": 1781092291180,
+  "projects": {
+    "campus_forum_system": {
+      "project_slug": "campus_forum_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\campus_forum_system\\frontend",
+      "started_at": 1781092291189,
+      "status": "success",
+      "finished_at": 1781092305640,
+      "returncode": 0,
+      "stdout": "\n> campus_forum_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1690 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.42 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.33 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-D7Ahv1_C.js   \u001b[39m\u001b[1m\u001b[33m1,153.28 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 369.84 kB\u001b[22m\n\u001b[32m✓ built in 9.02s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "campus_recruitment_system": {
+      "project_slug": "campus_recruitment_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\campus_recruitment_system\\frontend",
+      "started_at": 1781092305645,
+      "status": "success",
+      "finished_at": 1781092320241,
+      "returncode": 0,
+      "stdout": "\n> campus_recruitment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1699 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-DiRGpMz_.js   \u001b[39m\u001b[1m\u001b[33m1,183.71 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 373.80 kB\u001b[22m\n\u001b[32m✓ built in 8.83s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "dormitory_management_system": {
+      "project_slug": "dormitory_management_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\dormitory_management_system\\frontend",
+      "started_at": 1781092320248,
+      "status": "success",
+      "finished_at": 1781092334791,
+      "returncode": 0,
+      "stdout": "\n> dormitory_management_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1696 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.42 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.33 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-DZklOQl0.js   \u001b[39m\u001b[1m\u001b[33m1,168.69 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 373.12 kB\u001b[22m\n\u001b[32m✓ built in 8.65s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "hospital_appointment_system": {
+      "project_slug": "hospital_appointment_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\hospital_appointment_system\\frontend",
+      "started_at": 1781092334798,
+      "status": "success",
+      "finished_at": 1781092349898,
+      "returncode": 0,
+      "stdout": "\n> hospital_appointment_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-99luF0Kr.js   \u001b[39m\u001b[1m\u001b[33m1,170.17 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 374.24 kB\u001b[22m\n\u001b[32m✓ built in 9.08s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "library_borrow_system": {
+      "project_slug": "library_borrow_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\library_borrow_system\\frontend",
+      "started_at": 1781092349904,
+      "status": "success",
+      "finished_at": 1781092363369,
+      "returncode": 0,
+      "stdout": "\n> library_borrow_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-DiHutgYi.js   \u001b[39m\u001b[1m\u001b[33m1,158.05 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 370.09 kB\u001b[22m\n\u001b[32m✓ built in 8.24s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "lost_found_platform": {
+      "project_slug": "lost_found_platform",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\lost_found_platform\\frontend",
+      "started_at": 1781092363374,
+      "status": "success",
+      "finished_at": 1781092376954,
+      "returncode": 0,
+      "stdout": "\n> lost_found_platform-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.35 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-qZKNZI3B.js   \u001b[39m\u001b[1m\u001b[33m1,163.07 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 371.73 kB\u001b[22m\n\u001b[32m✓ built in 8.20s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "online_exam_system": {
+      "project_slug": "online_exam_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\online_exam_system\\frontend",
+      "started_at": 1781092376963,
+      "status": "success",
+      "finished_at": 1781092390925,
+      "returncode": 0,
+      "stdout": "\n> online_exam_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1691 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.42 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.33 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-5Eu8fXjI.css  \u001b[39m\u001b[1m\u001b[2m  363.13 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  49.13 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-TmaJJImd.js   \u001b[39m\u001b[1m\u001b[33m1,179.76 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 376.80 kB\u001b[22m\n\u001b[32m✓ built in 8.37s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "student_score_system": {
+      "project_slug": "student_score_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\student_score_system\\frontend",
+      "started_at": 1781092390933,
+      "status": "success",
+      "finished_at": 1781092404568,
+      "returncode": 0,
+      "stdout": "\n> student_score_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1690 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-DKjAqsxd.js   \u001b[39m\u001b[1m\u001b[33m1,155.06 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 369.76 kB\u001b[22m\n\u001b[32m✓ built in 7.98s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "takeout_order_system": {
+      "project_slug": "takeout_order_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\takeout_order_system\\frontend",
+      "started_at": 1781092404574,
+      "status": "success",
+      "finished_at": 1781092418440,
+      "returncode": 0,
+      "stdout": "\n> takeout_order_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.42 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.33 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-73SErNTl.js   \u001b[39m\u001b[1m\u001b[33m1,170.90 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 372.78 kB\u001b[22m\n\u001b[32m✓ built in 7.96s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    "used_book_trade_system": {
+      "project_slug": "used_book_trade_system",
+      "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+      "cwd": "generated_projects\\used_book_trade_system\\frontend",
+      "started_at": 1781092418444,
+      "status": "success",
+      "finished_at": 1781092431667,
+      "returncode": 0,
+      "stdout": "\n> used_book_trade_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1693 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.34 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-BvhO37S4.css  \u001b[39m\u001b[1m\u001b[2m  361.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  48.94 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-CwqwFOAJ.js   \u001b[39m\u001b[1m\u001b[33m1,161.13 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 371.12 kB\u001b[22m\n\u001b[32m✓ built in 7.92s\u001b[39m\n",
+      "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    }
+  },
+  "finished_at": 1781092431669,
+  "success": 10,
+  "failed": 0
+}

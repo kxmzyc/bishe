@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "lost_found_platform",
+  "feature_slug": "claim-review-states",
+  "feature_index": 1,
+  "feature": "Claim review states: pending, approved, rejected, returned.",
+  "stage": "planned",
+  "api_focus": "POST /api/claim/{id}/review",
+  "frontend_page": "Claim review page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Claims must pass review before completion.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Claim review page can call POST /api/claim/{id}/review and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/lost_found_platform/docs/claim-review-states-smoke.json"
+}

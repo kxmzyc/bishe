@@ -3,31 +3,68 @@
     <aside class="sidebar">
       <div class="brand">
         <strong>基于Vue3和Spring Boot的图书借阅管理系统</strong>
-        <span>Bishe Factory</span>
+        <span>Vue3 Admin Scaffold</span>
       </div>
       <nav>
-        <RouterLink to="/">工作台</RouterLink>
+        <RouterLink to="/">
+          <span>工作台</span>
+          <small>dashboard</small>
+        </RouterLink>
+        <RouterLink to="/sys-user">
+          <span>系统用户</span>
+          <small>sys_user</small>
+        </RouterLink>
+        <RouterLink to="/sys-role">
+          <span>系统角色</span>
+          <small>sys_role</small>
+        </RouterLink>
+        <RouterLink to="/sys-user-role">
+          <span>用户角色关联</span>
+          <small>sys_user_role</small>
+        </RouterLink>
+        <RouterLink to="/book-category">
+          <span>图书分类</span>
+          <small>book_category</small>
+        </RouterLink>
+        <RouterLink to="/publisher">
+          <span>出版社</span>
+          <small>publisher</small>
+        </RouterLink>
+        <RouterLink to="/book">
+          <span>图书书目</span>
+          <small>book</small>
+        </RouterLink>
+        <RouterLink to="/book-copy">
+          <span>图书副本</span>
+          <small>book_copy</small>
+        </RouterLink>
+        <RouterLink to="/borrow-record">
+          <span>借阅记录</span>
+          <small>borrow_record</small>
+        </RouterLink>
+        <RouterLink to="/reservation">
+          <span>图书预约</span>
+          <small>reservation</small>
+        </RouterLink>
+        <RouterLink to="/fine-record">
+          <span>罚款记录</span>
+          <small>fine_record</small>
+        </RouterLink>
+        <RouterLink to="/announcement">
+          <span>系统公告</span>
+          <small>announcement</small>
+        </RouterLink>
       </nav>
     </aside>
     <section class="workspace">
       <header class="topbar">
-        <h1>基于Vue3和Spring Boot的图书借阅管理系统</h1>
-        <el-tag type="success" effect="plain">Vue3 Skeleton</el-tag>
+        <div>
+          <p>Bishe Factory</p>
+          <h1>基于Vue3和Spring Boot的图书借阅管理系统</h1>
+        </div>
+        <el-tag type="success" effect="plain">CRUD Ready</el-tag>
       </header>
       <RouterView />
-      <section class="schema-preview">
-        <h2>数据模块</h2>
-        <ul>
-        <li>系统用户表，存储读者和管理员的基础账号信息<span>sys_user</span></li>
-        <li>系统角色表，存储管理员和读者等权限角色信息<span>sys_role</span></li>
-        <li>用户角色关联表，用于实现用户与角色的多对多关系<span>sys_user_role</span></li>
-        <li>图书分类表，维护图书的层级分类信息<span>book_category</span></li>
-        <li>出版社表，存储图书出版社的基础信息<span>publisher</span></li>
-        <li>图书书目表，存储图书的标准化书目信息，一条记录表示一种图书<span>book</span></li>
-        <li>图书副本表，存储每一本实体馆藏图书的状态和位置<span>book_copy</span></li>
-        <li>借阅记录表，记录读者借书、续借、归还及逾期等核心业务数据<span>borrow_record</span></li>
-        </ul>
-      </section>
     </section>
   </main>
 </template>

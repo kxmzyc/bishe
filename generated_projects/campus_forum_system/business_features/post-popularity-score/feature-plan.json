@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "campus_forum_system",
+  "slug": "post-popularity-score",
+  "feature_index": 0,
+  "system_name": "Campus Forum System",
+  "differentiation_goal": "Focus on posts, comments, likes, reports, board governance, and content popularity.",
+  "feature": "Post popularity score based on views, comments, likes, and time decay.",
+  "frontend_page": "Post detail page",
+  "api_focus": "POST /api/posts/{id}/like",
+  "acceptance_check": "Likes and comments affect post popularity.",
+  "business_flows": [
+    "Users publish posts in boards with tags, pinned status, and featured status.",
+    "Users comment, like, and collect posts, and the system updates post popularity.",
+    "Administrators review reports and hide, delete, reject, or restore content."
+  ],
+  "thesis_angles": [
+    "Campus forum content governance",
+    "Post popularity calculation",
+    "Report review workflow design"
+  ],
+  "related_features": [
+    "Post popularity score based on views, comments, likes, and time decay.",
+    "Report review workflow: pending, hidden, rejected, restored.",
+    "Board governance with moderator permissions, pinned posts, featured posts, and locked posts."
+  ],
+  "related_frontend_pages": [
+    "Forum feed page",
+    "Post detail page",
+    "Report review desk",
+    "Board management page"
+  ],
+  "related_api_focus": [
+    "POST /api/posts/{id}/like",
+    "POST /api/posts/{id}/report",
+    "POST /api/reports/{id}/review",
+    "GET /api/posts/hot"
+  ],
+  "related_acceptance_checks": [
+    "Likes and comments affect post popularity.",
+    "Reports must be reviewed before final action.",
+    "Administrators can pin and lock posts."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781069088560
+}

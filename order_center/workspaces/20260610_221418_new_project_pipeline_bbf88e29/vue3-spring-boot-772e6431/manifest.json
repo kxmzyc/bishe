@@ -1,0 +1,81 @@
+{
+  "topic": "基于Vue3和Spring Boot的社团活动订单验收系统",
+  "system_name": "基于Vue3和Spring Boot的社团活动订单验收系统",
+  "slug": "vue3-spring-boot-772e6431",
+  "backend_dir": "pipeline_projects\\vue3-spring-boot-772e6431\\backend",
+  "base_package": "com.bishefactory.generated.backend",
+  "tables": 11,
+  "generated_at": 1780997568153,
+  "frontend_dir": "pipeline_projects\\vue3-spring-boot-772e6431\\frontend",
+  "frontend_stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "Axios",
+    "Vue Router"
+  ],
+  "frontend_generated_at": 1781002506272,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781016968630,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "paper-composition-validation",
+        "feature": "Paper composition validation for duplicate questions, question type quota, total score, and subject consistency.",
+        "frontend_page": "Paper composition workspace",
+        "api_focus": "POST /api/exam-paper/compose",
+        "acceptance_check": "A paper can be created only when total score and question rules are valid.",
+        "plan_dir": "generated_projects\\online_exam_system\\business_features\\paper-composition-validation",
+        "generated_at": 1781016968618
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "exam-lifecycle-states",
+        "feature": "Exam lifecycle states: draft, published, active, ended, archived.",
+        "frontend_page": "Exam publishing wizard",
+        "api_focus": "POST /api/exam/publish",
+        "acceptance_check": "An exam can be published only for valid target students and time windows.",
+        "plan_dir": "generated_projects\\online_exam_system\\business_features\\exam-lifecycle-states",
+        "generated_at": 1781016968623
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "score-dashboard",
+        "feature": "Score dashboard by subject, class, student, average score, highest score, and pass rate.",
+        "frontend_page": "Score analysis page",
+        "api_focus": "GET /api/stat/exam-score",
+        "acceptance_check": "Submitted answers create score records and score statistics.",
+        "plan_dir": "generated_projects\\online_exam_system\\business_features\\score-dashboard",
+        "generated_at": 1781016968627
+      }
+    ]
+  },
+  "business_feature_code_scaffold": {
+    "stage": "code_skeleton",
+    "source": "business_features/*/feature-plan.json",
+    "generated_at": 1781065411863,
+    "features": [
+      {
+        "stage": "code_skeleton",
+        "feature_index": 0,
+        "slug": "paper-composition-validation",
+        "api_focus": "POST /api/exam-paper/compose",
+        "frontend_page": "Paper composition workspace",
+        "code_dir": "generated_projects\\online_exam_system\\business_features\\paper-composition-validation\\code_scaffold",
+        "generated_at": 1781065411863
+      }
+    ]
+  },
+  "pipeline": {
+    "source_template_slug": "online_exam_system",
+    "generated_at": "2026-06-10T22:14:15+08:00",
+    "mode": "console_new_project_pipeline"
+  }
+}

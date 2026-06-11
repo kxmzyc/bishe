@@ -1,0 +1,14 @@
+{
+  "topic": "cs2电竞管理系统",
+  "dir_name": "cs2电竞管理系统",
+  "model": "gpt-5.5",
+  "base_url": "https://xunsuan.online",
+  "generated_at": 1781169417372,
+  "status": "failed",
+  "database_warnings": [],
+  "backend_warnings": [],
+  "errors": [
+    "backend: HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}",
+    "database: HTTP 403: {\"code\":\"GROUP_DISABLED\",\"message\":\"API Key 所属分组已停用\"}"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "topic": "基于Vue3和Spring Boot的校园论坛系统",
+  "topic": "基于Vue3和SpringBoot的校园论坛系统",
   "system_name": "基于Vue3和Spring Boot的校园论坛系统",
   "slug": "campus_forum_system",
   "backend_dir": "generated_projects\\campus_forum_system\\backend",
@@ -15,5 +15,46 @@
     "Axios",
     "Vue Router"
   ],
-  "frontend_generated_at": 1780997899556
+  "frontend_generated_at": 1781065897153,
+  "frontend_stage": "crud",
+  "business_feature_scaffold": {
+    "stage": "planned",
+    "source": "business_blueprints.json",
+    "generated_at": 1781069088569,
+    "features": [
+      {
+        "stage": "planned",
+        "feature_index": 0,
+        "slug": "post-popularity-score",
+        "feature": "Post popularity score based on views, comments, likes, and time decay.",
+        "frontend_page": "Post detail page",
+        "api_focus": "POST /api/posts/{id}/like",
+        "acceptance_check": "Likes and comments affect post popularity.",
+        "plan_dir": "generated_projects\\campus_forum_system\\business_features\\post-popularity-score",
+        "generated_at": 1781069088560
+      },
+      {
+        "stage": "planned",
+        "feature_index": 1,
+        "slug": "report-review-workflow",
+        "feature": "Report review workflow: pending, hidden, rejected, restored.",
+        "frontend_page": "Report review desk",
+        "api_focus": "POST /api/posts/{id}/report",
+        "acceptance_check": "Reports must be reviewed before final action.",
+        "plan_dir": "generated_projects\\campus_forum_system\\business_features\\report-review-workflow",
+        "generated_at": 1781069088563
+      },
+      {
+        "stage": "planned",
+        "feature_index": 2,
+        "slug": "board-governance",
+        "feature": "Board governance with moderator permissions, pinned posts, featured posts, and locked posts.",
+        "frontend_page": "Board management page",
+        "api_focus": "POST /api/posts/{id}/like",
+        "acceptance_check": "Administrators can pin and lock posts.",
+        "plan_dir": "generated_projects\\campus_forum_system\\business_features\\board-governance",
+        "generated_at": 1781069088566
+      }
+    ]
+  }
 }

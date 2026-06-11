@@ -1,0 +1,21 @@
+{
+  "order_id": "20260610_221350_quick_export_4ef061f1",
+  "kind": "quick_export",
+  "title": "Quick Export online_exam_system",
+  "status": "completed",
+  "customer_name": "订单验收客户",
+  "project_name": "订单验收考试系统",
+  "source_project_slug": "online_exam_system",
+  "notes": "order center smoke",
+  "source_dir": "delivery_exports\\workspaces\\20260610_221349_online_exam_system_4f9a9128\\online_exam_system_delivery",
+  "package_name": "online_exam_system_delivery",
+  "zip_name": "20260610_221350_quick_export_4ef061f1.zip",
+  "download_url": "/api/orders/20260610_221350_quick_export_4ef061f1/download",
+  "created_at": "2026-06-10T22:13:50+08:00",
+  "updated_at": "2026-06-10T22:13:50+08:00",
+  "metadata": {
+    "export_id": "20260610_221349_online_exam_system_4f9a9128",
+    "legacy_zip_name": "20260610_221349_online_exam_system_4f9a9128.zip",
+    "legacy_download_url": "/api/quick-export/20260610_221349_online_exam_system_4f9a9128/download"
+  }
+}

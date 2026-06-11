@@ -1,0 +1,19 @@
+{
+  "job_id": "20260611_123942_quick_export_f9d272d5",
+  "kind": "quick_export",
+  "status": "failed",
+  "payload": {
+    "project_slug": "missing_project",
+    "customer_name": "Async Smoke Customer",
+    "project_name": "Failure Smoke"
+  },
+  "result": null,
+  "error": "project not found: missing_project",
+  "traceback": "Traceback (most recent call last):\n  File \"G:\\claudeproject\\bishe\\bishe_factory\\job_manager.py\", line 95, in _run_job\n    _finish_job(job_id, worker(payload))\n                        ~~~~~~^^^^^^^^^\n  File \"G:\\claudeproject\\bishe\\bishe_factory\\project_exporter.py\", line 192, in create_quick_export\n    source_dir = _project_dir(project_slug)\n  File \"G:\\claudeproject\\bishe\\bishe_factory\\project_exporter.py\", line 54, in _project_dir\n    raise FileNotFoundError(f\"project not found: {slug}\")\nFileNotFoundError: project not found: missing_project\n",
+  "order_id": "",
+  "order_download_url": "",
+  "created_at": "2026-06-11T12:39:42+08:00",
+  "updated_at": "2026-06-11T12:39:42+08:00",
+  "started_at": "2026-06-11T12:39:42+08:00",
+  "finished_at": "2026-06-11T12:39:42+08:00"
+}

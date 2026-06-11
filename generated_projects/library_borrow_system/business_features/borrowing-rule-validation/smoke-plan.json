@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "library_borrow_system",
+  "feature_slug": "borrowing-rule-validation",
+  "feature_index": 0,
+  "feature": "Borrowing rule validation for maximum borrow count, loan period, and renewal limit.",
+  "stage": "planned",
+  "api_focus": "POST /api/borrow/checkout",
+  "frontend_page": "Borrow-return desk",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Borrowing over the reader limit is rejected.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Borrow-return desk can call POST /api/borrow/checkout and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/library_borrow_system/docs/borrowing-rule-validation-smoke.json"
+}

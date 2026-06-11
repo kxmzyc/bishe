@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "campus_recruitment_system",
+  "feature_slug": "resume-match-score",
+  "feature_index": 1,
+  "feature": "Resume match score based on major, skills, target position, and academic record.",
+  "stage": "planned",
+  "api_focus": "GET /api/jobs/{id}/matches",
+  "frontend_page": "Resume application page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Companies can screen applications and schedule interviews.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Resume application page can call GET /api/jobs/{id}/matches and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/campus_recruitment_system/docs/resume-match-score-smoke.json"
+}

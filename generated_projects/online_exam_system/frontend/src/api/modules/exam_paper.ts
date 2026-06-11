@@ -18,4 +18,7 @@ export const examPaperApi = {
   remove(id: number | string) {
     return request.delete(`${baseUrl}/${id}`)
   },
+  compose(data: Record<string, unknown>) {
+    return request.post(`${baseUrl}/compose`, data)
+  },
 }

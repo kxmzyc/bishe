@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "dormitory_management_system",
+  "feature_slug": "repair-ticket-workflow",
+  "feature_index": 1,
+  "feature": "Repair ticket workflow: pending, processing, completed, evaluated.",
+  "stage": "planned",
+  "api_focus": "POST /api/repair/{id}/process",
+  "frontend_page": "Repair ticket page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Repair tickets can move through all workflow states.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Repair ticket page can call POST /api/repair/{id}/process and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/dormitory_management_system/docs/repair-ticket-workflow-smoke.json"
+}

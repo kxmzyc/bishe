@@ -1,0 +1,67 @@
+{
+  "job_id": "20260611_125137_quick_export_9c9ef672",
+  "kind": "quick_export",
+  "status": "completed",
+  "payload": {
+    "project_slug": "online_exam_system",
+    "customer_name": "张",
+    "project_name": "在线考试管理系统",
+    "contact": "15259631513",
+    "notes": ""
+  },
+  "result": {
+    "status": "completed",
+    "export_id": "20260611_125137_online_exam_system_a8125849",
+    "order_id": "20260611_125137_quick_export_861b5e6a",
+    "project_slug": "online_exam_system",
+    "package_name": "online_exam_system_delivery",
+    "zip_name": "20260611_125137_online_exam_system_a8125849.zip",
+    "zip_size": 166231,
+    "source_file_count": 150,
+    "packaged_file_count": 152,
+    "download_url": "/api/quick-export/20260611_125137_online_exam_system_a8125849/download",
+    "order_download_url": "/api/orders/20260611_125137_quick_export_861b5e6a/download",
+    "order": {
+      "order_id": "20260611_125137_quick_export_861b5e6a",
+      "kind": "quick_export",
+      "title": "Quick Export online_exam_system",
+      "status": "completed",
+      "customer_name": "张",
+      "project_name": "在线考试管理系统",
+      "source_project_slug": "online_exam_system",
+      "notes": "",
+      "source_dir": "delivery_exports\\workspaces\\20260611_125137_online_exam_system_a8125849\\online_exam_system_delivery",
+      "package_name": "online_exam_system_delivery",
+      "zip_name": "20260611_125137_quick_export_861b5e6a.zip",
+      "download_url": "/api/orders/20260611_125137_quick_export_861b5e6a/download",
+      "created_at": "2026-06-11T12:51:37+08:00",
+      "updated_at": "2026-06-11T12:51:37+08:00",
+      "metadata": {
+        "export_id": "20260611_125137_online_exam_system_a8125849",
+        "legacy_zip_name": "20260611_125137_online_exam_system_a8125849.zip",
+        "legacy_download_url": "/api/quick-export/20260611_125137_online_exam_system_a8125849/download"
+      },
+      "packaged_file_count": 154,
+      "zip_size": 167195
+    },
+    "delivery": {
+      "export_id": "20260611_125137_online_exam_system_a8125849",
+      "source_project_slug": "online_exam_system",
+      "source_system_name": "基于Vue3和Spring Boot的在线考试系统",
+      "customer_name": "张",
+      "project_name": "在线考试管理系统",
+      "contact": "15259631513",
+      "notes": "",
+      "created_at": "2026-06-11T12:51:37+08:00",
+      "copy_policy": "Excluded node_modules, target, dist, caches, and local IDE files."
+    }
+  },
+  "error": "",
+  "traceback": "",
+  "order_id": "20260611_125137_quick_export_861b5e6a",
+  "order_download_url": "/api/orders/20260611_125137_quick_export_861b5e6a/download",
+  "created_at": "2026-06-11T12:51:37+08:00",
+  "updated_at": "2026-06-11T12:51:37+08:00",
+  "started_at": "2026-06-11T12:51:37+08:00",
+  "finished_at": "2026-06-11T12:51:37+08:00"
+}

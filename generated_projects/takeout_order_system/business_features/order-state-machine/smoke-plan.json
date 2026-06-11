@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "takeout_order_system",
+  "feature_slug": "order-state-machine",
+  "feature_index": 1,
+  "feature": "Order state machine: pending payment, paid, accepted, delivering, completed, cancelled.",
+  "stage": "planned",
+  "api_focus": "POST /api/orders/checkout",
+  "frontend_page": "Merchant order desk",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Orders can move through the full business state chain.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Merchant order desk can call POST /api/orders/checkout and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/takeout_order_system/docs/order-state-machine-smoke.json"
+}

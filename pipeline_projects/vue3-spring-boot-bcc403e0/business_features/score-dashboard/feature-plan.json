@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project_slug": "online_exam_system",
+  "slug": "score-dashboard",
+  "feature_index": 2,
+  "system_name": "Online Exam System",
+  "differentiation_goal": "Focus on paper composition, exam publishing, answer submission, grading, and score analysis instead of generic question-bank CRUD.",
+  "feature": "Score dashboard by subject, class, student, average score, highest score, and pass rate.",
+  "frontend_page": "Score analysis page",
+  "api_focus": "GET /api/stat/exam-score",
+  "acceptance_check": "Submitted answers create score records and score statistics.",
+  "business_flows": [
+    "Teachers maintain subjects, questions, options, difficulty, score, and paper composition rules.",
+    "Administrators publish exams with time windows, target classes, and eligible students.",
+    "Students take exams, submit answers, and receive score records with answer details."
+  ],
+  "thesis_angles": [
+    "Online exam workflow modeling",
+    "Paper composition rule design",
+    "Answer record and score statistics design"
+  ],
+  "related_features": [
+    "Paper composition validation for duplicate questions, question type quota, total score, and subject consistency.",
+    "Exam lifecycle states: draft, published, active, ended, archived.",
+    "Score dashboard by subject, class, student, average score, highest score, and pass rate."
+  ],
+  "related_frontend_pages": [
+    "Paper composition workspace",
+    "Exam publishing wizard",
+    "Student answer page",
+    "Score analysis page"
+  ],
+  "related_api_focus": [
+    "POST /api/exam-paper/compose",
+    "POST /api/exam/publish",
+    "POST /api/exam-record/submit",
+    "GET /api/stat/exam-score"
+  ],
+  "related_acceptance_checks": [
+    "A paper can be created only when total score and question rules are valid.",
+    "An exam can be published only for valid target students and time windows.",
+    "Submitted answers create score records and score statistics."
+  ],
+  "source": "business_blueprints.json",
+  "stage": "planned",
+  "generated_at": 1781016968627
+}

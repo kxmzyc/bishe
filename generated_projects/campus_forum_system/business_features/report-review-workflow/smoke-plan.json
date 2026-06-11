@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "campus_forum_system",
+  "feature_slug": "report-review-workflow",
+  "feature_index": 1,
+  "feature": "Report review workflow: pending, hidden, rejected, restored.",
+  "stage": "planned",
+  "api_focus": "POST /api/posts/{id}/report",
+  "frontend_page": "Report review desk",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Reports must be reviewed before final action.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Report review desk can call POST /api/posts/{id}/report and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/campus_forum_system/docs/report-review-workflow-smoke.json"
+}

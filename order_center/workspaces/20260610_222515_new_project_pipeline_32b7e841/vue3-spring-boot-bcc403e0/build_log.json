@@ -1,0 +1,11 @@
+{
+  "backend": {
+    "command": "mvn clean compile -q",
+    "started_at": "2026-06-10T22:25:07+08:00",
+    "finished_at": "2026-06-10T22:25:15+08:00",
+    "status": "success",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

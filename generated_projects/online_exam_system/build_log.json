@@ -1,85 +1,211 @@
-﻿{
-    "backend":  {
-                    "target":  "generated_projects\\online_exam_system\\backend",
-                    "command":  "mvn.cmd clean compile -q",
-                    "java_home":  "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
-                    "started_at":  1780997568154,
-                    "finished_at":  1780997575280,
-                    "status":  "success",
-                    "returncode":  0,
-                    "stdout":  "",
-                    "stderr":  ""
-                },
-    "frontend":  {
-                     "target":  "generated_projects\\online_exam_system\\frontend",
-                     "command":  "npm run build",
-                     "status":  "success",
-                     "returncode":  0,
-                     "stdout":  "vue-tsc and vite build completed successfully with enum tags, enum selects, foreign-key labels, and foreign-key selects.",
-                     "stderr":  "Rollup emitted dependency annotation and chunk-size warnings only."
-                 },
-    "integration":  {
-                        "status":  "success",
-                        "backend_url":  "http://127.0.0.1:8080",
-                        "frontend_url":  "http://127.0.0.1:5173",
-                        "database":  "online_exam_system",
-                        "checked_api":  "/api/subject?current=1\u0026size=10",
-                        "result":  "frontend preview can proxy /api to backend; backend subject list returned HTTP 200 with one test record.",
-                        "note":  "A seed admin user and one subject record were inserted for smoke testing. Credentials are not recorded."
-                    },
-    "seed_data":  {
-                      "status":  "success",
-                      "target":  "generated_projects\\online_exam_system\\backend\\src\\main\\resources\\db\\seed-data.sql",
-                      "database":  "online_exam_system",
-                      "table_counts":  {
-                                           "sys_user":  4,
-                                           "student_class":  2,
-                                           "subject":  2,
-                                           "question":  3,
-                                           "question_option":  8,
-                                           "exam_paper":  2,
-                                           "exam_paper_question":  3,
-                                           "exam":  2,
-                                           "exam_student":  3,
-                                           "exam_record":  1,
-                                           "answer_record":  2
-                                       },
-                      "checked_apis":  [
-                                           "/api/sys-user",
-                                           "/api/exam",
-                                           "/api/question",
-                                           "/api/answer-record"
-                                       ]
-                  },
-    "frontend_fk":  {
-                        "status":  "success",
-                        "behavior":  "Foreign-key fields render labels in tables and load select options in forms while submitting id values.",
-                        "checked_option_apis":  [
-                                                    "/api/subject",
-                                                    "/api/sys-user",
-                                                    "/api/exam-paper"
-                                                ]
-                    },
-    "crud_smoke":  {
-                       "status":  "success",
-                       "frontend_proxy":  "http://127.0.0.1:5173/api",
-                       "tables":  [
-                                      "subject",
-                                      "question",
-                                      "exam"
-                                  ],
-                       "operations":  [
-                                          "create",
-                                          "update",
-                                          "detail",
-                                          "delete",
-                                          "list-after-delete"
-                                      ],
-                       "result":  "All three key tables passed create/update/detail/delete smoke tests through the frontend proxy. Deletes are logical deletes and removed rows are hidden from paged lists.",
-                       "deleted_test_ids":  {
-                                                "subject":  3,
-                                                "question":  4,
-                                                "exam":  3
-                                            }
-                   }
+{
+  "backend": {
+    "target": "generated_projects\\online_exam_system\\backend",
+    "command": "mvn.cmd clean compile -q",
+    "java_home": "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
+    "started_at": 1780997568154,
+    "finished_at": 1780997575280,
+    "status": "success",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "note": "Compiled after adding GET /api/stat/exam-score."
+  },
+  "frontend": {
+    "target": "generated_projects\\online_exam_system\\frontend",
+    "command": "npm run build",
+    "status": "success",
+    "returncode": 0,
+    "stdout": "vue-tsc and vite build completed successfully after adding ScoreStatView.",
+    "stderr": "Rollup emitted dependency annotation and chunk-size warnings only."
+  },
+  "integration": {
+    "status": "success",
+    "backend_url": "http://127.0.0.1:8080",
+    "frontend_url": "http://127.0.0.1:5173",
+    "database": "online_exam_system",
+    "checked_api": "/api/subject?current=1&size=10",
+    "result": "frontend preview can proxy /api to backend; backend subject list returned HTTP 200 with one test record.",
+    "note": "A seed admin user and one subject record were inserted for smoke testing. Credentials are not recorded."
+  },
+  "seed_data": {
+    "status": "success",
+    "target": "generated_projects\\online_exam_system\\backend\\src\\main\\resources\\db\\seed-data.sql",
+    "database": "online_exam_system",
+    "table_counts": {
+      "sys_user": 4,
+      "student_class": 2,
+      "subject": 2,
+      "question": 3,
+      "question_option": 8,
+      "exam_paper": 2,
+      "exam_paper_question": 3,
+      "exam": 2,
+      "exam_student": 3,
+      "exam_record": 1,
+      "answer_record": 2
+    },
+    "checked_apis": [
+      "/api/sys-user",
+      "/api/exam",
+      "/api/question",
+      "/api/answer-record"
+    ]
+  },
+  "frontend_fk": {
+    "status": "success",
+    "behavior": "Foreign-key fields render labels in tables and load select options in forms while submitting id values.",
+    "checked_option_apis": [
+      "/api/subject",
+      "/api/sys-user",
+      "/api/exam-paper"
+    ]
+  },
+  "crud_smoke": {
+    "status": "success",
+    "frontend_proxy": "http://127.0.0.1:5173/api",
+    "tables": [
+      "subject",
+      "question",
+      "exam"
+    ],
+    "operations": [
+      "create",
+      "update",
+      "detail",
+      "delete",
+      "list-after-delete"
+    ],
+    "result": "All three key tables passed create/update/detail/delete smoke tests through the frontend proxy. Deletes are logical deletes and removed rows are hidden from paged lists.",
+    "deleted_test_ids": {
+      "subject": 3,
+      "question": 4,
+      "exam": 3
+    }
+  },
+  "paper_compose_validation": {
+    "status": "success",
+    "api": "POST /api/exam-paper/compose",
+    "evidence": "generated_projects\\online_exam_system\\docs\\paper-compose-smoke.json",
+    "created_paper_id": 3,
+    "created_relation_count": 2,
+    "acceptance": {
+      "duplicate_question_rejected": true,
+      "subject_mismatch_rejected": true,
+      "total_score_mismatch_rejected": true,
+      "type_quota_mismatch_rejected": true,
+      "valid_paper_created": true
+    }
+  },
+  "exam_publish_lifecycle": {
+    "status": "success",
+    "api": "POST /api/exam/publish",
+    "evidence": "generated_projects\\online_exam_system\\docs\\exam-publish-smoke.json",
+    "created_exam_id": 4,
+    "created_assignment_count": 2,
+    "acceptance": {
+      "paper_missing_rejected": true,
+      "disabled_paper_rejected": true,
+      "invalid_time_window_rejected": true,
+      "empty_target_rejected": true,
+      "duplicate_student_rejected": true,
+      "valid_exam_published": true
+    }
+  },
+  "score_statistics_dashboard": {
+    "status": "success",
+    "api": "GET /api/stat/exam-score",
+    "evidence": "generated_projects\\online_exam_system\\docs\\score-stat-smoke.json",
+    "exam_count": 3,
+    "assigned_student_count": 5,
+    "submitted_student_count": 1,
+    "acceptance": {
+      "overall_stats_returned": true,
+      "assigned_students_counted": true,
+      "submitted_students_counted": true,
+      "average_score_calculated": true,
+      "highest_score_calculated": true,
+      "pass_rate_calculated": true,
+      "exam_filter_works": true,
+      "class_dimension_returned": true,
+      "empty_filter_returns_zero": true
+    }
+  },
+  "online_exam_business_codegen_v0": {
+    "status": "success",
+    "generator": "bishe_factory\\business_feature_codegen.py",
+    "feature_dirs": [
+      "generated_projects\\online_exam_system\\business_features\\paper-composition-validation",
+      "generated_projects\\online_exam_system\\business_features\\exam-lifecycle-states",
+      "generated_projects\\online_exam_system\\business_features\\score-dashboard"
+    ],
+    "apis": [
+      "POST /api/exam-paper/compose",
+      "POST /api/exam/publish",
+      "GET /api/stat/exam-score"
+    ],
+    "generated_files": [
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\dto\\ComposeExamPaperRequest.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\dto\\ComposeExamPaperResult.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\service\\ExamPaperService.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\service\\impl\\ExamPaperServiceImpl.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\controller\\ExamPaperController.java",
+      "generated_projects\\online_exam_system\\frontend\\src\\api\\modules\\exam_paper.ts",
+      "generated_projects\\online_exam_system\\frontend\\src\\views\\PaperComposeView.vue",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\dto\\PublishExamRequest.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\dto\\PublishExamResult.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\service\\ExamService.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\service\\impl\\ExamServiceImpl.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\controller\\ExamController.java",
+      "generated_projects\\online_exam_system\\frontend\\src\\api\\modules\\exam.ts",
+      "generated_projects\\online_exam_system\\frontend\\src\\views\\ExamPublishView.vue",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\dto\\ExamScoreStatResult.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\service\\ScoreStatService.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\service\\impl\\ScoreStatServiceImpl.java",
+      "generated_projects\\online_exam_system\\backend\\src\\main\\java\\com\\bishefactory\\generated\\backend\\controller\\StatController.java",
+      "generated_projects\\online_exam_system\\frontend\\src\\api\\modules\\stat.ts",
+      "generated_projects\\online_exam_system\\frontend\\src\\views\\ScoreStatView.vue"
+    ],
+    "backend_compile": {
+      "command": "mvn.cmd clean compile -q",
+      "java_home": "C:\\Users\\kxm\\.jdks\\graalvm-jdk-17.0.12",
+      "status": "success",
+      "returncode": 0
+    },
+    "frontend_build": {
+      "command": "npm run build",
+      "status": "success",
+      "returncode": 0,
+      "note": "Rollup emitted dependency annotation and chunk-size warnings only."
+    }
+  },
+  "delivery_hardening": {
+    "project_slug": "online_exam_system",
+    "started_at": 1781092228611,
+    "status": "success",
+    "checks": {
+      "request_ts": {
+        "path": "generated_projects\\online_exam_system\\frontend\\src\\api\\request.ts",
+        "changed": true,
+        "status": "success"
+      },
+      "vite_config": {
+        "path": "generated_projects\\online_exam_system\\frontend\\vite.config.ts",
+        "changed": true,
+        "status": "success"
+      }
+    },
+    "finished_at": 1781092228612
+  },
+  "delivery_frontend_build": {
+    "project_slug": "online_exam_system",
+    "command": "C:\\Program Files\\nodejs\\npm.cmd run build",
+    "cwd": "generated_projects\\online_exam_system\\frontend",
+    "started_at": 1781092376963,
+    "status": "success",
+    "finished_at": 1781092390925,
+    "returncode": 0,
+    "stdout": "\n> online_exam_system-frontend@0.1.0 build\n> vue-tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 1691 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m    0.42 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.33 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-5Eu8fXjI.css  \u001b[39m\u001b[1m\u001b[2m  363.13 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  49.13 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-TmaJJImd.js   \u001b[39m\u001b[1m\u001b[33m1,179.76 kB\u001b[39m\u001b[22m\u001b[2m │ gzip: 376.80 kB\u001b[22m\n\u001b[32m✓ built in 8.37s\u001b[39m\n",
+    "stderr": "node_modules/@vueuse/core/dist/index.js (3362:0): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/@vueuse/core/dist/index.js (5780:22): A comment\n\n\"/* #__PURE__ */\"\n\nin \"node_modules/@vueuse/core/dist/index.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+  }
 }

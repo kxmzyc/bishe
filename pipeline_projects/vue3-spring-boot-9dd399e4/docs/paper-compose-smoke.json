@@ -1,0 +1,58 @@
+﻿{
+    "checked_at":  "2026-06-09T21:55:22",
+    "api":  "POST /api/exam-paper/compose",
+    "failure_case":  {
+                         "code":  500,
+                         "message":  "å­å¨éå¤é¢ç® ID: [1]ï¼é¢ç® 3 ä¸è¯å·ç§ç®ä¸ä¸è´ï¼é¢ç®åå¼åè®¡ 15 ä¸ç®æ æ»å 12 ä¸ä¸è´ï¼é¢å 3 æ°éä¸º 1ï¼ä¸ç¬¦åè¦æ± 0ï¼é¢å 1 æ°éä¸º 2ï¼ä¸ç¬¦åè¦æ± 3",
+                         "data":  {
+                                      "valid":  false,
+                                      "paperId":  null,
+                                      "subjectId":  1,
+                                      "actualTotalScore":  15,
+                                      "questionCount":  3,
+                                      "typeCounts":  {
+                                                         "1":  2,
+                                                         "3":  1
+                                                     },
+                                      "errors":  [
+                                                     "å­å¨éå¤é¢ç® ID: [1]",
+                                                     "é¢ç® 3 ä¸è¯å·ç§ç®ä¸ä¸è´",
+                                                     "é¢ç®åå¼åè®¡ 15 ä¸ç®æ æ»å 12 ä¸ä¸è´",
+                                                     "é¢å 3 æ°éä¸º 1ï¼ä¸ç¬¦åè¦æ± 0",
+                                                     "é¢å 1 æ°éä¸º 2ï¼ä¸ç¬¦åè¦æ± 3"
+                                                 ],
+                                      "warnings":  [
+
+                                                   ]
+                                  }
+                     },
+    "success_case":  {
+                         "code":  0,
+                         "message":  "success",
+                         "data":  {
+                                      "valid":  true,
+                                      "paperId":  3,
+                                      "subjectId":  1,
+                                      "actualTotalScore":  10,
+                                      "questionCount":  2,
+                                      "typeCounts":  {
+                                                         "1":  2
+                                                     },
+                                      "errors":  [
+
+                                                 ],
+                                      "warnings":  [
+                                                       "ç»å·æ ¡éªéè¿ï¼å·²åå»ºè¯å·åé¢ç®å\u0085³è"
+                                                   ]
+                                  }
+                     },
+    "created_paper_id":  3,
+    "created_relation_count":  2,
+    "acceptance":  {
+                       "duplicate_question_rejected":  true,
+                       "subject_mismatch_rejected":  true,
+                       "total_score_mismatch_rejected":  true,
+                       "type_quota_mismatch_rejected":  true,
+                       "valid_paper_created":  true
+                   }
+}

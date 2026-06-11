@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "hospital_appointment_system",
+  "feature_slug": "visit-queue-ordered",
+  "feature_index": 2,
+  "feature": "Visit queue ordered by appointment time and check-in status.",
+  "stage": "planned",
+  "api_focus": "POST /api/appointments/{id}/check-in",
+  "frontend_page": "Visit queue page",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "Checked-in appointments enter the visit queue.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Visit queue page can call POST /api/appointments/{id}/check-in and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/hospital_appointment_system/docs/visit-queue-ordered-smoke.json"
+}

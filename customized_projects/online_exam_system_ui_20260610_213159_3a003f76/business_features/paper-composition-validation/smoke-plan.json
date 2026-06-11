@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "project_slug": "online_exam_system",
+  "feature_slug": "paper-composition-validation",
+  "feature_index": 0,
+  "feature": "Paper composition validation for duplicate questions, question type quota, total score, and subject consistency.",
+  "stage": "planned",
+  "api_focus": "POST /api/exam-paper/compose",
+  "frontend_page": "Paper composition workspace",
+  "cases": [
+    {
+      "name": "happy_path",
+      "goal": "A paper can be created only when total score and question rules are valid.",
+      "status": "planned"
+    },
+    {
+      "name": "validation_rejection",
+      "goal": "Invalid domain inputs are rejected without corrupting existing CRUD data.",
+      "status": "planned"
+    },
+    {
+      "name": "frontend_flow",
+      "goal": "Paper composition workspace can call POST /api/exam-paper/compose and display the result.",
+      "status": "planned"
+    }
+  ],
+  "evidence_target": "generated_projects/online_exam_system/docs/paper-composition-validation-smoke.json"
+}
